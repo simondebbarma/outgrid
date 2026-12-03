@@ -226,6 +226,14 @@ test('entire showcase site uses Outgrid layouts and grids without custom grid/fl
   const components = readFileSync(join(root, 'dist/components/index.html'), 'utf8');
   assert.match(components, /Classic Utilities \(2020\)/);
   assert.match(components, /classic-callout/);
+
+  const guides = readFileSync(join(root, 'dist/guides/index.html'), 'utf8');
+  for (const sectionId of ['zero-build', 'drop-in', 'qol-patterns', 'classic-vs-core', 'when-not']) {
+    assert.match(guides, new RegExp(`id="${sectionId}"`), `dist/guides/index.html missing #${sectionId}`);
+  }
+  const homepage = readFileSync(join(root, 'dist/index.html'), 'utf8');
+  assert.match(homepage, /When to reach for Outgrid\./);
+  assert.match(homepage, /href="\/outgrid\/guides\/"/);
 });
 
 test('documents every stable recipe in the showcase', () => {
@@ -240,7 +248,7 @@ test('documents every stable recipe in the showcase', () => {
 });
 
 test('built routes have a single main landmark, labeled navs, and one primary heading', () => {
-  for (const route of ['', 'layouts', 'contract', 'components']) {
+  for (const route of ['', 'layouts', 'guides', 'contract', 'components']) {
     const file = join(root, 'dist', route, 'index.html');
     assert.ok(existsSync(file), `Missing route: ${route || '/'}`);
 
@@ -266,7 +274,7 @@ test('internal showcase links and static downloads resolve in the static output'
   }
   assert.ok(existsSync(join(root, 'dist/og-image.png')), 'Missing dist/og-image.png');
 
-  for (const route of ['', 'layouts', 'contract', 'components']) {
+  for (const route of ['', 'layouts', 'guides', 'contract', 'components']) {
     const html = readFileSync(join(root, 'dist', route, 'index.html'), 'utf8');
     const links = [...html.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
 

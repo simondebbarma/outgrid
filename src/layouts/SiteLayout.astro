@@ -7,7 +7,7 @@ import '../styles/preview-breakpoints.css';
 interface Props {
   title: string;
   description?: string;
-  active?: 'home' | 'components' | 'layouts' | 'how-it-works';
+  active?: 'home' | 'components' | 'layouts' | 'guides' | 'how-it-works';
 }
 
 const {
@@ -23,6 +23,7 @@ const fullTitle = `${title} | Outgrid`;
 const links = [
   { href: base, label: 'Overview', key: 'home' },
   { href: `${base}layouts/`, label: 'Layouts', key: 'layouts' },
+  { href: `${base}guides/`, label: 'Guides', key: 'guides' },
   { href: `${base}#install`, label: 'Install' },
   { href: `${base}contract/`, label: 'How it works', key: 'how-it-works' },
   { href: `${base}components/`, label: 'Utilities', key: 'components' },

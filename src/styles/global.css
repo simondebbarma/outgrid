@@ -319,6 +319,44 @@ a {
   padding-block: clamp(3rem, 6vw, 5rem);
 }
 
+.use-cases-band {
+  border-top: 1px solid var(--line);
+}
+
+.use-case-grid {
+  --og-gap: 1rem;
+}
+
+.use-case-card {
+  min-height: 15rem;
+  padding: 1.5rem;
+  border: 1px solid var(--ink);
+  background: var(--panel);
+}
+
+.use-case-card__tag {
+  color: var(--muted);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.use-case-card h3 {
+  margin-top: 2rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.use-case-card p {
+  margin-top: 0.7rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
 .section-heading {
   --og-columns-md: minmax(0, 1.1fr) minmax(16rem, 0.9fr);
   --og-gap: 1.5rem 2rem;

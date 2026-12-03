@@ -128,6 +128,51 @@ const cssSample = `.documentation {
     </div>
   </section>
 
+  <section class="section use-cases-band page-shell" aria-labelledby="when-to-use-title">
+    <div class="section-heading og-layout og-layout--split og-layout--items-end">
+      <div class="og-area og-area--left">
+        <p class="eyebrow">Practical fit</p>
+        <h2 id="when-to-use-title">When to reach for Outgrid.</h2>
+      </div>
+      <p class="og-area og-area--right">
+        Built for everyday page shells, server-rendered apps, and drop-in refactors—without requiring a frontend bundler.
+      </p>
+    </div>
+    <div class="use-case-grid og-grid og-grid--cols-4">
+      <article class="use-case-card og-area d-flex flex-col jcsb">
+        <span class="use-case-card__tag">01 · Zero-build &amp; SSR</span>
+        <div>
+          <h3>Rails, Django, HTMX, static HTML.</h3>
+          <p>Drop in one <code>1.8 KB</code> stylesheet tag instead of wiring up a CSS pipeline just for page structure.</p>
+        </div>
+      </article>
+      <article class="use-case-card og-area d-flex flex-col jcsb">
+        <span class="use-case-card__tag">02 · Drop-in safe</span>
+        <div>
+          <h3>No reset, no class collisions.</h3>
+          <p>Every selector starts with <code>.og-*</code> in core, so Tailwind, Bootstrap, and legacy styles stay intact.</p>
+        </div>
+      </article>
+      <article class="use-case-card og-area d-flex flex-col jcsb">
+        <span class="use-case-card__tag">03 · Accessible order</span>
+        <div>
+          <h3>Keep <code>&lt;main&gt;</code> first in DOM.</h3>
+          <p>Keyboard and mobile users land on primary content first while desktop positions sidebars visually.</p>
+        </div>
+      </article>
+      <article class="use-case-card og-area d-flex flex-col jcsb">
+        <span class="use-case-card__tag">04 · Portable widgets</span>
+        <div>
+          <h3>Container-aware cards.</h3>
+          <p>Wrap reusable layouts in <code>.og-container</code> so they adapt to sidebar or modal widths cleanly.</p>
+        </div>
+      </article>
+    </div>
+    <div class="button-row d-flex flex-wrap aic gg-2">
+      <a class="site-button site-button--secondary d-inflex aic jcc" href={`${base}guides/`}>Read the practical guides →</a>
+    </div>
+  </section>
+
   <section class="code-band" aria-labelledby="quick-start-title">
     <div class="page-shell code-band__inner og-layout og-layout--band">
       <div class="og-area og-area--left">

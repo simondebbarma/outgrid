@@ -1,0 +1,474 @@
+---
+import CodeSample from '../components/CodeSample.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+const coreUrl = 'https://simondebbarma.github.io/outgrid/css/outgrid-core.min.css';
+
+const zeroBuildTemplate = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Console</title>
+  <link rel="stylesheet" href="${coreUrl}" />
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; color: #11130f; background: #f5f4ee; }
+    .panel { padding: 1.25rem; background: #fffef8; border: 1px solid #c9cabf; }
+    .app-shell { max-width: 72rem; margin: 0 auto; padding: 1rem; min-height: 100svh; }
+  </style>
+</head>
+<body>
+  <div class="og-layout og-layout--dashboard app-shell">
+    <header class="og-area og-area--header panel"><strong>Acme Ops</strong></header>
+    <nav class="og-area og-area--sidebar panel" aria-label="Sidebar">Overview · Jobs · Logs</nav>
+    <main class="og-area og-area--main panel">
+      <h1>Deployments</h1>
+      <p>Save this file as index.html and open it—responsive from 375px up with zero build tools.</p>
+    </main>
+    <footer class="og-area og-area--footer panel">Status: All workers healthy</footer>
+  </div>
+</body>
+</html>`;
+
+const dropInTailwindSnippet = `<!-- Load outgrid-core.min.css in <head>: zero reset, .og-* prefixed -->
+<div class="og-layout og-layout--checkout max-w-6xl mx-auto p-6">
+  <main class="og-area og-area--main bg-white border border-slate-200 rounded-lg p-6">
+    <h2 class="text-xl font-semibold text-slate-900">Shipping details</h2>
+    <!-- Ordinary Tailwind classes inside each Outgrid region -->
+  </main>
+
+  <aside class="og-area og-area--sidebar bg-slate-50 border border-slate-200 rounded-lg p-5">
+    <p class="text-sm text-slate-600">Order summary</p>
+  </aside>
+
+  <div class="og-area og-area--purchase bg-amber-100 border border-amber-300 rounded-lg p-5">
+    <button class="w-full py-2.5 px-4 bg-slate-900 text-white font-medium rounded">Place order</button>
+  </div>
+</div>`;
+
+const subgridSnippet = `<section class="og-grid og-grid--cols-3">
+  <article class="og-subgrid og-area--row-span-3 card">
+    <h3>Starter</h3>
+    <p>Short description.</p>
+    <a href="/buy">Choose plan</a>
+  </article>
+  <article class="og-subgrid og-area--row-span-3 card">
+    <h3>Team</h3>
+    <p>Much longer description spanning multiple lines so buttons usually drift out of line.</p>
+    <a href="/buy">Choose plan</a>
+  </article>
+  <article class="og-subgrid og-area--row-span-3 card">
+    <h3>Enterprise</h3>
+    <p>Custom limits and SSO.</p>
+    <a href="/contact">Contact sales</a>
+  </article>
+</section>`;
+
+const containerSnippet = `<!-- Same .og-layout--product works in a narrow 360px sidebar OR a wide modal -->
+<aside class="og-container">
+  <section class="og-layout og-layout--product">
+    <div class="og-area og-area--media">Thumbnail</div>
+    <div class="og-area og-area--details">Release v2.4 notes</div>
+    <div class="og-area og-area--purchase"><button>Upgrade</button></div>
+  </section>
+</aside>`;
+
+const accessibleDomSnippet = `<!-- DOM order matches keyboard & screen-reader priority: main content comes FIRST -->
+<div class="og-layout og-layout--holy-grail">
+  <header class="og-area og-area--header">Site header</header>
+  <main class="og-area og-area--main">Primary article (first after header on mobile &amp; Tab)</main>
+  <nav class="og-area og-area--navigation" aria-label="Section menu">Docs nav</nav>
+  <aside class="og-area og-area--sidebar">Related links</aside>
+  <footer class="og-area og-area--footer">Footer</footer>
+</div>`;
+
+const classicMockupSnippet = `<!-- outgrid.css (8.0 KB gzipped) includes Meyer reset + unprefixed helpers -->
+<link rel="stylesheet" href="https://simondebbarma.github.io/outgrid/css/outgrid.css" />
+
+<nav class="nav-3 p-2 background-white border">
+  <strong class="bolder">Hackathon UI</strong>
+  <a class="nav-grid-item underline-black" href="#demo">Live preview</a>
+  <button class="btn-inline background-blue text-white bor-rad-5">Deploy</button>
+</nav>`;
+---
+
+<SiteLayout
+  title="Practical guides"
+  description="Real-world guides for using Outgrid in server-rendered apps, Tailwind or Bootstrap codebases, aligned subgrid cards, container-aware widgets, and knowing when not to use it."
+  active="guides"
+>
+  <header class="page-shell page-intro og-layout og-layout--split og-layout--items-end">
+    <div class="og-area og-area--left">
+      <p class="eyebrow">Practical guides</p>
+      <h1>When and how<br />to use Outgrid.</h1>
+    </div>
+    <p class="page-intro__aside og-area og-area--right">
+      Concrete setups for zero-build HTML, drop-in integration alongside Tailwind or Bootstrap,
+      reusable container-aware widgets, and honest boundaries for when plain CSS or utilities fit better.
+    </p>
+  </header>
+
+  <nav class="page-nav overflow-x-auto" aria-label="Guide sections">
+    <div class="page-nav__inner d-flex">
+      <a href="#zero-build">01 Zero-build &amp; SSR</a>
+      <a href="#drop-in">02 Existing apps</a>
+      <a href="#qol-patterns">03 Copy-paste patterns</a>
+      <a href="#classic-vs-core">04 Core vs. Classic</a>
+      <a href="#when-not">05 When not to use it</a>
+    </div>
+  </nav>
+
+  <div class="page-shell guides-page og-layout og-layout--stack">
+    <section class="guide-section" id="zero-build" aria-labelledby="guide-zero-build">
+      <div class="guide-grid og-layout og-layout--band og-layout--items-start">
+        <div class="og-area og-area--left">
+          <p class="eyebrow">01 / Server-rendered &amp; zero-build apps</p>
+          <h2 id="guide-zero-build">One 1.8 KB link instead of a CSS build pipeline.</h2>
+          <p class="guide-copy">
+            In Rails, Django, Laravel, Go templates with HTMX, or plain HTML tools, spinning up Node,
+            PostCSS, and Tailwind just to arrange a header, sidebar, main pane, and footer adds real maintenance cost.
+          </p>
+          <p class="guide-copy">
+            Because <code>outgrid-core.min.css</code> is <code>1.8 KB</code> gzipped with zero JavaScript,
+            one stylesheet tag gives you twenty responsive templates immediately. Save the starter on the right as
+            <code>index.html</code> and open it in a browser—no compiler required.
+          </p>
+        </div>
+        <div class="og-area og-area--right min-w-0">
+          <CodeSample label="Complete standalone index.html" code={zeroBuildTemplate} />
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section" id="drop-in" aria-labelledby="guide-drop-in">
+      <div class="guide-grid og-layout og-layout--band og-layout--items-start">
+        <div class="og-area og-area--left">
+          <p class="eyebrow">02 / Dropping into existing apps</p>
+          <h2 id="guide-drop-in">No CSS reset. No unprefixed class collisions.</h2>
+          <p class="guide-copy">
+            <code>outgrid-core.min.css</code> contains zero <code>*</code> resets, zero element rules
+            (<code>body</code>, <code>h1</code>, <code>button</code> stay untouched), and prefixes every selector with
+            <code>.og-*</code>.
+          </p>
+          <p class="guide-copy">
+            Use Outgrid strictly for the macro page shell (for example <code>.og-layout--settings</code> or
+            <code>.og-layout--checkout</code>) and keep styling cards, forms, and typography with Tailwind, Bootstrap,
+            or your existing component CSS.
+          </p>
+        </div>
+        <div class="og-area og-area--right min-w-0">
+          <CodeSample label="Outgrid page shell + Tailwind inner cards" code={dropInTailwindSnippet} />
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section" id="qol-patterns" aria-labelledby="guide-patterns">
+      <div class="section-heading og-layout og-layout--split og-layout--items-end">
+        <div class="og-area og-area--left">
+          <p class="eyebrow">03 / Real-world QoL patterns</p>
+          <h2 id="guide-patterns">Three day-to-day layout headaches, solved.</h2>
+        </div>
+        <p class="og-area og-area--right">
+          Copy these straight into production codebases. Every pattern uses standard primitives from <code>outgrid-core.min.css</code>.
+        </p>
+      </div>
+
+      <div class="og-layout og-layout--stack">
+        <article class="pattern-card og-layout og-layout--split og-layout--items-start">
+          <div class="og-area og-area--left">
+            <p class="demo-label">Pattern A · Aligned card footers</p>
+            <h3>Subgrid pricing &amp; feature cards</h3>
+            <p class="guide-copy">
+              Card titles and descriptions rarely share line counts. Pairing <code>.og-grid--cols-3</code> with
+              <code>.og-subgrid</code> and <code>.og-area--row-span-3</code> aligns every card’s footer action along a
+              shared horizontal track automatically.
+            </p>
+            <div class="og-grid og-grid--cols-3 og-layout--tight pattern-preview mt-2" aria-label="Live subgrid aligned card demo">
+              <div class="og-subgrid og-area--row-span-3 subgrid-demo-card">
+                <strong>Starter</strong>
+                <p>Short copy.</p>
+                <span class="subgrid-demo-card__cta">Select →</span>
+              </div>
+              <div class="og-subgrid og-area--row-span-3 subgrid-demo-card">
+                <strong>Team</strong>
+                <p>Longer multi-line summary that would normally push the action button lower than its neighbors.</p>
+                <span class="subgrid-demo-card__cta">Select →</span>
+              </div>
+              <div class="og-subgrid og-area--row-span-3 subgrid-demo-card">
+                <strong>Scale</strong>
+                <p>Custom limits.</p>
+                <span class="subgrid-demo-card__cta">Select →</span>
+              </div>
+            </div>
+          </div>
+          <div class="og-area og-area--right min-w-0">
+            <CodeSample label="Aligned card tracks with .og-subgrid" code={subgridSnippet} />
+          </div>
+        </article>
+
+        <article class="pattern-card og-layout og-layout--split og-layout--items-start">
+          <div class="og-area og-area--left">
+            <p class="demo-label">Pattern B · Portable components</p>
+            <h3>Sidebar &amp; modal widgets with <code>.og-container</code></h3>
+            <p class="guide-copy">
+              Viewport media queries break down when a product or split card sits inside a <code>360px</code> sidebar or
+              modal on a <code>1440px</code> monitor. Wrap the parent slot in <code>.og-container</code> and the nested
+              recipe responds to that parent’s inline width instead.
+            </p>
+            <p class="guide-hint mt-1">
+              <a class="underline" href={`${base}layouts/#container-queries`}>Test the live .og-container switcher →</a>
+            </p>
+          </div>
+          <div class="og-area og-area--right min-w-0">
+            <CodeSample label="Container-aware nested widget" code={containerSnippet} />
+          </div>
+        </article>
+
+        <article class="pattern-card og-layout og-layout--split og-layout--items-start">
+          <div class="og-area og-area--left">
+            <p class="demo-label">Pattern C · Accessibility</p>
+            <h3>Keep <code>&lt;main&gt;</code> first in DOM order</h3>
+            <p class="guide-copy">
+              In three-column layouts like <code>.og-layout--holy-grail</code> and <code>.og-layout--blog</code>, place
+              <code>&lt;main class="og-area og-area--main"&gt;</code> before side navigation and auxiliary asides in
+              your HTML. Keyboard and screen-reader users hit content immediately while desktop visual rails flank it via
+              named grid areas.
+            </p>
+          </div>
+          <div class="og-area og-area--right min-w-0">
+            <CodeSample label="Content-first HTML order" code={accessibleDomSnippet} />
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide-section" id="classic-vs-core" aria-labelledby="guide-bundles">
+      <div class="section-heading og-layout og-layout--split og-layout--items-end">
+        <div class="og-area og-area--left">
+          <p class="eyebrow">04 / Core vs. classic utilities</p>
+          <h2 id="guide-bundles">Pick the bundle that matches the project stage.</h2>
+        </div>
+        <p class="og-area og-area--right">
+          Production apps should almost always take <code>outgrid-core.min.css</code>. Keep <code>outgrid.css</code> in your back pocket for throwaway speed.
+        </p>
+      </div>
+
+      <div class="og-layout og-layout--split og-layout--items-start">
+        <article class="bundle-card bundle-card--core og-area og-area--left d-flex flex-col jcsb">
+          <div>
+            <p class="demo-label">Production &amp; existing design systems</p>
+            <h3><code>outgrid-core.min.css</code> · 1.8 KB gzip</h3>
+            <p class="guide-copy">
+              Ships the 20 recipes, 14 named regions, <code>.og-grid</code> helpers, <code>.og-subgrid</code>, and
+              <code>.og-container</code>. Zero reset, zero unprefixed classes—safe to drop into long-lived apps.
+            </p>
+          </div>
+          <p class="guide-hint mt-2">
+            <a class="underline" href={`${base}#install`}>Copy the CDN &lt;link&gt; or download core →</a>
+          </p>
+        </article>
+
+        <div class="og-area og-area--right min-w-0 og-layout og-layout--stack">
+          <article class="bundle-card og-area">
+            <p class="demo-label">Hackathons &amp; quick mockups</p>
+            <h3><code>outgrid.css</code> · 8.0 KB gzip</h3>
+            <p class="guide-copy">
+              Adds the original 2020 unprefixed utilities (<code>.nav-1..40</code>, <code>.btn</code>,
+              <code>.d-flex</code>, <code>.p-*</code>, <code>.overlay-greydient</code>) and Meyer reset—handy for
+              single-file demos when you do not want to author custom CSS at all.
+            </p>
+            <p class="guide-hint mt-1">
+              <a class="underline" href={`${base}components/`}>Browse Classic Utilities (2020) →</a>
+            </p>
+          </article>
+          <CodeSample label="Single-file hackathon mockup" code={classicMockupSnippet} />
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section guide-section--honest" id="when-not" aria-labelledby="guide-boundaries">
+      <div class="section-heading og-layout og-layout--split og-layout--items-end">
+        <div class="og-area og-area--left">
+          <p class="eyebrow">05 / Honest boundaries</p>
+          <h2 id="guide-boundaries">When NOT to use Outgrid.</h2>
+        </div>
+        <p class="og-area og-area--right">
+          Outgrid solves recurring macro page structures cleanly. In these three situations, reach for something else.
+        </p>
+      </div>
+
+      <div class="boundary-grid og-layout og-layout--cards">
+        <article class="boundary-card og-area d-flex flex-col jcsb">
+          <span class="use-case-card__tag">Boundary 01</span>
+          <div>
+            <h3>One-off editorial art direction</h3>
+            <p>
+              If every magazine feature or campaign landing page invents an idiosyncratic 12-track coordinate grid with
+              bespoke overlapping spans, raw CSS Grid on the component is clearer than overriding <code>--og-*</code> tokens.
+            </p>
+          </div>
+        </article>
+
+        <article class="boundary-card og-area d-flex flex-col jcsb">
+          <span class="use-case-card__tag">Boundary 02</span>
+          <div>
+            <h3>Strict all-Tailwind teams</h3>
+            <p>
+              If your team’s convention keeps every layout rule in Tailwind utility classes, mixing semantic
+              <code>.og-layout--*</code> recipes splits how engineers look up layout behavior. Stick to Tailwind grid classes.
+            </p>
+          </div>
+        </article>
+
+        <article class="boundary-card og-area d-flex flex-col jcsb">
+          <span class="use-case-card__tag">Boundary 03</span>
+          <div>
+            <h3>JS-driven interactive panes</h3>
+            <p>
+              Draggable splitters, persisted IDE panel widths, virtualized masonry, or drag-and-drop widget builders need
+              JavaScript geometry state—not static CSS Grid stylesheets.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <div class="contract-actions d-flex flex-wrap aic jcsb gg-2 mt-3">
+        <p>Ready to try a recipe or inspect breakpoints?</p>
+        <div class="d-flex flex-wrap aic gg-2">
+          <a class="site-button site-button--primary d-inflex aic jcc" href={`${base}layouts/`}>Browse 20 layouts</a>
+          <a class="site-button site-button--secondary d-inflex aic jcc" href={`${base}contract/`}>Read how it works</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</SiteLayout>
+
+<style>
+  .guides-page {
+    --og-gap: 0;
+
+    padding-bottom: clamp(3rem, 7vw, 5.5rem);
+  }
+
+  .guide-section {
+    scroll-margin-top: 8.5rem;
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .guide-section:last-child {
+    border-bottom: 0;
+  }
+
+  .guide-section h2 {
+    max-width: 17ch;
+    margin-top: 0.55rem;
+    font-size: clamp(1.85rem, 4vw, 3.25rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.04;
+  }
+
+  .guide-grid {
+    --og-columns-md: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    --og-gap: 1.5rem 2.5rem;
+  }
+
+  .guide-copy {
+    max-width: 40rem;
+    margin-top: 1rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .guide-hint {
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .pattern-card {
+    --og-columns-md: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    --og-gap: 1.5rem 2rem;
+
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--ink);
+    background: var(--panel);
+    box-shadow: 0.25rem 0.25rem 0 var(--ink);
+  }
+
+  .pattern-card h3,
+  .bundle-card h3,
+  .boundary-card h3 {
+    margin-top: 0.45rem;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+
+  .pattern-preview {
+    --og-columns-md: initial;
+
+    padding: 0.75rem;
+    border: 1px dashed var(--line);
+    background: var(--paper);
+  }
+
+  .subgrid-demo-card {
+    padding: 0.75rem;
+    border: 1px solid var(--ink);
+    background: var(--panel);
+    font-size: 0.82rem;
+  }
+
+  .subgrid-demo-card p {
+    color: var(--muted);
+  }
+
+  .subgrid-demo-card__cta {
+    align-self: end;
+    padding-top: 0.4rem;
+    border-top: 1px solid var(--line);
+    font-weight: 750;
+  }
+
+  .bundle-card {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--ink);
+    background: var(--panel);
+  }
+
+  .bundle-card--core {
+    min-height: 16rem;
+    background: var(--acid);
+    box-shadow: 0.25rem 0.25rem 0 var(--ink);
+  }
+
+  .boundary-card {
+    min-height: 15rem;
+    padding: 1.5rem;
+    border: 1px solid var(--ink);
+    background: var(--panel);
+  }
+
+  .boundary-card h3 {
+    margin-top: 2rem;
+  }
+
+  .boundary-card p {
+    margin-top: 0.7rem;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .contract-actions {
+    padding-top: 1.5rem;
+  }
+
+  @media (max-width: 767.98px) {
+    .guide-section {
+      scroll-margin-top: 4rem;
+    }
+  }
+</style>
