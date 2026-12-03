@@ -84,13 +84,13 @@ const accessibleDomSnippet = `<!-- Align DOM & visual order (header -> nav -> ma
   <footer class="og-area og-area--footer">Footer</footer>
 </div>`;
 
-const classicMockupSnippet = `<!-- outgrid.css (8.6 KB gzipped) includes Meyer reset + unprefixed helpers -->
+const archiveSnippet = `<!-- 2020 Archive (outgrid.css, 8.6 KB gzipped): preserved Meyer reset + unprefixed 2020 utilities -->
 <link rel="stylesheet" href="https://simondebbarma.github.io/outgrid/css/outgrid.css" />
 
 <nav class="nav-3 p-2 background-white border">
-  <strong class="bolder">Hackathon UI</strong>
-  <a class="nav-grid-item underline-black" href="#demo">Live preview</a>
-  <button class="btn-inline background-blue text-white bor-rad-5">Deploy</button>
+  <strong class="bolder">2020 Archive</strong>
+  <a class="nav-grid-item underline-black" href="#demo">Unprefixed utilities</a>
+  <button class="btn-inline background-blue text-white bor-rad-5">Preserved CSS</button>
 </nav>`;
 ---
 
@@ -251,22 +251,22 @@ const classicMockupSnippet = `<!-- outgrid.css (8.6 KB gzipped) includes Meyer r
     <section class="guide-section" id="classic-vs-core" aria-labelledby="guide-bundles">
       <div class="section-heading og-layout og-layout--split og-layout--items-end">
         <div class="og-area og-area--left">
-          <p class="eyebrow">04 / Core vs. classic utilities</p>
-          <h2 id="guide-bundles">Pick the bundle that matches the project stage.</h2>
+          <p class="eyebrow">04 / Core vs. 2020 Archive</p>
+          <h2 id="guide-bundles">Modern core for apps; 2020 Archive for posterity.</h2>
         </div>
         <p class="og-area og-area--right">
-          Production apps should almost always take <code>outgrid-core.min.css</code>. Keep <code>outgrid.css</code> in your back pocket for throwaway speed.
+          Every new project should start with <code>outgrid-core.min.css</code>. <code>outgrid.css</code> remains preserved intact as a 2020 time capsule of Outgrid's original unprefixed Sass experiment.
         </p>
       </div>
 
       <div class="og-layout og-layout--split og-layout--items-start">
         <article class="bundle-card bundle-card--core og-area og-area--left d-flex flex-col jcsb">
           <div>
-            <p class="demo-label">Production &amp; existing design systems</p>
+            <p class="demo-label">Modern core · Active recommendation</p>
             <h3><code>outgrid-core.min.css</code> · 2.5 KB gzip</h3>
             <p class="guide-copy">
               Ships the 50 recipes, 5 structural primitives, 14 named regions, <code>.og-grid</code> helpers, <code>.og-subgrid</code>, and
-              <code>.og-container</code>. Zero reset, zero unprefixed classes—safe to drop into long-lived apps.
+              <code>.og-container</code>. Zero reset, zero unprefixed classes—built for long-lived production codebases.
             </p>
           </div>
           <p class="guide-hint mt-2">
@@ -276,18 +276,18 @@ const classicMockupSnippet = `<!-- outgrid.css (8.6 KB gzipped) includes Meyer r
 
         <div class="og-area og-area--right min-w-0 og-layout og-layout--stack">
           <article class="bundle-card og-area">
-            <p class="demo-label">Hackathons &amp; quick mockups</p>
+            <p class="demo-label">2020 Archive · Time capsule</p>
             <h3><code>outgrid.css</code> · 8.6 KB gzip</h3>
             <p class="guide-copy">
-              Adds the original 2020 unprefixed utilities (<code>.nav-1..40</code>, <code>.btn</code>,
-              <code>.d-flex</code>, <code>.p-*</code>, <code>.overlay-greydient</code>) and Meyer reset—handy for
-              single-file demos when you do not want to author custom CSS at all.
+              Preserves the original 2020 unprefixed utilities (<code>.nav-1..40</code>, <code>.btn</code>,
+              <code>.d-flex</code>, <code>.p-*</code>, <code>.overlay-greydient</code>) and Meyer reset intact—kept as
+              an archival reference showing how Outgrid evolved into its zero-reset grid contract.
             </p>
             <p class="guide-hint mt-1">
-              <a class="underline" href={`${base}components/`}>Browse Classic Utilities (2020) →</a>
+              <a class="underline" href={`${base}components/`}>Explore the 2020 Archive →</a>
             </p>
           </article>
-          <CodeSample label="Single-file hackathon mockup" code={classicMockupSnippet} />
+          <CodeSample label="Preserved 2020 Archive snapshot" code={archiveSnippet} />
         </div>
       </div>
     </section>

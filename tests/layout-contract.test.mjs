@@ -274,7 +274,7 @@ test('entire showcase site uses Outgrid layouts and grids without custom grid/fl
   assert.match(layouts, /data-copy-code/);
 
   const components = readFileSync(join(root, 'dist/components/index.html'), 'utf8');
-  assert.match(components, /Classic Utilities \(2020\)/);
+  assert.match(components, /2020 Archive/);
   assert.match(components, /classic-callout/);
 
   const guides = readFileSync(join(root, 'dist/guides/index.html'), 'utf8');

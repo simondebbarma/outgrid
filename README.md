@@ -20,7 +20,7 @@ Drop the lean core stylesheet directly into `<head>` for instant prototyping (ze
 | Bundle | Includes | Raw | Gzipped |
 | --- | --- | --- | --- |
 | [`css/outgrid-core.min.css`](css/outgrid-core.min.css) | 50 layouts, 5 primitives, opt-in container queries, grid/area helpers (no reset) | `16.3 KB` | **`2.5 KB`** |
-| [`css/outgrid.css`](css/outgrid.css) (`outgrid.min.css`) | Core + original 2020 unprefixed utilities & reset | `49.3 KB` (`38.9 KB` min) | **`8.6 KB`** (`7.9 KB` min) |
+| [`css/outgrid.css`](css/outgrid.css) (`outgrid.min.css`) | Core + preserved 2020 Archive utilities & reset (time capsule) | `49.3 KB` (`38.9 KB` min) | **`8.6 KB`** (`7.9 KB` min) |
 
 ## Before / after checkout example
 
