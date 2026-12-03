@@ -120,6 +120,32 @@ test('internal showcase links resolve in the static output', () => {
   }
 });
 
+test('homepage explains the product and delivery model early', () => {
+  const homepage = readFileSync(join(root, 'dist/index.html'), 'utf8');
+  const plainText = homepage.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').toLowerCase();
+
+  assert.match(plainText, /responsive css grid/i);
+  assert.match(plainText, /dashboards|checkouts|galleries|editorial/i);
+  assert.match(plainText, /css framework|stylesheet|sass/i);
+  assert.doesNotMatch(plainText, /npm install outgrid/);
+
+  const beforeAfter = homepage.indexOf('One layout, less grid math');
+  const firstFeature = homepage.indexOf('What you can build');
+  assert.ok(beforeAfter >= 0, 'Homepage should include a before/after example');
+  assert.ok(firstFeature >= 0, 'Homepage should include feature explanation');
+  assert.ok(beforeAfter < firstFeature, 'Before/after should appear before abstract feature copy');
+});
+
+test('primary navigation avoids contract jargon', () => {
+  const homepage = readFileSync(join(root, 'dist/index.html'), 'utf8');
+  const nav = homepage.match(/<nav class="primary-nav"[\s\S]*?<\/nav>/)?.[0] ?? '';
+
+  assert.match(nav, />Layouts</);
+  assert.match(nav, />Install</);
+  assert.match(nav, />How it works</);
+  assert.doesNotMatch(nav, />Contract</);
+});
+
 test('exposes contract measurements for regressions', () => {
   const cssBytes = Buffer.byteLength(css);
   const runtimeDependencies = 0;

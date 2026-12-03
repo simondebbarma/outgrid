@@ -1,7 +1,7 @@
 {
   "name": "outgrid",
   "version": "0.1.0",
-  "description": "Semantic layout contracts for modern interfaces, powered by native CSS Grid",
+  "description": "Responsive CSS Grid page layouts with semantic sections",
   "type": "module",
   "scripts": {
     "dev": "astro dev",

@@ -6,19 +6,20 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description?: string;
-  active?: 'home' | 'components' | 'layouts' | 'contract' | 'migration';
+  active?: 'home' | 'components' | 'layouts' | 'how-it-works' | 'migration';
 }
 
 const {
   title,
-  description = 'A composable 12-column CSS framework built with CSS Grid.',
+  description = 'Responsive CSS Grid page layouts you can copy into a website.',
   active = 'home',
 } = Astro.props;
 const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
 const links = [
   { href: base, label: 'Overview', key: 'home' },
-  { href: `${base}layouts/`, label: 'Recipes', key: 'layouts' },
-  { href: `${base}contract/`, label: 'Contract', key: 'contract' },
+  { href: `${base}layouts/`, label: 'Layouts', key: 'layouts' },
+  { href: `${base}#install`, label: 'Install', key: 'home' },
+  { href: `${base}contract/`, label: 'How it works', key: 'how-it-works' },
   { href: `${base}migration/`, label: 'Migration', key: 'migration' },
   { href: `${base}components/`, label: 'Utilities', key: 'components' },
 ];
@@ -59,7 +60,7 @@ const links = [
     <footer class="site-footer">
       <div class="site-footer__inner">
         <Brand compact />
-        <p>CSS Grid primitives for interfaces that need room to evolve.</p>
+        <p>Responsive CSS layouts for pages and interfaces.</p>
         <p class="site-footer__meta">MIT licensed · Built with Astro</p>
       </div>
     </footer>
