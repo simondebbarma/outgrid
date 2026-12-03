@@ -595,7 +595,7 @@ const extraLabSnippets = Object.fromEntries(
 
 .gallery {
   --og-min-track: 10rem;
-  --og-density: dense;
+  --og-auto-flow: dense;
 }`} />
         </ShowcaseCard>
 
@@ -958,11 +958,14 @@ const extraLabSnippets = Object.fromEntries(
 
       <div class="primitive-split--spaced og-layout og-layout--split">
         <div class="primitive-card og-area og-area--left">
-          <p class="demo-label">New · .og-ratio (--16x9, --4x3, --1x1) &amp; .og-cluster</p>
+          <p class="demo-label">New · .og-ratio--16x9 / --4x3 / --1x1, .og-ratio (--og-ratio) &amp; .og-cluster</p>
           <div class="og-grid og-grid--fixed-3 og-layout--tight ratio-demo-grid mt-1">
-            <div class="og-ratio og-ratio--16x9 demo-region demo-region--acid"><span>.og-ratio--16x9</span></div>
+            <div class="og-ratio--16x9 demo-region demo-region--acid"><span>.og-ratio--16x9</span></div>
             <div class="og-ratio--4x3 demo-region demo-region--coral"><span>.og-ratio--4x3</span></div>
             <div class="og-ratio--1x1 demo-region demo-region--blue"><span>.og-ratio--1x1</span></div>
+          </div>
+          <div class="og-ratio ratio-custom-demo demo-region mt-2" style="--og-ratio: 4 / 1">
+            <span>.og-ratio (custom --og-ratio: 4 / 1)</span>
           </div>
           <div class="og-cluster mt-2" aria-label="Wrapped tag cluster">
             <span class="bp-toggle">.og-cluster</span>
@@ -1000,9 +1003,11 @@ const extraLabSnippets = Object.fromEntries(
   </footer>
 </div>
 
-<figure class="og-ratio og-ratio--16x9">...</figure>
+<!-- Aspect-ratio presets & custom ratio hook -->
+<figure class="og-ratio--16x9">...</figure>
 <figure class="og-ratio--4x3">...</figure>
 <figure class="og-ratio--1x1">...</figure>
+<figure class="og-ratio" style="--og-ratio: 21 / 9">...</figure>
 
 <section class="og-grid og-grid--cols-3">
   <article class="og-subgrid og-area--row-span-3">
@@ -1497,7 +1502,7 @@ const extraLabSnippets = Object.fromEntries(
 
   .gallery-demo {
     --og-min-track: 9rem;
-    --og-density: dense;
+    --og-auto-flow: dense;
   }
 
   .gallery-demo figure {
@@ -1936,35 +1941,6 @@ const extraLabSnippets = Object.fromEntries(
     transition: width 180ms ease;
   }
 
-  .api-matrix {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.85rem;
-    text-align: left;
-  }
-
-  .api-matrix th,
-  .api-matrix td {
-    padding: 0.75rem 0.9rem;
-    border-bottom: 1px solid var(--line);
-    vertical-align: top;
-  }
-
-  .api-matrix th {
-    color: var(--paper);
-    background: var(--ink);
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .api-matrix code {
-    font-family: "SFMono-Regular", Consolas, monospace;
-    font-size: 0.78rem;
-    font-weight: 700;
-  }
-
   @media (max-width: 767.98px) {
     .viewport-lab__field,
     .viewport-lab__field select {
@@ -2261,8 +2237,11 @@ const extraLabSnippets = Object.fromEntries(
     const updateFrameScale = () => {
       const available = Math.max(240, stage.clientWidth - 32);
       const scale = Math.min(1, available / currentWidth);
-      const rawHeight = 380;
+      const minHeight = currentWidth < 768 ? 540 : currentWidth < 1200 ? 420 : 380;
       iframe.style.width = `${currentWidth}px`;
+      iframe.style.height = `${minHeight}px`;
+      const docHeight = iframe.contentDocument?.body?.scrollHeight ?? 0;
+      const rawHeight = docHeight > 0 ? Math.min(680, Math.max(minHeight, docHeight + 16)) : minHeight;
       iframe.style.height = `${rawHeight}px`;
       iframe.style.transform = `scale(${scale})`;
       frameWrap.style.width = `${Math.round(currentWidth * scale)}px`;
@@ -2281,6 +2260,7 @@ const extraLabSnippets = Object.fromEntries(
       });
     };
 
+    iframe.addEventListener('load', updateFrameScale);
     recipeSelect.addEventListener('change', renderIframe);
     rangeInput.addEventListener('input', () => {
       currentWidth = Number(rangeInput.value);

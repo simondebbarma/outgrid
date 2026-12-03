@@ -792,6 +792,44 @@ a {
   color: var(--muted);
 }
 
+.property-table-wrap {
+  border: 1px solid var(--ink);
+  background: var(--panel);
+}
+
+.api-matrix {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  text-align: left;
+}
+
+.api-matrix th,
+.api-matrix td {
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.api-matrix tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.api-matrix th {
+  color: var(--paper);
+  background: var(--ink);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.api-matrix code {
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
 @media (min-width: 768px) {
   .metric {
     border-right: 1px solid var(--line);
