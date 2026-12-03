@@ -8,17 +8,17 @@ Outgrid's primary API is a small set of semantic layout contracts. A contract de
 
 The following are supported public APIs:
 
-- `.og-layout` and `.og-grid`
+- `.og-layout`, `.og-grid`, and `.og-subgrid` (inside `@supports (grid-template-columns: subgrid)`)
 - `.og-layout--blog`, `--split`, `--dashboard`, `--hero`, `--product`, `--gallery`, and `--shell`
 - `.og-layout--comparison`, `--master-detail`, `--docs`, and `--checkout`
-- `.og-area` and the named `.og-area--*` region classes
+- `.og-area`, the named `.og-area--*` region classes, and `.og-area--start`, `.og-area--center`, `.og-area--end`
 - The documented `--og-*` custom properties
 - `.og-grid--auto-fit`, `.og-grid--auto-fill`, and `.og-grid--dense`
 - `.og-motion--fade`, `.og-motion--lift`, and `.og-motion--reveal`
 
 ### Compatibility
 
-The unnamespaced utility API and `.blog` aliases remain available for existing projects. They are not the preferred starting point for a new page. Examples that need `-md-*` or `-lg-*` coordinate utilities should be migrated to a named recipe when the structure becomes meaningful.
+The unnamespaced utility API and `.blog` aliases remain available for existing projects in `css/outgrid.css` (`sass/main.scss`). New projects that only need semantic recipes and motion hooks should use `css/outgrid-core.css` (`sass/core.scss`), which ships without the global reset or legacy coordinate utilities. Examples that need `-md-*` or `-lg-*` coordinate utilities should be migrated to a named recipe when the structure becomes meaningful.
 
 ## Anatomy
 
@@ -58,7 +58,7 @@ The default contract is:
 - At 768px: the recipe's first named multi-track template
 - At 1200px: wider columns and, where useful, an additional three-track template
 
-Use `--og-columns-md` and `--og-columns-lg` to replace recipe tracks. Use `--og-template-md` or `--og-rows-md` only when the project intentionally replaces the documented medium layout.
+Use `--og-columns-md` and `--og-columns-lg` to replace recipe tracks. `--og-columns-lg` falls back to `--og-columns-md` and then `--og-columns`, so a medium-breakpoint column override stays active at wide viewports unless overridden at 1200px. Use `--og-template-md`, `--og-template-lg`, or `--og-rows-md` only when the project intentionally replaces the documented template or row tracks.
 
 Container queries are an application concern today. A parent with constrained width may override the recipe with regular CSS when viewport breakpoints do not describe the available space accurately.
 
@@ -68,11 +68,12 @@ Container queries are an application concern today. A parent with constrained wi
 | --- | --- | --- |
 | `--og-columns` | Base grid tracks | `1fr` |
 | `--og-columns-md` | Tracks at the 768px breakpoint | Recipe-specific |
-| `--og-columns-lg` | Tracks at the 1200px breakpoint | Recipe-specific |
+| `--og-columns-lg` | Tracks at the 1200px breakpoint | `--og-columns-md`, `--og-columns`, or recipe-specific |
 | `--og-rows` | Base rows | `auto` |
 | `--og-rows-md` | Medium-breakpoint rows | `--og-rows` or `auto` |
 | `--og-template` | Base named areas | `none` |
 | `--og-template-md` | Medium-breakpoint named areas | Recipe-specific |
+| `--og-template-lg` | Wide-breakpoint named areas (`master-detail`) | Recipe-specific |
 | `--og-gap` | Row and column gap | `1rem` |
 | `--og-auto-flow` | Automatic item placement | `row` |
 | `--og-min-track` | Minimum gallery or auto-grid track | `15rem` or `16rem` |
@@ -126,4 +127,4 @@ Outgrid is CSS-only. Motion classes do not own library state:
 </article>
 ```
 
-Application code may target `.og-*` classes or `data-og-motion-state`, while Three.js and canvas libraries may fill a `.og-area--media` region. Respect `prefers-reduced-motion`, and keep meaningful content present when JavaScript does not initialize.
+Application code may target `.og-*` classes or `data-og-motion-state` (`hidden` sets `opacity: 0` on `.og-motion--fade` and `.og-motion--reveal`), while Three.js and canvas libraries may fill a `.og-area--media` region. Respect `prefers-reduced-motion`, and keep meaningful content present when JavaScript does not initialize.

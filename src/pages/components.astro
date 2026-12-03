@@ -2,8 +2,55 @@
 import CodeSample from '../components/CodeSample.astro';
 import ShowcaseCard from '../components/ShowcaseCard.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
+import '../../sass/main.scss';
 
 const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+const cropSvg = `data:image/svg+xml;utf8,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" fill="#5f8cff"/><circle cx="52" cy="90" r="34" fill="#dfff4f" stroke="#11130f" stroke-width="4"/><circle cx="160" cy="90" r="34" fill="#ff795f" stroke="#11130f" stroke-width="4"/><circle cx="268" cy="135" r="30" fill="#fffef8" stroke="#11130f" stroke-width="4"/></svg>`,
+)}`;
+
+const utilityGroups = [
+  [
+    'Alignment (_align.scss)',
+    '.ais, .acs, .ass, .jcs, .jis, .jss · .aic, .acc, .asc, .jcc, .jic, .jsc · .aie, .ace, .ase, .jce, .jie, .jse · .jcsa, .jcsb, .jcse · .tal, .tac, .tar · .centered-margin',
+  ],
+  [
+    'Display & Flex (_displays.scss)',
+    '.d-flex, .d-inline, .d-inflex, .d-inblock · .flex-col, .flex-col-rev, .flex-row, .flex-row-rev',
+  ],
+  [
+    'Links (_links.scss)',
+    '.no-decoration, .underline, .underline-red, .underline-black, .underline-nohover, .hover-underline, .hover-underline-red, .hover-underline-black',
+  ],
+  [
+    'Media (_media.scss)',
+    '.image-cover, .image-cover-center, .image-cover-left, .image-cover-right, .image-cover-center-top, .image-cover-bottom, .image-span',
+  ],
+  [
+    'Color & Borders (_color.scss, _styling.scss, _button.scss)',
+    '.background-green, .background-red, .background-blue, .background-white, .overlay-greydient · .text-white, .text-green, .text-red, .text-blue, .text-black · .btn, .border, .bor-rad-1..50',
+  ],
+  [
+    'Typography (_text.scss)',
+    '.heading1..heading6 (vw display scale) · .text-uppercase, .text-capitalize, .bolder',
+  ],
+  [
+    'Spacing & Size (_spacing.scss)',
+    '.m-auto, .mx-auto, .my-auto, .m-md-auto, .mx-md-auto, .my-md-auto, .m-lg-auto, .mx-lg-auto, .my-lg-auto · .gg-0..5, .cg-0..5, .rg-0..5 · .p-0..5, .px-0..5, .py-0..5, .pt-0..5, .pr-0..5, .pb-0..5, .pl-0..5 · .m-0..5, .mx-0..5, .my-0..5, .mt-0..5, .mr-0..5, .mb-0..5, .ml-0..5 · negative margins .m-n0..n5, .mx-n0..n5, .my-n0..n5, .mt-n0..n5, .mr-n0..n5, .mb-n0..n5, .ml-n0..n5 · .w0..w250, .h0..h250 (px)',
+  ],
+  [
+    'Navbar (_navbar.scss)',
+    '.nav-1..nav-40, .nav-grid-item, .nav-grid-item-right, .border-left, .border-right, .nav-flex, .nav-flex-item, .nav-flex-item-right, .no-shrink, .rounded',
+  ],
+  [
+    'Legacy 12-Col Grid (_grid.scss)',
+    '.d-grid, .d-sm-grid, .d-md-grid, .d-lg-grid · .container, .container-percentage, .container-auto-rows, .aut, .autoflow-dense · .autofit-5..1000 & .autofill-5..1000 (+ -md- / -lg-) · .container-1-1..12-12, .container-percentage-1-1..12-12, .area-1-1..12-12, .col-1-1..12-12, .row-1-1..12-12 · .col-1..12, .col-start-1..12, .col-end-1..12, .row-1..12, .row-start-1..12, .row-end-1..12 (+ -md- / -lg-). Note: -sm- variants mirror base unprefixed rules for legacy compatibility.',
+  ],
+  [
+    'Legacy Blog (_blog.scss)',
+    '.blog, .blog-content, .blog-aside-left, .blog-aside-right, .blog-header, .blog-column',
+  ],
+];
 ---
 
 <SiteLayout
@@ -33,6 +80,7 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
       <a href="#alignment">Alignment</a>
       <a href="#media">Media</a>
       <a href="#motion">Motion</a>
+      <a href="#api-index">Full API index</a>
     </div>
   </nav>
 
@@ -124,10 +172,11 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
     <ShowcaseCard
       id="grid"
       eyebrow="Layout utilities"
-      title="12-column grid"
-      description="Combine explicit container dimensions, spans, starts, and ends. Add -sm, -md, or -lg for responsive placement."
+      title="12-column & responsive utilities"
+      description="Combine explicit container dimensions, spans, starts, and ends. Toggle the breakpoint preview above to inspect responsive track changes."
+      preview
     >
-      <div class="grid-demo container-4-3 gg-1">
+      <div class="grid-demo container-4-3 gg-1 responsive-legacy-demo">
         <div class="grid-cell area-2-1 demo-panel--acid">area-2-1</div>
         <div class="grid-cell area-1-2 demo-panel--coral">area-1-2</div>
         <div class="grid-cell area-1-1 demo-panel--blue">area-1-1</div>
@@ -158,10 +207,10 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
         <div class="p-3">.p-3</div>
         <div class="px-4 py-2">.px-4 .py-2</div>
       </div>
-      <div class="dimension-demo mt-3 h40">
-        <span class="w100">.w100</span>
-        <span class="w150">.w150</span>
-        <span class="mx-auto">.mx-auto</span>
+      <div class="dimension-demo mt-3">
+        <span class="w100 h40">.w100 .h40</span>
+        <span class="w150 h40">.w150 .h40</span>
+        <span class="mx-auto px-2 h40">.mx-auto</span>
       </div>
       <CodeSample slot="code" code={`<div class="p-3 my-2 mx-auto w200">Spaced</div>`} />
     </ShowcaseCard>
@@ -191,26 +240,40 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
       id="media"
       eyebrow="Component"
       title="Media crops"
-      description="Keep images responsive and choose where the crop anchors. The source artwork below is generated in CSS, so the demo has no network dependency."
+      description="Keep <img> elements responsive and choose where object-fit: cover anchors (left, center, right, top, bottom, or full grid span)."
     >
       <div class="media-demo d-grid container-3-1 gg-2">
-        <div class="crop crop--left"><span>.image-cover-left</span></div>
-        <div class="crop crop--center"><span>.image-cover-center</span></div>
-        <div class="crop crop--bottom"><span>.image-cover-bottom</span></div>
+        <figure class="crop-frame">
+          <img class="image-cover-left" src={cropSvg} alt="Left crop anchor preview" />
+          <figcaption>.image-cover-left</figcaption>
+        </figure>
+        <figure class="crop-frame">
+          <img class="image-cover-center" src={cropSvg} alt="Center crop anchor preview" />
+          <figcaption>.image-cover-center</figcaption>
+        </figure>
+        <figure class="crop-frame">
+          <img class="image-cover-right" src={cropSvg} alt="Right crop anchor preview" />
+          <figcaption>.image-cover-right</figcaption>
+        </figure>
+        <figure class="crop-frame crop-frame--span">
+          <img class="image-span image-cover-bottom" src={cropSvg} alt="Full span bottom crop anchor preview" />
+          <figcaption>.image-span .image-cover-bottom</figcaption>
+        </figure>
       </div>
-      <CodeSample slot="code" code={`<img class="image-cover-center-top" src="photo.jpg" alt="..." />`} />
+      <CodeSample slot="code" code={`<img class="image-cover-center-top" src="photo.jpg" alt="..." />
+<img class="image-span image-cover-bottom" src="banner.jpg" alt="..." />`} />
     </ShowcaseCard>
 
     <ShowcaseCard
       id="motion"
       eyebrow="Integration hooks"
       title="Motion without ownership"
-      description="Fade, lift, and reveal transitions stay library-neutral and disable transform transitions for reduced-motion users."
+      description="Fade, lift, and reveal transitions respond to hover or data-og-motion-state and disable transform transitions for reduced-motion users."
     >
-      <div class="motion-demo d-grid autofit-180 gg-2">
-        <div class="motion-tile og-motion--fade">
+      <div class="d-grid autofit-180 gg-2">
+        <div class="motion-tile og-motion--fade" data-motion-demo data-og-motion-state="visible">
           <span>.og-motion--fade</span>
-          <small>opacity</small>
+          <small>opacity + hidden state</small>
         </div>
         <div class="motion-tile og-motion--lift">
           <span>.og-motion--lift</span>
@@ -218,16 +281,33 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
         </div>
         <div class="motion-tile og-motion--reveal" data-motion-demo data-og-motion-state="visible">
           <span>.og-motion--reveal</span>
-          <small>attribute-driven</small>
+          <small>opacity + translateY</small>
         </div>
       </div>
       <button class="site-button site-button--secondary motion-demo__button" type="button" data-motion-toggle>
-        Toggle reveal state
+        Toggle hidden state
       </button>
-      <CodeSample slot="code" code={`<article class="og-motion--reveal" data-og-motion-state="hidden">
-  Application controls visibility
-</article>`} />
+      <CodeSample slot="code" code={`<article class="og-motion--fade" data-og-motion-state="hidden">Fade</article>
+<article class="og-motion--reveal" data-og-motion-state="hidden">Reveal</article>`} />
     </ShowcaseCard>
+
+    <section class="showcase-card" id="api-index" aria-labelledby="api-index-title">
+      <header class="showcase-card__header">
+        <p class="eyebrow">Complete reference</p>
+        <h2 id="api-index-title">Every compatibility &amp; utility class</h2>
+        <p class="showcase-card__description">Complete inventory of legacy and utility classes exported by css/outgrid.css (sass/main.scss). For new layout work, prefer css/outgrid-core.min.css.</p>
+      </header>
+      <div class="showcase-card__demo">
+        <div class="utility-index">
+          {utilityGroups.map(([groupName, classesList]) => (
+            <article class="utility-index__group">
+              <h3>{groupName}</h3>
+              <p><code>{classesList}</code></p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
   </div>
 </SiteLayout>
 
@@ -331,15 +411,15 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
 
   .dimension-demo {
     display: flex;
+    flex-wrap: wrap;
     width: 100%;
-    height: auto;
     align-items: center;
     gap: 0.75rem;
   }
 
   .dimension-demo span {
     display: inline-grid;
-    min-height: 2.75rem;
+    max-width: 100%;
     place-items: center;
   }
 
@@ -365,44 +445,31 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
   }
 
   .media-demo {
-    height: 18rem;
+    height: auto;
+    grid-auto-rows: 11rem;
   }
 
-  .crop {
+  .crop-frame {
     position: relative;
     min-width: 0;
     overflow: hidden;
     border: 1px solid var(--ink);
-    background:
-      radial-gradient(circle at var(--crop-x) var(--crop-y), var(--acid) 0 15%, transparent 16%),
-      repeating-linear-gradient(45deg, var(--blue) 0 1rem, var(--coral) 1rem 2rem);
   }
 
-  .crop span {
+  .crop-frame--span {
+    grid-column: 1 / -1;
+  }
+
+  .crop-frame figcaption {
     position: absolute;
     right: 0.5rem;
     bottom: 0.5rem;
     left: 0.5rem;
     padding: 0.4rem;
     color: var(--paper);
-    background: rgb(17 19 15 / 82%);
+    background: rgb(17 19 15 / 84%);
     font-size: 0.7rem;
     text-align: center;
-  }
-
-  .crop--left {
-    --crop-x: 10%;
-    --crop-y: 50%;
-  }
-
-  .crop--center {
-    --crop-x: 50%;
-    --crop-y: 50%;
-  }
-
-  .crop--bottom {
-    --crop-x: 50%;
-    --crop-y: 90%;
   }
 
   .motion-tile {
@@ -425,43 +492,51 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
     cursor: pointer;
   }
 
-  .og-motion--fade:hover {
-    opacity: 0.4;
+  .utility-index {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr 1fr;
   }
 
-  @media (max-width: 760px) {
+  .utility-index__group {
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--line);
+    background: var(--paper);
+  }
+
+  .utility-index__group h3 {
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 800;
+  }
+
+  .utility-index__group code {
+    color: var(--muted);
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 0.78rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 767.98px) {
     .swatch-grid,
-    .spacing-demo {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .dimension-demo {
-      align-items: stretch;
-      flex-direction: column;
-    }
-
-    .dimension-demo span {
-      width: 100% !important;
-    }
-
-    .media-demo {
-      height: auto;
+    .spacing-demo,
+    .utility-index {
       grid-template-columns: 1fr;
     }
 
-    .crop {
-      min-height: 10rem;
+    .media-demo {
+      grid-template-columns: 1fr;
     }
   }
 </style>
 
 <script>
   const toggle = document.querySelector<HTMLButtonElement>('[data-motion-toggle]');
-  const reveal = document.querySelector<HTMLElement>('[data-motion-demo]');
+  const motionTargets = document.querySelectorAll<HTMLElement>('[data-motion-demo]');
 
   toggle?.addEventListener('click', () => {
-    if (!reveal) return;
-    reveal.dataset.ogMotionState =
-      reveal.dataset.ogMotionState === 'hidden' ? 'visible' : 'hidden';
+    motionTargets.forEach((el) => {
+      el.dataset.ogMotionState = el.dataset.ogMotionState === 'hidden' ? 'visible' : 'hidden';
+    });
   });
 </script>

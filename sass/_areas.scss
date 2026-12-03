@@ -17,8 +17,7 @@
   @include layout();
 }
 
-.og-grid--auto-fit,
-.og-grid--auto-fill {
+.og-grid--auto-fit {
   grid-template-columns: repeat(auto-fit, minmax(var(--og-min-track, 16rem), 1fr));
 }
 

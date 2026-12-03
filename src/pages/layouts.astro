@@ -2,6 +2,22 @@
 import CodeSample from '../components/CodeSample.astro';
 import ShowcaseCard from '../components/ShowcaseCard.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
+import '../../sass/layouts/_blog.scss';
+
+const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+const matrixRows = [
+  ['.og-layout--blog', 'main, left, right', 'main → left → right', 'left main right', 'Widened 3-track'],
+  ['.og-layout--split', 'left, right', 'left → right', 'left right (1:1)', '1.25fr : 1fr'],
+  ['.og-layout--dashboard', 'header, sidebar, main, footer', 'header → sidebar → main → footer', 'header / sidebar main / footer', 'Widened sidebar + main'],
+  ['.og-layout--hero', 'main, media, overlay', 'main → media → overlay', 'main+overlay | media', 'Supports --og-columns-lg'],
+  ['.og-layout--product', 'media, details, purchase', 'media → details → purchase', 'media | details+purchase', 'Widened 2-track'],
+  ['.og-layout--gallery', '.og-area children', 'auto-fit 15rem+ tracks', 'auto-fit 15rem+ tracks', 'Controlled via --og-min-track'],
+  ['.og-layout--shell', 'navigation, toolbar, main, status', 'navigation → toolbar → main → status', 'nav / toolbar main / status', 'Widened 2-track'],
+  ['.og-layout--comparison', 'left, right, footer', 'left → right → footer', 'left right / footer', 'Supports --og-columns-lg'],
+  ['.og-layout--master-detail', 'sidebar, main, toolbar', 'sidebar → main → toolbar', 'sidebar main / toolbar', '3-track: sidebar main toolbar'],
+  ['.og-layout--docs', 'navigation, main, sidebar', 'navigation → main → sidebar', 'navigation main sidebar', 'Widened 3-track'],
+  ['.og-layout--checkout', 'main, sidebar, purchase', 'main → sidebar → purchase', 'main | sidebar+purchase', 'Widened 2-track'],
+];
 ---
 
 <SiteLayout
@@ -16,12 +32,13 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     </div>
     <p class="page-intro__aside">
       Recipes stack in source order on small screens and introduce named tracks at 768px.
-      At 1200px, wide layouts gain another refinement. The recipes do not hide content or change focus order.
+      At 1200px, wide layouts gain another refinement. Preview any breakpoint inline or in the live viewport lab below without resizing your browser.
     </p>
   </header>
 
   <nav class="page-nav" aria-label="Layout sections">
     <div class="page-nav__inner">
+      <a href="#viewport-lab">Viewport lab</a>
       <a href="#blog">Blog</a>
       <a href="#split">Split</a>
       <a href="#dashboard">Dashboard</a>
@@ -34,8 +51,69 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       <a href="#docs">Docs</a>
       <a href="#checkout">Checkout</a>
       <a href="#primitives">Primitives</a>
+      <a href="#customization">Nesting &amp; tokens</a>
+      <a href="#matrix">Region matrix</a>
     </div>
   </nav>
+
+  <section class="page-shell viewport-lab" id="viewport-lab" aria-labelledby="viewport-lab-title" data-core-css={`${base}css/outgrid-core.min.css`}>
+    <div class="viewport-lab__header">
+      <div>
+        <p class="eyebrow">Responsive inspector</p>
+        <h2 id="viewport-lab-title">Test real CSS breakpoints without resizing your window.</h2>
+      </div>
+      <div class="viewport-lab__global">
+        <span class="demo-label">All cards below:</span>
+        <div class="bp-toggle-group" role="group" aria-label="Switch all layout cards">
+          <button class="bp-toggle" type="button" data-global-bp="auto" aria-pressed="true">Auto</button>
+          <button class="bp-toggle" type="button" data-global-bp="mobile" aria-pressed="false">&lt; 768px</button>
+          <button class="bp-toggle" type="button" data-global-bp="medium" aria-pressed="false">768px+</button>
+          <button class="bp-toggle" type="button" data-global-bp="wide" aria-pressed="false">1200px+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="viewport-lab__controls">
+      <label class="viewport-lab__field">
+        <span>Recipe</span>
+        <select data-lab-recipe>
+          <option value="blog">Blog (.og-layout--blog)</option>
+          <option value="split">Split (.og-layout--split)</option>
+          <option value="dashboard" selected>Dashboard (.og-layout--dashboard)</option>
+          <option value="hero">Hero (.og-layout--hero)</option>
+          <option value="product">Product (.og-layout--product)</option>
+          <option value="gallery">Gallery (.og-layout--gallery)</option>
+          <option value="shell">Shell (.og-layout--shell)</option>
+          <option value="comparison">Comparison (.og-layout--comparison)</option>
+          <option value="master-detail">Master/detail (.og-layout--master-detail)</option>
+          <option value="docs">Documentation (.og-layout--docs)</option>
+          <option value="checkout">Checkout (.og-layout--checkout)</option>
+          <option value="nested">Nested Shell + Gallery</option>
+        </select>
+      </label>
+
+      <div class="viewport-lab__presets" role="group" aria-label="Iframe viewport width presets">
+        <button class="bp-toggle" type="button" data-lab-width="375" aria-pressed="false">Mobile 375px</button>
+        <button class="bp-toggle" type="button" data-lab-width="820" aria-pressed="true">Medium 820px</button>
+        <button class="bp-toggle" type="button" data-lab-width="1240" aria-pressed="false">Wide 1240px</button>
+      </div>
+
+      <label class="viewport-lab__slider">
+        <span>Width: <strong data-lab-readout>820px · Medium (≥768px)</strong></span>
+        <input type="range" min="320" max="1360" step="10" value="820" data-lab-range />
+      </label>
+    </div>
+
+    <div class="viewport-lab__stage" data-lab-stage>
+      <div class="viewport-lab__frame-wrap" data-lab-wrap>
+        <iframe
+          class="viewport-lab__iframe"
+          title="Live Outgrid responsive viewport preview"
+          data-lab-iframe
+        ></iframe>
+      </div>
+    </div>
+  </section>
 
   <div class="page-shell showcase-stack">
     <ShowcaseCard
@@ -43,6 +121,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       eyebrow="01 / Composition"
       title="Blog"
       description="A readable primary article with optional left and right rails. The content remains first in the document."
+      preview
     >
       <div class="layout-demo og-layout og-layout--blog">
         <article class="og-area og-area--main demo-region demo-region--feature">
@@ -71,6 +150,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       eyebrow="02 / Composition"
       title="Split"
       description="Equal columns by default, with weighted tracks available through responsive custom properties."
+      preview
     >
       <div class="layout-demo split-demo og-layout og-layout--split">
         <div class="og-area og-area--left demo-region demo-region--acid">
@@ -94,13 +174,14 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       eyebrow="03 / Composition"
       title="Dashboard"
       description="A header, persistent navigation, flexible workspace, and footer share one named template."
+      preview
     >
       <div class="layout-demo dashboard-demo og-layout og-layout--dashboard" aria-label="Dashboard layout example">
         <header class="og-area og-area--header dashboard-bar">
           <strong>Northstar</strong>
           <span>Last 30 days</span>
         </header>
-        <nav class="og-area og-area--sidebar dashboard-side">
+        <nav class="og-area og-area--sidebar dashboard-side" aria-label="Dashboard navigation">
           <p class="demo-label">Workspace</p>
           <span>Overview</span><span>Reports</span><span>Team</span>
         </nav>
@@ -126,6 +207,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       eyebrow="04 / Composition"
       title="Hero and canvas"
       description="Keep accessible copy beside independent visual media, with an optional overlay area for scene controls or captions."
+      preview
     >
       <section class="layout-demo hero-demo og-layout og-layout--hero">
         <div class="og-area og-area--main hero-demo__copy">
@@ -153,6 +235,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       eyebrow="05 / Composition"
       title="Product"
       description="Media, details, and purchase decisions become distinct regions that can become a full page or a compact card."
+      preview
     >
       <section class="layout-demo product-demo og-layout og-layout--product">
         <div class="og-area og-area--media product-demo__media" role="img" aria-label="Geometric lime backpack placeholder">
@@ -180,18 +263,19 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       eyebrow="06 / Composition"
       title="Responsive gallery"
       description="Auto-fit tracks choose their own count. Minimum track size and dense placement are available as custom properties."
+      preview
     >
       <div class="layout-demo gallery-demo og-layout og-layout--gallery" aria-label="Responsive gallery example">
-        <figure><span>01</span></figure>
-        <figure><span>02</span></figure>
-        <figure><span>03</span></figure>
-        <figure><span>04</span></figure>
-        <figure><span>05</span></figure>
-        <figure><span>06</span></figure>
+        <figure class="og-area"><span>01</span></figure>
+        <figure class="og-area"><span>02</span></figure>
+        <figure class="og-area"><span>03</span></figure>
+        <figure class="og-area"><span>04</span></figure>
+        <figure class="og-area"><span>05</span></figure>
+        <figure class="og-area"><span>06</span></figure>
       </div>
       <CodeSample slot="code" code={`<div class="og-layout og-layout--gallery gallery">
-  <figure>One</figure>
-  <figure>Two</figure>
+  <figure class="og-area">One</figure>
+  <figure class="og-area">Two</figure>
 </div>
 
 .gallery {
@@ -205,19 +289,20 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       eyebrow="07 / Composition"
       title="Application shell"
       description="Brand navigation, toolbar, main workspace, and status form a full-height responsive application frame."
+      preview
     >
       <div class="layout-demo shell-demo og-layout og-layout--shell" aria-label="Application shell layout example">
-        <nav class="og-area og-area--navigation shell-nav">
+        <nav class="og-area og-area--navigation shell-nav" aria-label="Application navigation">
           <strong>Orbit</strong>
           <span>Project / Atlas</span>
         </nav>
         <div class="og-area og-area--toolbar shell-toolbar">
           <span>Files</span><span>Activity</span><span>Settings</span>
         </div>
-        <main class="og-area og-area--main shell-main">
+        <section class="og-area og-area--main shell-main" aria-label="Application workspace">
           <p class="demo-label">Application workspace</p>
           <div class="shell-cards"><div></div><div></div><div></div></div>
-        </main>
+        </section>
         <footer class="og-area og-area--status shell-status">Connected · 3 collaborators</footer>
       </div>
       <CodeSample slot="code" code={`<div class="og-layout og-layout--shell">
@@ -233,6 +318,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       eyebrow="08 / Composition"
       title="Comparison"
       description="Evaluate two alternatives with a shared conclusion while retaining a useful stacked reading order."
+      preview
     >
       <section class="layout-demo comparison-demo og-layout og-layout--comparison">
         <article class="og-area og-area--left comparison-option">
@@ -261,6 +347,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       eyebrow="09 / Composition"
       title="Master/detail"
       description="Keep a list, selected workspace, and inspector distinct. At wide widths the inspector becomes a third track."
+      preview
     >
       <section class="layout-demo master-demo og-layout og-layout--master-detail">
         <nav class="og-area og-area--sidebar master-list" aria-label="Project list">
@@ -269,11 +356,11 @@ import SiteLayout from '../layouts/SiteLayout.astro';
           <a href="#master-detail">Beacon</a>
           <a href="#master-detail">Cascade</a>
         </nav>
-        <main class="og-area og-area--main master-workspace">
+        <section class="og-area og-area--main master-workspace" aria-label="Selected project">
           <p class="demo-label">Selected project</p>
           <h3>Atlas release</h3>
           <div class="master-rows"><span></span><span></span><span></span></div>
-        </main>
+        </section>
         <aside class="og-area og-area--toolbar master-inspector">
           <p class="demo-label">Inspector</p>
           <dl><div><dt>Status</dt><dd>On track</dd></div><div><dt>Owner</dt><dd>Team 04</dd></div></dl>
@@ -291,6 +378,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       eyebrow="10 / Composition"
       title="Documentation"
       description="A local table of contents, readable article, and on-page outline remain separate landmarks at every width."
+      preview
     >
       <section class="layout-demo docs-demo og-layout og-layout--docs">
         <nav class="og-area og-area--navigation docs-nav" aria-label="Documentation sections">
@@ -324,6 +412,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       eyebrow="11 / Composition"
       title="Checkout"
       description="Keep the form first in source order, then summarize the order and place the final purchase action beside it."
+      preview
     >
       <section class="layout-demo checkout-demo og-layout og-layout--checkout">
         <form class="og-area og-area--main checkout-form">
@@ -352,21 +441,25 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 
     <ShowcaseCard
       id="primitives"
-      eyebrow="Foundation"
-      title="Grid primitives and legacy blog"
-      description="Generic grids, auto-fit, dense placement, area alignment, and the original .blog aliases remain part of the API."
+      eyebrow="Core primitives"
+      title="Auto grids, subgrid, area alignment, and legacy blog"
+      description="Generic grids (.og-grid, --auto-fit, --auto-fill, --dense), .og-subgrid, self-alignment helpers (.og-area--start, --center, --end), the .og-area--content alias, and legacy .blog compatibility."
+      preview
     >
       <div class="primitive-split">
         <div class="primitive-card">
-          <p class="demo-label">Generic auto-fit grid</p>
+          <p class="demo-label">.og-grid--auto-fit vs .og-grid--auto-fill</p>
           <div class="og-grid og-grid--auto-fit og-grid--dense primitive-grid">
-            <div class="demo-region demo-region--acid">A</div>
-            <div class="demo-region">B</div>
-            <div class="demo-region demo-region--coral">C</div>
+            <div class="og-area demo-region demo-region--acid">auto-fit A</div>
+            <div class="og-area demo-region">auto-fit B</div>
+          </div>
+          <div class="og-grid og-grid--auto-fill primitive-grid">
+            <div class="og-area demo-region demo-region--coral">auto-fill A</div>
+            <div class="og-area demo-region">auto-fill B (keeps empty tracks)</div>
           </div>
         </div>
         <div class="primitive-card">
-          <p class="demo-label">Compatibility blog aliases</p>
+          <p class="demo-label">Compatibility .blog aliases</p>
           <div class="blog legacy-blog">
             <article class="blog-content demo-region">.blog-content</article>
             <aside class="blog-aside-left demo-region">.blog-aside-left</aside>
@@ -374,14 +467,129 @@ import SiteLayout from '../layouts/SiteLayout.astro';
           </div>
         </div>
       </div>
-      <CodeSample slot="code" code={`<div class="og-grid og-grid--auto-fit og-grid--dense">...</div>
 
-<section class="blog">
-  <article class="blog-content">Article</article>
-  <aside class="blog-aside-left">Related</aside>
-  <aside class="blog-aside-right">Topics</aside>
-</section>`} />
+      <div class="primitive-split primitive-split--spaced">
+        <div class="primitive-card">
+          <p class="demo-label">.og-subgrid row alignment</p>
+          <div class="og-grid subgrid-demo">
+            <article class="og-subgrid subgrid-card">
+              <strong>Starter</strong>
+              <p>Short summary text.</p>
+              <span class="demo-label">Footer aligned</span>
+            </article>
+            <article class="og-subgrid subgrid-card">
+              <strong>Production team plan</strong>
+              <p>Longer description that normally pushes card footers out of alignment when siblings vary in height.</p>
+              <span class="demo-label">Footer aligned</span>
+            </article>
+          </div>
+        </div>
+        <div class="primitive-card">
+          <p class="demo-label">.og-area--start / --center / --end &amp; --content</p>
+          <div class="og-grid align-demo">
+            <div class="og-area og-area--start demo-region demo-region--acid">.og-area--start</div>
+            <div class="og-area og-area--center demo-region demo-region--coral">.og-area--center</div>
+            <div class="og-area og-area--end demo-region">.og-area--end</div>
+          </div>
+          <div class="og-layout og-layout--split content-alias-demo">
+            <div class="og-area og-area--content demo-region demo-region--acid">.og-area--content (aliases --main)</div>
+            <div class="og-area og-area--right demo-region">.og-area--right</div>
+          </div>
+        </div>
+      </div>
+      <CodeSample slot="code" code={`<div class="og-grid og-grid--auto-fill">...</div>
+<div class="og-grid og-grid--auto-fit og-grid--dense">...</div>
+
+<!-- Subgrid card tracks -->
+<section class="og-grid" style="--og-columns: repeat(2, minmax(0, 1fr))">
+  <article class="og-subgrid" style="grid-row: span 3">
+    <h3>Title</h3><p>Body</p><footer>Action</footer>
+  </article>
+</section>
+
+<!-- Area self-alignment & --content alias -->
+<div class="og-area og-area--start">Top</div>
+<div class="og-area og-area--center">Middle</div>
+<div class="og-area og-area--end">Bottom</div>
+<article class="og-area og-area--content">Main alias</article>`} />
     </ShowcaseCard>
+
+    <ShowcaseCard
+      id="customization"
+      eyebrow="Composition & tokens"
+      title="Nesting recipes & custom properties"
+      description="Every recipe is an ordinary .og-layout, so recipes nest cleanly and tune tracks, templates, rows, and auto-flow with --og-* variables."
+      preview
+    >
+      <div class="layout-demo og-layout og-layout--shell nested-demo">
+        <nav class="og-area og-area--navigation shell-nav" aria-label="Nested demo navigation">
+          <strong>Workspace</strong>
+          <span>--og-template-md · --og-rows-md</span>
+        </nav>
+        <div class="og-area og-area--toolbar shell-toolbar">
+          <span>Catalog</span><span>Filters</span>
+        </div>
+        <section class="og-area og-area--main og-layout og-layout--gallery nested-gallery" aria-label="Nested gallery">
+          <div class="og-area demo-region demo-region--acid">Nested item 01</div>
+          <div class="og-area demo-region">Nested item 02</div>
+          <div class="og-area demo-region demo-region--coral">Nested item 03</div>
+        </section>
+        <footer class="og-area og-area--status shell-status">Nested .og-layout--gallery inside .og-layout--shell</footer>
+      </div>
+      <CodeSample slot="code" label="HTML + CSS" code={`<main class="og-layout og-layout--shell workspace">
+  <nav class="og-area og-area--navigation">Nav</nav>
+  <div class="og-area og-area--toolbar">Tools</div>
+  <section class="og-area og-area--main og-layout og-layout--gallery">
+    <article class="og-area">Card 1</article>
+    <article class="og-area">Card 2</article>
+  </section>
+  <footer class="og-area og-area--status">Ready</footer>
+</main>
+
+<style>
+  .workspace {
+    --og-gap: 0.75rem;
+    --og-rows-md: auto minmax(14rem, 1fr) auto;
+    --og-columns-md: minmax(10rem, 1fr) minmax(0, 4fr);
+    --og-min-track: 10rem;
+    --og-auto-flow: dense;
+  }
+</style>`} />
+    </ShowcaseCard>
+
+    <section class="showcase-card" id="matrix" aria-labelledby="matrix-title">
+      <header class="showcase-card__header">
+        <p class="eyebrow">Reference matrix</p>
+        <h2 id="matrix-title">Recipes &amp; accepted regions</h2>
+        <p class="showcase-card__description">Every stable recipe, the .og-area--* regions it arranges, and how it adapts across breakpoints.</p>
+      </header>
+      <div class="showcase-card__demo">
+        <div class="matrix-scroll">
+          <table class="api-matrix">
+            <thead>
+              <tr>
+                <th>Recipe</th>
+                <th>Regions (<code>.og-area--*</code>)</th>
+                <th>&lt; 768px</th>
+                <th>768px+</th>
+                <th>1200px+</th>
+              </tr>
+            </thead>
+            <tbody>
+              {matrixRows.map(([recipe, regionsList, sm, md, lg]) => (
+                <tr>
+                  <td><code>{recipe}</code></td>
+                  <td>{regionsList}</td>
+                  <td>{sm}</td>
+                  <td>{md}</td>
+                  <td>{lg}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
   </div>
 </SiteLayout>
 
@@ -973,7 +1181,199 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     font-size: 0.72rem;
   }
 
-  @media (max-width: 760px) {
+  .viewport-lab {
+    margin-top: 2.5rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--ink);
+    background: var(--panel);
+    box-shadow: 0.35rem 0.35rem 0 var(--ink);
+    scroll-margin-top: 9rem;
+  }
+
+  .viewport-lab__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .viewport-lab__header h2 {
+    margin-top: 0.35rem;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+  }
+
+  .viewport-lab__global {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .viewport-lab__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    padding-block: 1.25rem;
+  }
+
+  .viewport-lab__field,
+  .viewport-lab__slider {
+    display: grid;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .viewport-lab__field select {
+    min-width: 15rem;
+    padding: 0.45rem 0.65rem;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    background: var(--paper);
+  }
+
+  .viewport-lab__presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .viewport-lab__slider {
+    min-width: min(100%, 16rem);
+    flex: 1 1 16rem;
+  }
+
+  .viewport-lab__slider input {
+    width: 100%;
+    accent-color: var(--ink);
+  }
+
+  .viewport-lab__stage {
+    overflow: hidden;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    background: repeating-linear-gradient(-45deg, var(--paper) 0 0.75rem, rgb(201 202 191 / 25%) 0.75rem 1.5rem);
+  }
+
+  .viewport-lab__frame-wrap {
+    margin-inline: auto;
+    overflow: hidden;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    box-shadow: 0.25rem 0.25rem 0 var(--ink);
+  }
+
+  .viewport-lab__iframe {
+    display: block;
+    border: 0;
+    transform-origin: top left;
+    background: var(--paper);
+  }
+
+  .primitive-split--spaced {
+    margin-top: 1rem;
+  }
+
+  .primitive-card .primitive-grid + .primitive-grid {
+    margin-top: 0.75rem;
+  }
+
+  .subgrid-demo {
+    --og-columns: repeat(2, minmax(0, 1fr));
+
+    margin-top: 1rem;
+  }
+
+  .subgrid-card {
+    grid-row: span 3;
+    gap: 0.5rem;
+    padding: 1rem;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+  }
+
+  .subgrid-card p {
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+
+  .align-demo {
+    --og-columns: repeat(3, minmax(0, 1fr));
+
+    min-height: 9rem;
+    margin-top: 1rem;
+    padding: 0.75rem;
+    border: 1px solid var(--line);
+    background: var(--paper);
+  }
+
+  .content-alias-demo {
+    margin-top: 0.75rem;
+  }
+
+  .nested-demo {
+    --og-gap: 0.75rem;
+    --og-rows-md: auto minmax(12rem, 1fr) auto;
+    --og-columns-md: minmax(10rem, 1fr) minmax(0, 4fr);
+
+    min-height: 20rem;
+    border: 1px solid var(--ink);
+  }
+
+  .nested-demo > * {
+    min-width: 0;
+    padding: 1rem;
+  }
+
+  .nested-gallery {
+    --og-min-track: 9rem;
+    --og-auto-flow: dense;
+
+    background: var(--blue);
+  }
+
+  .matrix-scroll {
+    overflow-x: auto;
+  }
+
+  .api-matrix {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    text-align: left;
+  }
+
+  .api-matrix th,
+  .api-matrix td {
+    padding: 0.75rem 0.9rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  .api-matrix th {
+    color: var(--paper);
+    background: var(--ink);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .api-matrix code {
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  @media (max-width: 767.98px) {
     .product-demo__purchase {
       align-items: flex-start;
       flex-direction: column;
@@ -992,7 +1392,9 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       border-left: 0;
     }
 
-    .primitive-split {
+    .primitive-split,
+    .subgrid-demo,
+    .align-demo {
       grid-template-columns: 1fr;
     }
   }
@@ -1038,5 +1440,152 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     };
 
     paintScene();
+  }
+
+  const labRoot = document.querySelector<HTMLElement>('#viewport-lab');
+  const recipeSelect = document.querySelector<HTMLSelectElement>('[data-lab-recipe]');
+  const rangeInput = document.querySelector<HTMLInputElement>('[data-lab-range]');
+  const readout = document.querySelector<HTMLElement>('[data-lab-readout]');
+  const stage = document.querySelector<HTMLElement>('[data-lab-stage]');
+  const frameWrap = document.querySelector<HTMLElement>('[data-lab-wrap]');
+  const iframe = document.querySelector<HTMLIFrameElement>('[data-lab-iframe]');
+  const presetButtons = document.querySelectorAll<HTMLButtonElement>('[data-lab-width]');
+
+  const recipeSnippets: Record<string, string> = {
+    blog: `<main class="og-layout og-layout--blog">
+      <article class="og-area og-area--main box panel"><strong>.og-area--main</strong><p>Article stays first in DOM order.</p></article>
+      <aside class="og-area og-area--left box acid"><strong>.og-area--left</strong><p>Related</p></aside>
+      <aside class="og-area og-area--right box coral"><strong>.og-area--right</strong><p>Topics</p></aside>
+    </main>`,
+    split: `<section class="og-layout og-layout--split">
+      <div class="og-area og-area--left box acid"><strong>.og-area--left</strong><p>1:1 at 768px, 1.25:1 at 1200px.</p></div>
+      <div class="og-area og-area--right box blue"><strong>.og-area--right</strong><p>Visual track</p></div>
+    </section>`,
+    dashboard: `<div class="og-layout og-layout--dashboard">
+      <header class="og-area og-area--header box ink"><strong>.og-area--header</strong></header>
+      <nav class="og-area og-area--sidebar box acid"><strong>.og-area--sidebar</strong><p>Overview · Reports · Team</p></nav>
+      <main class="og-area og-area--main box panel"><strong>.og-area--main</strong><p>Primary dashboard workspace</p></main>
+      <footer class="og-area og-area--footer box"><strong>.og-area--footer</strong></footer>
+    </div>`,
+    hero: `<section class="og-layout og-layout--hero">
+      <div class="og-area og-area--main box ink"><strong>.og-area--main</strong><p>Accessible hero copy</p></div>
+      <div class="og-area og-area--media box blue"><strong>.og-area--media</strong><p>Canvas / Media</p></div>
+      <div class="og-area og-area--overlay box acid"><strong>.og-area--overlay</strong></div>
+    </section>`,
+    product: `<section class="og-layout og-layout--product">
+      <div class="og-area og-area--media box blue"><strong>.og-area--media</strong><p>Gallery / Photo</p></div>
+      <div class="og-area og-area--details box panel"><strong>.og-area--details</strong><p>Specs &amp; summary</p></div>
+      <div class="og-area og-area--purchase box acid"><strong>.og-area--purchase</strong><p>$89 · Add to pack</p></div>
+    </section>`,
+    gallery: `<div class="og-layout og-layout--gallery" style="--og-min-track: 11rem">
+      <div class="og-area box acid">01</div><div class="og-area box coral">02</div>
+      <div class="og-area box blue">03</div><div class="og-area box panel">04</div>
+    </div>`,
+    shell: `<div class="og-layout og-layout--shell" style="min-height: 22rem">
+      <nav class="og-area og-area--navigation box acid"><strong>.og-area--navigation</strong></nav>
+      <div class="og-area og-area--toolbar box panel"><strong>.og-area--toolbar</strong></div>
+      <main class="og-area og-area--main box blue"><strong>.og-area--main</strong></main>
+      <footer class="og-area og-area--status box ink"><strong>.og-area--status</strong></footer>
+    </div>`,
+    comparison: `<section class="og-layout og-layout--comparison">
+      <article class="og-area og-area--left box panel"><strong>Option A</strong></article>
+      <article class="og-area og-area--right box acid"><strong>Option B</strong></article>
+      <footer class="og-area og-area--footer box ink"><strong>.og-area--footer (Conclusion)</strong></footer>
+    </section>`,
+    'master-detail': `<section class="og-layout og-layout--master-detail">
+      <nav class="og-area og-area--sidebar box acid"><strong>.og-area--sidebar</strong><p>Items list</p></nav>
+      <main class="og-area og-area--main box panel"><strong>.og-area--main</strong><p>Selection</p></main>
+      <aside class="og-area og-area--toolbar box coral"><strong>.og-area--toolbar</strong><p>Moves to 3rd track at 1200px</p></aside>
+    </section>`,
+    docs: `<main class="og-layout og-layout--docs">
+      <nav class="og-area og-area--navigation box"><strong>.og-area--navigation</strong></nav>
+      <article class="og-area og-area--main box panel"><strong>.og-area--main</strong><p>Documentation body</p></article>
+      <aside class="og-area og-area--sidebar box acid"><strong>.og-area--sidebar</strong><p>Outline</p></aside>
+    </main>`,
+    checkout: `<section class="og-layout og-layout--checkout">
+      <form class="og-area og-area--main box panel"><strong>.og-area--main</strong><p>Contact &amp; address</p></form>
+      <aside class="og-area og-area--sidebar box acid"><strong>.og-area--sidebar</strong><p>Order summary</p></aside>
+      <div class="og-area og-area--purchase box ink"><strong>.og-area--purchase</strong></div>
+    </section>`,
+    nested: `<div class="og-layout og-layout--shell" style="min-height: 22rem">
+      <nav class="og-area og-area--navigation box acid"><strong>Shell Nav</strong></nav>
+      <div class="og-area og-area--toolbar box panel"><strong>Toolbar</strong></div>
+      <section class="og-area og-area--main og-layout og-layout--gallery" style="--og-min-track: 9rem; padding: 0.75rem; border: 1px solid #11130f; background: #5f8cff;">
+        <div class="og-area box panel">Card 1</div>
+        <div class="og-area box coral">Card 2</div>
+        <div class="og-area box acid">Card 3</div>
+      </section>
+      <footer class="og-area og-area--status box ink"><strong>Status</strong></footer>
+    </div>`,
+  };
+
+  if (labRoot && recipeSelect && rangeInput && readout && stage && frameWrap && iframe) {
+    const coreCssHref = labRoot.dataset.coreCss ?? '/outgrid/css/outgrid-core.min.css';
+    let currentWidth = Number(rangeInput.value || 820);
+
+    const renderIframe = () => {
+      const recipeKey = recipeSelect.value;
+      const bodyHtml = recipeSnippets[recipeKey] ?? recipeSnippets.dashboard;
+      iframe.srcdoc = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="${coreCssHref}" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 14px; font-family: Inter, ui-sans-serif, system-ui, sans-serif; background: #f5f4ee; color: #11130f; }
+    .box { padding: 14px; border: 1px solid #11130f; background: #f5f4ee; }
+    .box p { margin: 6px 0 0; font-size: 13px; color: #474a40; }
+    .panel { background: #fffef8; }
+    .acid { background: #dfff4f; }
+    .coral { background: #ff795f; }
+    .blue { background: #5f8cff; }
+    .ink { background: #11130f; color: #f5f4ee; }
+    .ink p { color: #c7cabf; }
+  </style>
+</head>
+<body>${bodyHtml}</body>
+</html>`;
+    };
+
+    const updateFrameScale = () => {
+      const available = Math.max(240, stage.clientWidth - 32);
+      const scale = Math.min(1, available / currentWidth);
+      const rawHeight = 360;
+      iframe.style.width = `${currentWidth}px`;
+      iframe.style.height = `${rawHeight}px`;
+      iframe.style.transform = `scale(${scale})`;
+      frameWrap.style.width = `${Math.round(currentWidth * scale)}px`;
+      frameWrap.style.height = `${Math.round(rawHeight * scale)}px`;
+
+      const bpText =
+        currentWidth >= 1200
+          ? 'Wide (≥1200px)'
+          : currentWidth >= 768
+            ? 'Medium (≥768px)'
+            : 'Mobile (<768px)';
+      readout.textContent = `${currentWidth}px · ${bpText}`;
+      rangeInput.value = String(currentWidth);
+      presetButtons.forEach((btn) => {
+        btn.setAttribute('aria-pressed', Number(btn.dataset.labWidth) === currentWidth ? 'true' : 'false');
+      });
+    };
+
+    recipeSelect.addEventListener('change', renderIframe);
+    rangeInput.addEventListener('input', () => {
+      currentWidth = Number(rangeInput.value);
+      updateFrameScale();
+    });
+    presetButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentWidth = Number(btn.dataset.labWidth ?? 820);
+        updateFrameScale();
+      });
+    });
+    window.addEventListener('resize', updateFrameScale);
+
+    renderIframe();
+    updateFrameScale();
   }
 </script>

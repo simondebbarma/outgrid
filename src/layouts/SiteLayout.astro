@@ -1,7 +1,8 @@
 ---
 import Brand from '../components/Brand.astro';
-import '../../sass/main.scss';
+import '../../sass/core.scss';
 import '../styles/global.css';
+import '../styles/preview-breakpoints.css';
 
 interface Props {
   title: string;
@@ -61,7 +62,7 @@ const links = [
       <div class="site-footer__inner">
         <Brand compact />
         <p>Responsive CSS layouts for pages and interfaces.</p>
-        <p class="site-footer__meta">MIT licensed · Built with Astro</p>
+        <p>MIT licensed · Built with Astro</p>
       </div>
     </footer>
   </body>

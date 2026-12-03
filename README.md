@@ -33,16 +33,16 @@ The built showcase is written to `dist/`. Preview it locally with `npm run previ
 
 Outgrid is a CSS and Sass framework. There is currently no npm package or JavaScript runtime.
 
-Outgrid's Sass entry point is `sass/main.scss`. Compile a distributable stylesheet with:
+Outgrid's Sass entry points are `sass/core.scss` (recommended: semantic layouts and motion hooks without a global reset) and `sass/main.scss` (full compatibility bundle). Compile the distributable stylesheets with:
 
 ```sh
 npm run build:css
 ```
 
-This writes `css/outgrid.css`. You can also [download the generated stylesheet](https://raw.githubusercontent.com/simondebbarma/outgrid/master/css/outgrid.css). Copy it into your project's public stylesheet directory, then keep project-specific presentation in a separate stylesheet.
+This writes `css/outgrid-core.css`, `css/outgrid-core.min.css`, `css/outgrid.css`, and `css/outgrid.min.css`. You can also [download the lean core stylesheet](https://raw.githubusercontent.com/simondebbarma/outgrid/master/css/outgrid-core.min.css) or [the full compatibility stylesheet](https://raw.githubusercontent.com/simondebbarma/outgrid/master/css/outgrid.css). Copy it into your project's public stylesheet directory (do not hotlink `raw.githubusercontent.com` directly, as GitHub serves it as `text/plain`), then keep project-specific presentation in a separate stylesheet.
 
 ```html
-<link rel="stylesheet" href="/styles/outgrid.css" />
+<link rel="stylesheet" href="/styles/outgrid-core.min.css" />
 ```
 
 ## Page layouts
@@ -80,11 +80,12 @@ Layouts read a small shared contract:
 | --- | --- | --- |
 | `--og-columns` | Grid tracks | `1fr` |
 | `--og-columns-md` | Grid tracks from 768px | Recipe-specific |
-| `--og-columns-lg` | Grid tracks from 1200px | Recipe-specific |
+| `--og-columns-lg` | Grid tracks from 1200px | `--og-columns-md`, `--og-columns`, or recipe-specific |
 | `--og-rows` | Grid rows | `auto` |
 | `--og-rows-md` | Grid rows from 768px | `--og-rows` or `auto` |
 | `--og-template` | Named areas | `none` |
 | `--og-template-md` | Named areas from 768px | Recipe-specific |
+| `--og-template-lg` | Named areas from 1200px (`master-detail`) | Recipe-specific |
 | `--og-gap` | Row and column gap | `1rem` |
 | `--og-auto-flow` | Item placement flow | `row` |
 | `--og-min-track` | Auto-fit/auto-fill minimum | `15rem` or `16rem` |

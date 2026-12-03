@@ -4,9 +4,16 @@ interface Props {
   eyebrow?: string;
   description?: string;
   id?: string;
+  preview?: boolean;
 }
 
-const { title, eyebrow, description, id } = Astro.props;
+const { title, eyebrow, description, id, preview = false } = Astro.props;
+const breakpoints = [
+  { key: 'auto', label: 'Auto (live)' },
+  { key: 'mobile', label: '< 768px' },
+  { key: 'medium', label: '768px+' },
+  { key: 'wide', label: '1200px+' },
+];
 ---
 
 <article class="showcase-card" id={id}>
@@ -15,8 +22,71 @@ const { title, eyebrow, description, id } = Astro.props;
     <h2>{title}</h2>
     {description && <p class="showcase-card__description">{description}</p>}
   </header>
+  {preview && (
+    <div class="showcase-card__toolbar" data-preview-toolbar>
+      <div class="bp-toggle-group" role="group" aria-label={`Preview ${title} at breakpoint`}>
+        {breakpoints.map((bp) => (
+          <button
+            class="bp-toggle"
+            type="button"
+            data-bp={bp.key}
+            aria-pressed={bp.key === 'auto' ? 'true' : 'false'}
+          >
+            {bp.label}
+          </button>
+        ))}
+      </div>
+      <span class="bp-status" data-bp-status>Live viewport</span>
+    </div>
+  )}
   <div class="showcase-card__demo">
-    <slot />
+    <div class="showcase-card__stage" data-preview-stage={preview ? '' : undefined} data-preview-bp={preview ? 'auto' : undefined}>
+      <slot />
+    </div>
   </div>
   <slot name="code" />
 </article>
+
+<script>
+  const statusLabels: Record<string, string> = {
+    auto: 'Live viewport',
+    mobile: 'Simulated mobile (< 768px)',
+    medium: 'Simulated medium (768px+)',
+    wide: 'Simulated wide (1200px+)',
+  };
+
+  const applyCardBp = (card: Element, bp: string) => {
+    const stage = card.querySelector<HTMLElement>('[data-preview-stage]');
+    if (!stage) return;
+
+    stage.dataset.previewBp = bp;
+    const status = card.querySelector<HTMLElement>('[data-bp-status]');
+    if (status) {
+      status.textContent = statusLabels[bp] ?? 'Live viewport';
+    }
+
+    card.querySelectorAll<HTMLButtonElement>('[data-bp]').forEach((button) => {
+      button.setAttribute('aria-pressed', button.dataset.bp === bp ? 'true' : 'false');
+    });
+  };
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement | null;
+    const cardButton = target?.closest<HTMLButtonElement>('[data-bp]');
+    if (cardButton) {
+      const card = cardButton.closest('.showcase-card');
+      const bp = cardButton.dataset.bp ?? 'auto';
+      if (card) applyCardBp(card, bp);
+      return;
+    }
+
+    const globalButton = target?.closest<HTMLButtonElement>('[data-global-bp]');
+    if (globalButton) {
+      const bp = globalButton.dataset.globalBp ?? 'auto';
+      document.querySelectorAll('.showcase-card').forEach((card) => applyCardBp(card, bp));
+      document.querySelectorAll<HTMLButtonElement>('[data-global-bp]').forEach((btn) => {
+        btn.setAttribute('aria-pressed', btn.dataset.globalBp === bp ? 'true' : 'false');
+      });
+    }
+  });
+</script>

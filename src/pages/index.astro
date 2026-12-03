@@ -3,8 +3,8 @@ import CodeSample from '../components/CodeSample.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 
 const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
-const stylesheetUrl =
-  'https://raw.githubusercontent.com/simondebbarma/outgrid/master/css/outgrid.css';
+const coreStylesheetUrl = `${base}css/outgrid-core.min.css`;
+const fullStylesheetUrl = `${base}css/outgrid.css`;
 const beforeCheckout = `<section class="grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(18rem,1fr)]">
   <form class="lg:row-span-2">Checkout</form>
   <aside class="lg:col-start-2">Summary</aside>
@@ -28,7 +28,7 @@ const dashboardSample = `<div class="og-layout og-layout--dashboard dashboard">
     --og-columns-lg: minmax(14rem, 1fr) minmax(0, 4fr);
   }
 </style>`;
-const linkSample = '<link rel="stylesheet" href="/styles/outgrid.css">';
+const linkSample = '<link rel="stylesheet" href="/styles/outgrid-core.min.css">';
 const cssSample = `.documentation {
   --og-gap: 1.5rem;
   --og-columns-lg: 12rem minmax(0, 52rem) 14rem;
@@ -38,7 +38,7 @@ const cssSample = `.documentation {
 <SiteLayout title="Responsive CSS Grid layouts" active="home">
   <section class="page-hero">
     <div class="page-shell page-hero__content home-hero og-layout og-layout--hero">
-      <div class="home-hero__copy og-area og-area--main">
+      <div class="og-area og-area--main">
         <p class="eyebrow">CSS Grid templates · responsive · no JavaScript</p>
         <h1 class="home-hero__title"><span>Ready-made</span><span>page layouts.</span></h1>
         <p class="page-hero__lede">
@@ -146,8 +146,9 @@ const cssSample = `.documentation {
         <h3>Add the CSS</h3>
         <pre><code>{linkSample}</code></pre>
         <p>
-          <a href={stylesheetUrl} download>Download outgrid.css</a>, or run{' '}
-          <code>npm run build:css</code> to generate it from Sass.
+          <a href={coreStylesheetUrl} download="outgrid-core.min.css">Download outgrid-core.min.css</a> (layouts only, no reset),{' '}
+          <a href={fullStylesheetUrl} download="outgrid.css">outgrid.css</a> (full compatibility), or run{' '}
+          <code>npm run build:css</code> from Sass.
         </p>
       </article>
       <article>

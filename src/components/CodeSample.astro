@@ -8,6 +8,38 @@ const { code, label = 'HTML' } = Astro.props;
 ---
 
 <div class="code-sample">
-  <span class="code-sample__label">{label}</span>
+  <div class="code-sample__header">
+    <span class="code-sample__label">{label}</span>
+    <button
+      class="code-sample__copy"
+      type="button"
+      data-copy-code
+      aria-label={`Copy ${label} snippet`}
+    >
+      Copy
+    </button>
+  </div>
   <pre><code>{code}</code></pre>
 </div>
+
+<script>
+  document.addEventListener('click', async (event) => {
+    const button = (event.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-copy-code]');
+    if (!button) return;
+
+    const code = button.closest('.code-sample')?.querySelector('pre code')?.textContent ?? '';
+    if (!code) return;
+
+    try {
+      await navigator.clipboard.writeText(code);
+      button.textContent = 'Copied';
+      button.dataset.copied = 'true';
+      window.setTimeout(() => {
+        button.textContent = 'Copy';
+        delete button.dataset.copied;
+      }, 1500);
+    } catch {
+      button.textContent = 'Select';
+    }
+  });
+</script>

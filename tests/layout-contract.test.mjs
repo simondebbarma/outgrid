@@ -1,11 +1,34 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
+import * as sass from 'sass';
 
 const root = new URL('../', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const css = readFileSync(join(root, 'css/outgrid.css'), 'utf8');
+const coreCss = readFileSync(join(root, 'css/outgrid-core.css'), 'utf8');
+const coreMinCss = readFileSync(join(root, 'css/outgrid-core.min.css'), 'utf8');
+const fullMinCss = readFileSync(join(root, 'css/outgrid.min.css'), 'utf8');
 const compositions = readFileSync(join(root, 'sass/layouts/_compositions.scss'), 'utf8');
+const previewCss = readFileSync(join(root, 'src/styles/preview-breakpoints.css'), 'utf8');
+const globalCss = readFileSync(join(root, 'src/styles/global.css'), 'utf8');
+
+const collectFiles = (dir, ext) => {
+  const results = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...collectFiles(full, ext));
+    } else if (entry.name.endsWith(ext)) {
+      results.push(full);
+    }
+  }
+  return results;
+};
+
+const astroSources = collectFiles(join(root, 'src'), '.astro')
+  .map((file) => readFileSync(file, 'utf8'))
+  .join('\n');
 
 const recipes = [
   'blog',
@@ -20,6 +43,8 @@ const recipes = [
   'docs',
   'checkout',
 ];
+
+const responsiveTrackRecipes = recipes.filter((recipe) => recipe !== 'gallery');
 
 const regions = [
   'left',
@@ -45,32 +70,112 @@ const properties = [
   '--og-rows',
   '--og-template',
   '--og-template-md',
+  '--og-template-lg',
   '--og-gap',
   '--og-min-track',
   '--og-density',
 ];
 
-test('exports every stable layout recipe', () => {
+test('exports every stable layout recipe in core and full CSS', () => {
   for (const recipe of recipes) {
     assert.match(css, new RegExp(`\\.og-layout--${recipe}(?![a-z-])`), recipe);
+    assert.match(coreCss, new RegExp(`\\.og-layout--${recipe}(?![a-z-])`), recipe);
     assert.match(compositions, new RegExp(`\\.og-layout--${recipe}(?![a-z-])`), recipe);
   }
 });
 
-test('exports the bounded region vocabulary', () => {
+test('exports the bounded region vocabulary, subgrid, and alignment helpers', () => {
   for (const region of regions) {
     assert.match(css, new RegExp(`\\.og-area--${region}(?![a-z-])`), region);
+    assert.match(coreCss, new RegExp(`\\.og-area--${region}(?![a-z-])`), region);
+  }
+
+  for (const helper of ['.og-subgrid', '.og-area--start', '.og-area--center', '.og-area--end']) {
+    assert.ok(coreCss.includes(helper), `core CSS should export ${helper}`);
   }
 });
 
-test('keeps the customization and compatibility contracts', () => {
+test('keeps the customization, motion, and compatibility contracts', () => {
   for (const property of properties) {
-    assert.ok(compositions.includes(property) || css.includes(property), property);
+    assert.ok(compositions.includes(property) || coreCss.includes(property), property);
   }
+
+  for (const recipe of responsiveTrackRecipes) {
+    const lgMatch = compositions.match(
+      new RegExp(`@media screen and \\(min-width: variables\\.\\$break-large\\)[\\s\\S]*?\\.og-layout--${recipe}\\s*\\{[^}]*--og-columns-lg[^}]*--og-columns-md`),
+    );
+    assert.ok(lgMatch, `.og-layout--${recipe} should support --og-columns-lg falling back to --og-columns-md`);
+  }
+
+  assert.match(coreCss, /\[data-og-motion-state="?hidden"?\]\.og-motion--fade/);
+  assert.match(coreCss, /\[data-og-motion-state="?hidden"?\]\.og-motion--reveal/);
 
   for (const selector of ['.blog', '.blog-content', '.blog-aside-left', '.blog-aside-right']) {
     assert.ok(css.includes(selector), selector);
   }
+});
+
+test('keeps lean core CSS free of global reset and legacy coordinate bloat', () => {
+  assert.doesNotMatch(coreCss, /\.container-12-12/);
+  assert.doesNotMatch(coreCss, /blockquote::before/);
+  assert.ok(Buffer.byteLength(coreCss) < 15_000, `core CSS grew to ${Buffer.byteLength(coreCss)} bytes`);
+  assert.ok(Buffer.byteLength(coreMinCss) > 0 && Buffer.byteLength(coreMinCss) < Buffer.byteLength(coreCss));
+  assert.ok(Buffer.byteLength(fullMinCss) > 0 && Buffer.byteLength(fullMinCss) < Buffer.byteLength(css));
+});
+
+test('compiled stylesheets match Sass sources without drift', () => {
+  const normalize = (value) => value.replace(/\r\n/g, '\n').trim();
+  const compiledFull = sass.compile(join(root, 'sass/main.scss'), { style: 'expanded', sourceMap: false }).css;
+  const compiledCore = sass.compile(join(root, 'sass/core.scss'), { style: 'expanded', sourceMap: false }).css;
+
+  assert.equal(normalize(css), normalize(compiledFull), 'css/outgrid.css is out of sync with sass/main.scss');
+  assert.equal(normalize(coreCss), normalize(compiledCore), 'css/outgrid-core.css is out of sync with sass/core.scss');
+});
+
+test('documents every core class and static utility class on the website', () => {
+  const coreClasses = [...new Set([...coreCss.matchAll(/\.([a-zA-Z_-][a-zA-Z0-9_-]*)/g)].map((m) => m[1]))];
+  for (const cls of coreClasses) {
+    assert.match(
+      astroSources,
+      new RegExp(`(?<![a-zA-Z0-9_-])${cls}(?![a-zA-Z0-9_-])`),
+      `Core class .${cls} should appear on the website`,
+    );
+  }
+
+  const scssFiles = collectFiles(join(root, 'sass'), '.scss').filter(
+    (file) => !/(_variables|_reset|_areas|_motion|_compositions|main|core)\.scss$/.test(file),
+  );
+  for (const file of scssFiles) {
+    const scss = readFileSync(file, 'utf8');
+    const staticClasses = [...new Set([...scss.matchAll(/(?:^|[\s,{])\.([a-zA-Z_-][a-zA-Z0-9_#{}*$-]*)/gm)].map((m) => m[1]))]
+      .filter((cls) => !cls.includes('#{') && cls !== 'og-template' && !cls.endsWith('-'));
+    for (const cls of staticClasses) {
+      assert.match(
+        astroSources,
+        new RegExp(`(?<![a-zA-Z0-9_-])${cls}(?![a-zA-Z0-9_-])`),
+        `Utility class .${cls} from ${file} should be documented on the website`,
+      );
+    }
+  }
+});
+
+test('site removes dead classes and provides interactive responsive preview tooling', () => {
+  assert.doesNotMatch(astroSources, /class="[^"]*\b(site-footer__meta|home-hero__copy|motion-demo)\b/);
+  assert.doesNotMatch(globalCss, /\.demo-panel\s*\{/);
+
+  for (const bp of ['mobile', 'medium', 'wide']) {
+    assert.ok(previewCss.includes(`[data-preview-bp="${bp}"]`), `Missing ${bp} preview styles`);
+  }
+  for (const recipe of recipes) {
+    if (recipe !== 'gallery') {
+      assert.ok(previewCss.includes(`.og-layout--${recipe}`), `Preview styles missing ${recipe}`);
+    }
+  }
+
+  const layouts = readFileSync(join(root, 'dist/layouts/index.html'), 'utf8');
+  assert.match(layouts, /id="viewport-lab"/);
+  assert.match(layouts, /data-preview-toolbar/);
+  assert.match(layouts, /data-copy-code/);
 });
 
 test('documents every stable recipe in the showcase', () => {
@@ -84,19 +189,29 @@ test('documents every stable recipe in the showcase', () => {
   }
 });
 
-test('built routes have a main landmark and one primary heading', () => {
+test('built routes have a single main landmark, labeled navs, and one primary heading', () => {
   for (const route of ['', 'layouts', 'contract', 'migration', 'components']) {
     const file = join(root, 'dist', route, 'index.html');
     assert.ok(existsSync(file), `Missing route: ${route || '/'}`);
 
     const html = readFileSync(file, 'utf8');
     assert.match(html, /<main id="main-content"/);
+    assert.equal((html.match(/<main(?:\s|>)/g) ?? []).length, 1, `${route || '/'} should have exactly one <main>`);
     assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1, route || '/');
     assert.doesNotMatch(html, /tabindex="[1-9]/);
+
+    const navTags = [...html.matchAll(/<nav\b[^>]*>/g)].map((match) => match[0]);
+    for (const navTag of navTags) {
+      assert.match(navTag, /aria-label(?:ledby)?="/, `${route || '/'} has unlabeled nav: ${navTag}`);
+    }
   }
 });
 
-test('internal showcase links resolve in the static output', () => {
+test('internal showcase links and static downloads resolve in the static output', () => {
+  for (const fileName of ['outgrid-core.css', 'outgrid-core.min.css', 'outgrid.css', 'outgrid.min.css']) {
+    assert.ok(existsSync(join(root, 'dist/css', fileName)), `Missing downloadable asset dist/css/${fileName}`);
+  }
+
   for (const route of ['', 'layouts', 'contract', 'migration', 'components']) {
     const html = readFileSync(join(root, 'dist', route, 'index.html'), 'utf8');
     const links = [...html.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
@@ -148,10 +263,12 @@ test('primary navigation avoids contract jargon', () => {
 
 test('exposes contract measurements for regressions', () => {
   const cssBytes = Buffer.byteLength(css);
+  const coreCssBytes = Buffer.byteLength(coreCss);
+  const coreMinBytes = Buffer.byteLength(coreMinCss);
   const runtimeDependencies = 0;
 
   assert.ok(cssBytes < 500_000, `Generated CSS grew to ${cssBytes} bytes`);
   assert.equal(runtimeDependencies, 0);
 
-  console.log(`Outgrid contract: ${recipes.length} recipes, ${regions.length} regions, ${cssBytes} CSS bytes, ${runtimeDependencies} runtime dependencies`);
+  console.log(`Outgrid contract: ${recipes.length} recipes, ${regions.length} regions, ${coreCssBytes} core CSS bytes (${coreMinBytes} min), ${cssBytes} full CSS bytes, ${runtimeDependencies} runtime dependencies`);
 });

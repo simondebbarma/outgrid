@@ -57,7 +57,10 @@
   .blog {
     grid-template-columns: var(
       --og-columns-lg,
-      var(--og-columns, minmax(12rem, 1fr) minmax(0, 4fr) minmax(12rem, 1fr))
+      var(
+        --og-columns-md,
+        var(--og-columns, minmax(12rem, 1fr) minmax(0, 4fr) minmax(12rem, 1fr))
+      )
     );
   }
 }

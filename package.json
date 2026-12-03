@@ -3,6 +3,23 @@
   "version": "0.1.0",
   "description": "Responsive CSS Grid page layouts with semantic sections",
   "type": "module",
+  "style": "css/outgrid-core.css",
+  "exports": {
+    ".": "./css/outgrid-core.css",
+    "./core.css": "./css/outgrid-core.css",
+    "./core.min.css": "./css/outgrid-core.min.css",
+    "./full.css": "./css/outgrid.css",
+    "./full.min.css": "./css/outgrid.min.css",
+    "./sass/core": "./sass/core.scss",
+    "./sass": "./sass/main.scss"
+  },
+  "files": [
+    "css/",
+    "sass/",
+    "docs/",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
@@ -10,7 +27,7 @@
     "test": "npm run build && node --test tests/*.test.mjs",
     "test:contract": "node --test tests/layout-contract.test.mjs",
     "preview": "astro preview",
-    "build:css": "sass sass/main.scss css/outgrid.css --style=expanded --no-source-map"
+    "build:css": "sass sass/main.scss:css/outgrid.css sass/core.scss:css/outgrid-core.css --style=expanded --no-source-map && sass sass/main.scss:css/outgrid.min.css sass/core.scss:css/outgrid-core.min.css --style=compressed --no-source-map && node -e \"import('node:fs').then(fs=>{fs.mkdirSync('public/css',{recursive:true});for(const f of ['outgrid.css','outgrid.min.css','outgrid-core.css','outgrid-core.min.css'])fs.copyFileSync('css/'+f,'public/css/'+f);})\""
   },
   "repository": {
     "type": "git",

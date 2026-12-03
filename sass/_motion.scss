@@ -22,6 +22,10 @@
   transform: translateY(0);
 }
 
+[data-og-motion-state="hidden"].og-motion--fade {
+  opacity: 0;
+}
+
 [data-og-motion-state="hidden"].og-motion--reveal {
   opacity: 0;
   transform: translateY(var(--og-motion-distance, 1rem));

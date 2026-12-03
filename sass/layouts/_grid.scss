@@ -31,8 +31,8 @@
 .container-percentage {
   @include container-basics();
 
-  grid-template-columns: repeat(12, math.round(math.percentage(math.div(1, 12))));
-  grid-template-rows: repeat(12, math.round(math.percentage(math.div(1, 12))));
+  grid-template-columns: repeat(12, math.percentage(math.div(1, 12)));
+  grid-template-rows: repeat(12, math.percentage(math.div(1, 12)));
 }
 
 .container-auto-rows {
@@ -93,11 +93,11 @@
 
       grid-template-columns: repeat(
         #{$i},
-        math.round(math.percentage(math.div(1, $i)))
+        math.percentage(math.div(1, $i))
       );
       grid-template-rows: repeat(
         #{$j},
-        math.round(math.percentage(math.div(1, $j)))
+        math.percentage(math.div(1, $j))
       );
     }
 

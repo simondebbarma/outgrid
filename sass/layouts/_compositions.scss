@@ -186,45 +186,68 @@
   .og-layout--blog {
     grid-template-columns: var(
       --og-columns-lg,
-      var(--og-columns, minmax(12rem, 1fr) minmax(0, 4fr) minmax(12rem, 1fr))
+      var(
+        --og-columns-md,
+        var(--og-columns, minmax(12rem, 1fr) minmax(0, 4fr) minmax(12rem, 1fr))
+      )
     );
   }
 
   .og-layout--split {
     grid-template-columns: var(
       --og-columns-lg,
-      var(--og-columns, minmax(0, 1.25fr) minmax(0, 1fr))
+      var(--og-columns-md, var(--og-columns, minmax(0, 1.25fr) minmax(0, 1fr)))
     );
   }
 
   .og-layout--dashboard {
     grid-template-columns: var(
       --og-columns-lg,
-      var(--og-columns, minmax(14rem, 1fr) minmax(0, 5fr))
+      var(--og-columns-md, var(--og-columns, minmax(14rem, 1fr) minmax(0, 5fr)))
+    );
+  }
+
+  .og-layout--hero {
+    grid-template-columns: var(
+      --og-columns-lg,
+      var(--og-columns-md, var(--og-columns, minmax(0, 1fr) minmax(0, 1fr)))
+    );
+  }
+
+  .og-layout--product {
+    grid-template-columns: var(
+      --og-columns-lg,
+      var(
+        --og-columns-md,
+        var(--og-columns, minmax(16rem, 1fr) minmax(18rem, 1.5fr))
+      )
     );
   }
 
   .og-layout--shell {
     grid-template-columns: var(
       --og-columns-lg,
-      var(--og-columns, minmax(12rem, 1fr) minmax(0, 6fr))
+      var(--og-columns-md, var(--og-columns, minmax(12rem, 1fr) minmax(0, 6fr)))
     );
   }
 
   .og-layout--comparison {
     grid-template-columns: var(
       --og-columns-lg,
-      var(--og-columns, minmax(0, 1fr) minmax(0, 1fr))
+      var(--og-columns-md, var(--og-columns, minmax(0, 1fr) minmax(0, 1fr)))
     );
   }
 
   .og-layout--master-detail {
-    grid-template-areas: "sidebar main toolbar";
+    grid-template-areas: var(--og-template-lg, "sidebar main toolbar");
     grid-template-columns: var(
       --og-columns-lg,
       var(
-        --og-columns,
-        minmax(12rem, 1fr) minmax(0, 3fr) minmax(12rem, 1fr)
+        --og-columns-md,
+        var(
+          --og-columns,
+          minmax(12rem, 1fr) minmax(0, 3fr) minmax(12rem, 1fr)
+        )
       )
     );
   }
@@ -233,8 +256,11 @@
     grid-template-columns: var(
       --og-columns-lg,
       var(
-        --og-columns,
-        minmax(12rem, 1fr) minmax(0, 4fr) minmax(10rem, 1fr)
+        --og-columns-md,
+        var(
+          --og-columns,
+          minmax(12rem, 1fr) minmax(0, 4fr) minmax(10rem, 1fr)
+        )
       )
     );
   }
@@ -242,7 +268,10 @@
   .og-layout--checkout {
     grid-template-columns: var(
       --og-columns-lg,
-      var(--og-columns, minmax(0, 3fr) minmax(18rem, 1fr))
+      var(
+        --og-columns-md,
+        var(--og-columns, minmax(0, 3fr) minmax(18rem, 1fr))
+      )
     );
   }
 }
