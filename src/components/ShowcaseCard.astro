@@ -16,8 +16,8 @@ const breakpoints = [
 ];
 ---
 
-<article class="showcase-card" id={id}>
-  <header class="showcase-card__header og-layout og-layout--split">
+<article class="showcase-card min-w-0" id={id}>
+  <header class="showcase-card__header og-layout og-layout--split og-layout--items-end">
     <div class="og-area og-area--left">
       {eyebrow && <p class="eyebrow">{eyebrow}</p>}
       <h2>{title}</h2>
@@ -25,8 +25,8 @@ const breakpoints = [
     {description && <p class="showcase-card__description og-area og-area--right">{description}</p>}
   </header>
   {preview && (
-    <div class="showcase-card__toolbar" data-preview-toolbar>
-      <div class="bp-toggle-group" role="group" aria-label={`Preview ${title} at breakpoint`}>
+    <div class="showcase-card__toolbar d-flex flex-wrap aic jcsb gg-2" data-preview-toolbar>
+      <div class="d-flex flex-wrap gg-1" role="group" aria-label={`Preview ${title} at breakpoint`}>
         {breakpoints.map((bp) => (
           <button
             class="bp-toggle"
@@ -41,8 +41,8 @@ const breakpoints = [
       <span class="bp-status" data-bp-status>Live viewport</span>
     </div>
   )}
-  <div class="showcase-card__demo">
-    <div class="showcase-card__stage" data-preview-stage={preview ? '' : undefined} data-preview-bp={preview ? 'auto' : undefined}>
+  <div class="showcase-card__demo min-w-0">
+    <div class="min-w-0" data-preview-stage={preview ? '' : undefined} data-preview-bp={preview ? 'auto' : undefined}>
       <slot />
     </div>
   </div>

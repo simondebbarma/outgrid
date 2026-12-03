@@ -1,4 +1,5 @@
 @mixin image-cover {
+  display: block;
   height: 100%;
   width: 100%;
   object-fit: cover;
@@ -39,7 +40,9 @@
 }
 
 .image-span {
-  grid-column: 1/-1;
+  display: block;
+  grid-column: 1 / -1;
+  width: 100%;
   height: 100%;
   object-fit: cover;
 }

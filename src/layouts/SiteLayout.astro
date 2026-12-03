@@ -1,6 +1,6 @@
 ---
 import Brand from '../components/Brand.astro';
-import '../../sass/core.scss';
+import '../../sass/main.scss';
 import '../styles/global.css';
 import '../styles/preview-breakpoints.css';
 
@@ -29,7 +29,7 @@ const links = [
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#11130f" />
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
@@ -38,17 +38,17 @@ const links = [
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
-      <div class="site-header__inner">
+      <div class="site-header__inner d-flex aic jcsb flex-wrap">
         <Brand />
-        <nav class="primary-nav" aria-label="Primary navigation">
+        <nav class="primary-nav d-flex aic" aria-label="Primary navigation">
           {
             links.map((link) => (
-              <a href={link.href} aria-current={link.key && active === link.key ? 'page' : undefined}>
+              <a class="flex-shrink-0" href={link.href} aria-current={link.key && active === link.key ? 'page' : undefined}>
                 {link.label}
               </a>
             ))
           }
-          <a class="primary-nav__github" href="https://github.com/simondebbarma/outgrid">
+          <a class="primary-nav__github flex-shrink-0" href="https://github.com/simondebbarma/outgrid">
             GitHub <span aria-hidden="true">↗</span>
           </a>
         </nav>
@@ -58,10 +58,10 @@ const links = [
       <slot />
     </main>
     <footer class="site-footer">
-      <div class="site-footer__inner og-grid">
-        <div class="og-area"><Brand compact /></div>
-        <p class="og-area">Responsive CSS layouts for pages and interfaces.</p>
-        <p class="og-area">MIT licensed · Built with Astro &amp; Outgrid</p>
+      <div class="site-footer__inner og-layout og-layout--bar">
+        <div class="og-area og-area--left"><Brand compact /></div>
+        <p class="og-area og-area--main">Responsive CSS layouts for pages and interfaces.</p>
+        <p class="og-area og-area--right">MIT licensed · Built with Astro &amp; Outgrid</p>
       </div>
     </footer>
   </body>

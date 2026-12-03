@@ -1,8 +1,19 @@
-
-/* ----------  Border  ---------- */
+/* ----------  Border & Overflow  ---------- */
 
 @for $i from 1 through 50 {
   .bor-rad-#{$i} {
     border-radius: #{$i}px;
   }
+}
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+.overflow-x-auto {
+  overflow-x: auto;
+}
+
+.overflow-wrap-anywhere {
+  overflow-wrap: anywhere;
 }

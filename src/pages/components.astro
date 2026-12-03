@@ -2,21 +2,27 @@
 import CodeSample from '../components/CodeSample.astro';
 import ShowcaseCard from '../components/ShowcaseCard.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
-import '../../sass/main.scss';
 
 const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
-const cropSvg = `data:image/svg+xml;utf8,${encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" fill="#5f8cff"/><circle cx="52" cy="48" r="30" fill="#dfff4f" stroke="#11130f" stroke-width="4"/><circle cx="160" cy="90" r="34" fill="#ff795f" stroke="#11130f" stroke-width="4"/><circle cx="268" cy="132" r="30" fill="#fffef8" stroke="#11130f" stroke-width="4"/></svg>`,
+
+// Wide 3:1 panoramic image so horizontal object-position crops (left / center / right) are visibly distinct in portrait frames
+const wideCropSvg = `data:image/svg+xml;utf8,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 200"><rect width="200" height="200" fill="#dfff4f"/><rect x="200" width="200" height="200" fill="#ff795f"/><rect x="400" width="200" height="200" fill="#5f8cff"/><circle cx="100" cy="100" r="52" fill="#11130f"/><text x="100" y="106" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="22" fill="#dfff4f">LEFT</text><polygon points="300,38 362,100 300,162 238,100" fill="#11130f"/><text x="300" y="106" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="18" fill="#ff795f">CENTER</text><rect x="448" y="48" width="104" height="104" fill="#11130f"/><text x="500" y="106" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="20" fill="#5f8cff">RIGHT</text></svg>`,
+)}`;
+
+// Tall 1:3 vertical image so vertical object-position crops (top / bottom) are visibly distinct in wide landscape frames
+const tallCropSvg = `data:image/svg+xml;utf8,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 600"><rect width="200" height="200" fill="#dfff4f"/><rect y="200" width="200" height="200" fill="#ff795f"/><rect y="400" width="200" height="200" fill="#5f8cff"/><rect x="40" y="10" width="120" height="36" fill="#11130f"/><text x="100" y="34" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="18" fill="#dfff4f">TOP</text><text x="100" y="308" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="20" fill="#11130f">MIDDLE</text><rect x="34" y="534" width="132" height="36" fill="#11130f"/><text x="100" y="558" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="18" fill="#5f8cff">BOTTOM</text></svg>`,
 )}`;
 
 const utilityGroups = [
   [
-    'Core Grid & Areas (_areas.scss)',
-    '.og-layout, .og-grid, .og-grid--auto-fit, .og-grid--auto-fill, .og-grid--dense, .og-subgrid, .og-area, .og-area--start, .og-area--center, .og-area--end, .og-area--content + all 14 named regions',
+    'Core Grid, Helpers & Areas (_areas.scss)',
+    '.og-layout, .og-grid, .og-grid--auto-fit, .og-grid--auto-fill, .og-grid--dense, .og-grid--cols-2, .og-grid--cols-3, .og-grid--cols-4, .og-grid--fixed-2, .og-grid--fixed-3, .og-grid--fixed-4 · .og-layout--flush, .og-layout--tight, .og-layout--relaxed · .og-layout--items-start, .og-layout--items-center, .og-layout--items-end, .og-layout--center · .og-subgrid · .og-area, .og-area--start, .og-area--center, .og-area--end, .og-area--stretch, .og-area--justify-start, .og-area--justify-center, .og-area--justify-end, .og-area--span-2, .og-area--span-full, .og-area--row-span-2, .og-area--row-span-3, .og-area--content + all 14 named regions',
   ],
   [
-    'Buttons & Borders (_button.scss, _styling.scss)',
-    '.btn, .border, .bor-rad-1..50',
+    'Buttons, Borders & Overflow (_button.scss, _styling.scss)',
+    '.btn, .btn-inline, .border, .bor-rad-1..50 · .overflow-hidden, .overflow-x-auto, .overflow-wrap-anywhere',
   ],
   [
     'Navbar (_navbar.scss)',
@@ -32,73 +38,68 @@ const utilityGroups = [
   ],
   [
     'Display & Flex (_displays.scss)',
-    '.d-flex, .d-inline, .d-inflex, .d-inblock · .flex-row, .flex-row-rev, .flex-col, .flex-col-rev',
+    '.d-flex, .d-inline, .d-inflex, .d-inblock · .flex-row, .flex-row-rev, .flex-col, .flex-col-rev · .flex-wrap, .flex-nowrap, .flex-1, .flex-shrink-0',
   ],
   [
     'Alignment (_align.scss)',
-    '.ais, .acs, .ass, .jcs, .jis, .jss · .aic, .acc, .asc, .jcc, .jic, .jsc · .aie, .ace, .ase, .jce, .jie, .jse · .jcsa, .jcsb, .jcse · .tal, .tac, .tar · .centered-margin',
+    '.ais, .acs, .ass, .jcs, .jis, .jss · .aic, .acc, .asc, .jcc, .jic, .jsc, .place-center, .place-content-center · .aie, .ace, .ase, .jce, .jie, .jse · .jcsa, .jcsb, .jcse · .tal, .tac, .tar · .centered-margin',
   ],
   [
     'Spacing, Sizing & Auto Margins (_spacing.scss)',
-    '.m-auto, .mx-auto, .my-auto, .m-md-auto, .mx-md-auto, .my-md-auto, .m-lg-auto, .mx-lg-auto, .my-lg-auto · .gg-0..5, .cg-0..5, .rg-0..5 · .p-0..5, .px-0..5, .py-0..5, .pt-0..5, .pr-0..5, .pb-0..5, .pl-0..5 · .m-0..5, .mx-0..5, .my-0..5, .mt-0..5, .mr-0..5, .mb-0..5, .ml-0..5 · .m-n0..n5, .mx-n0..n5, .my-n0..n5, .mt-n0..n5, .mr-n0..n5, .mb-n0..n5, .ml-n0..n5 · .w0..w250, .h0..h250',
+    '.w-full, .max-w-full, .h-full, .min-w-0 · .m-auto, .mx-auto, .my-auto, .m-md-auto, .mx-md-auto, .my-md-auto, .m-lg-auto, .mx-lg-auto, .my-lg-auto · .gg-0..5, .cg-0..5, .rg-0..5 · .p-0..5, .px-0..5, .py-0..5, .pt-0..5, .pr-0..5, .pb-0..5, .pl-0..5 · .m-0..5, .mx-0..5, .my-0..5, .mt-0..5, .mr-0..5, .mb-0..5, .ml-0..5 · .m-n0..n5, .mx-n0..n5, .my-n0..n5, .mt-n0..n5, .mr-n0..n5, .mb-n0..n5, .ml-n0..n5 · .w0..w250, .h0..h250',
   ],
   [
     'Media (_media.scss)',
     '.image-cover, .image-cover-center, .image-cover-left, .image-cover-right, .image-cover-center-top, .image-cover-bottom, .image-span',
-  ],
-  [
-    'Motion Hooks (_motion.scss)',
-    '.og-motion--fade, .og-motion--lift, .og-motion--reveal · data-og-motion-state="hidden" · --og-motion-duration, --og-motion-easing, --og-motion-distance',
   ],
 ];
 ---
 
 <SiteLayout
   title="Utilities and API options"
-  description="Live examples of every Outgrid utility, display, alignment, spacing, media, navbar, border, and motion API option."
+  description="Live examples of every Outgrid core primitive, grid helper, display, alignment, spacing, media, navbar, and styling API option."
   active="components"
 >
-  <header class="page-shell page-intro og-layout og-layout--split">
+  <header class="page-shell page-intro og-layout og-layout--split og-layout--items-end">
     <div class="og-area og-area--left">
       <p class="eyebrow">Full utility reference</p>
       <h1>Every API<br />shown live.</h1>
     </div>
     <p class="page-intro__aside og-area og-area--right">
-      Every utility and primitive exported by <code>outgrid.css</code> is demonstrated below with interactive examples.
-      Use <code>outgrid-core.min.css</code> when you only need semantic page layouts.
+      Every core helper and utility exported by <code>outgrid.css</code> is demonstrated below with interactive examples.
+      Use <code>outgrid-core.min.css</code> when you only need semantic layouts and grid helpers.
     </p>
   </header>
 
-  <nav class="page-nav" aria-label="Utility sections">
-    <div class="page-nav__inner">
+  <nav class="page-nav overflow-x-auto" aria-label="Utility sections">
+    <div class="page-nav__inner d-flex">
       <a href="#buttons">Buttons</a>
       <a href="#navigation">Navigation</a>
       <a href="#type">Typography</a>
       <a href="#color">Color &amp; links</a>
-      <a href="#grid">Core grid</a>
-      <a href="#space">Spacing &amp; radius</a>
+      <a href="#grid">Core grid helpers</a>
+      <a href="#space">Spacing &amp; sizing</a>
       <a href="#displays">Display &amp; flex</a>
       <a href="#alignment">Alignment</a>
-      <a href="#media">Media</a>
-      <a href="#motion">Motion</a>
+      <a href="#media">Media crops</a>
       <a href="#api-index">API index</a>
     </div>
   </nav>
 
-  <div class="page-shell showcase-stack og-grid">
+  <div class="page-shell showcase-stack og-layout og-layout--stack">
     <ShowcaseCard
       id="buttons"
       eyebrow="01 / Components"
       title="Buttons and borders"
-      description="The base .btn supplies padding, 5px radius, and block display. Combine .border with color and radius utilities."
+      description=".btn (block) and .btn-inline (inline-flex centered) pair with .border, color fills, and .bor-rad-*."
     >
-      <div class="d-flex flex-wrap-demo gg-2 aic">
+      <div class="d-flex flex-wrap aic gg-2">
         <button class="btn border" type="button">.btn .border</button>
-        <button class="btn border background-blue text-white" type="button">.background-blue .text-white</button>
-        <button class="btn border background-green text-black" type="button">.background-green .text-black</button>
-        <button class="btn border background-red text-white bor-rad-20" type="button">.background-red .bor-rad-20</button>
+        <button class="btn-inline border background-blue text-white" type="button">.btn-inline .background-blue</button>
+        <button class="btn-inline border background-green text-black" type="button">.btn-inline .background-green</button>
+        <button class="btn-inline border background-red text-white bor-rad-20" type="button">.background-red .bor-rad-20</button>
       </div>
-      <CodeSample slot="code" code={`<button class="btn border background-blue text-white">Primary action</button>`} />
+      <CodeSample slot="code" code={`<button class="btn-inline border background-blue text-white">Primary action</button>`} />
     </ShowcaseCard>
 
     <ShowcaseCard
@@ -107,20 +108,20 @@ const utilityGroups = [
       title="Grid and flex navigation"
       description="Switch track counts live (.nav-1 through .nav-40), test .nav-grid-item-right, .nav-flex-item-right, .no-shrink, .border-left/right, and .rounded."
     >
-      <div class="nav-controls">
-        <label>
+      <div class="nav-controls mb-2">
+        <label class="d-flex flex-wrap aic gg-2">
           <span>Grid tracks: <strong data-nav-readout>.nav-5</strong></span>
           <input type="range" min="2" max="8" value="5" data-nav-range />
         </label>
       </div>
-      <div class="nav-demo nav-5 aic gg-1" data-nav-preview>
+      <div class="nav-demo nav-5 aic gg-1 overflow-x-auto" data-nav-preview>
         <a class="nav-grid-item bolder no-shrink" href="#navigation">.no-shrink</a>
         <a class="nav-grid-item border-left" href="#grid">.border-left</a>
         <a class="nav-grid-item border-right" href={`${base}layouts/`}>.border-right</a>
-        <a class="nav-grid-item-right border rounded" href="#motion">.nav-grid-item-right .rounded</a>
+        <a class="nav-grid-item-right border rounded" href="#media">.nav-grid-item-right .rounded</a>
         <a class="nav-grid-item" href="https://github.com/simondebbarma/outgrid">Item</a>
       </div>
-      <div class="nav-tags nav-flex aic gg-1 mt-3" aria-label="Flex navigation example">
+      <div class="nav-tags nav-flex aic gg-1 mt-3 overflow-x-auto" aria-label="Flex navigation example">
         <span class="nav-flex-item border-right">.nav-flex-item</span>
         <span class="nav-flex-item border-right">Item 2</span>
         <span class="nav-flex-item-right border rounded">.nav-flex-item-right</span>
@@ -143,7 +144,7 @@ const utilityGroups = [
       title="Display scale, transforms, and text colors"
       description="All six vw-based display scales (.heading1–.heading6), transforms (.text-uppercase, .text-capitalize), .bolder, and all five .text-* color classes."
     >
-      <div class="type-demo og-grid">
+      <div class="type-demo og-layout og-layout--stack og-layout--tight min-w-0 overflow-hidden">
         <p class="heading1">.heading1</p>
         <p class="heading2">.heading2</p>
         <p class="heading3">.heading3</p>
@@ -151,15 +152,15 @@ const utilityGroups = [
         <p class="heading5">.heading5</p>
         <p class="heading6">.heading6</p>
       </div>
-      <div class="utility-chips mt-3">
-        <span class="text-uppercase">.text-uppercase</span>
-        <span class="text-capitalize">.text-capitalize label</span>
-        <span class="bolder">.bolder</span>
-        <span class="text-black">.text-black</span>
-        <span class="text-blue">.text-blue</span>
-        <span class="text-red">.text-red</span>
-        <span class="text-green background-ink-chip">.text-green</span>
-        <span class="text-white background-ink-chip">.text-white</span>
+      <div class="d-flex flex-wrap aic gg-2 mt-3">
+        <span class="text-uppercase p-1 border">.text-uppercase</span>
+        <span class="text-capitalize p-1 border">.text-capitalize label</span>
+        <span class="bolder p-1 border">.bolder</span>
+        <span class="text-black p-1 border">.text-black</span>
+        <span class="text-blue p-1 border">.text-blue</span>
+        <span class="text-red p-1 border">.text-red</span>
+        <span class="text-green background-ink-chip p-1 border">.text-green</span>
+        <span class="text-white background-ink-chip p-1 border">.text-white</span>
       </div>
       <CodeSample slot="code" code={`<h1 class="heading1 text-uppercase">Grid.</h1>
 <p class="heading5 text-capitalize bolder text-blue">Subtitle</p>`} />
@@ -171,19 +172,19 @@ const utilityGroups = [
       title="Backgrounds, overlay, and all 8 link styles"
       description="All four .background-* fills, .overlay-greydient (50% dark scrim), and every underline/hover link utility."
     >
-      <div class="swatch-grid og-grid">
-        <div class="swatch background-green"><strong>.background-green</strong><code>.text-black</code></div>
-        <div class="swatch background-blue text-white"><strong>.background-blue</strong><code>.text-white</code></div>
-        <div class="swatch background-red text-white"><strong>.background-red</strong><code>.text-white</code></div>
-        <div class="swatch background-white"><strong>.background-white</strong><code>.text-black</code></div>
-        <div class="swatch swatch--pattern">
+      <div class="swatch-grid og-grid og-grid--cols-2 og-layout--tight">
+        <div class="swatch background-green d-flex flex-col jcsb p-2"><strong>.background-green</strong><code>.text-black</code></div>
+        <div class="swatch background-blue text-white d-flex flex-col jcsb p-2"><strong>.background-blue</strong><code>.text-white</code></div>
+        <div class="swatch background-red text-white d-flex flex-col jcsb p-2"><strong>.background-red</strong><code>.text-white</code></div>
+        <div class="swatch background-white d-flex flex-col jcsb p-2"><strong>.background-white</strong><code>.text-black</code></div>
+        <div class="swatch swatch--pattern og-area og-area--span-full">
           <div class="overlay-greydient p-2 text-white d-flex flex-col jcsb">
             <strong>.overlay-greydient</strong>
             <code>rgba(0,0,0,0.5)</code>
           </div>
         </div>
       </div>
-      <div class="link-demo mt-3">
+      <div class="d-flex flex-wrap aic gg-2 mt-3">
         <a class="no-decoration" href="#color">.no-decoration</a>
         <a class="underline" href="#color">.underline</a>
         <a class="underline-red" href="#color">.underline-red</a>
@@ -200,60 +201,80 @@ const utilityGroups = [
 
     <ShowcaseCard
       id="grid"
-      eyebrow="05 / Core Grid Primitives"
-      title="Auto-fit, auto-fill, dense, subgrid, and area alignment"
-      description="Every primitive in _areas.scss, including .og-grid--auto-fit, --auto-fill, --dense, .og-subgrid, .og-area--content, and .og-area--start / --center / --end."
+      eyebrow="05 / Core Grid & Helpers"
+      title="Column helpers, modifiers, subgrid, and area span/alignment"
+      description="Responsive .og-grid--cols-2/3/4, fixed .og-grid--fixed-2/3/4, gap modifiers (.og-layout--flush/tight/relaxed), container alignment (.og-layout--items-*/--center), and area span/self-alignment helpers."
       preview
     >
-      <div class="og-layout og-layout--split core-util-split">
+      <div class="og-layout og-layout--split og-layout--relaxed">
         <div class="og-area og-area--left">
-          <p class="demo-label">.og-grid--auto-fit.og-grid--dense</p>
-          <div class="og-grid og-grid--auto-fit og-grid--dense mt-1">
-            <div class="og-area grid-cell demo-panel--acid">auto-fit 1</div>
-            <div class="og-area grid-cell">auto-fit 2</div>
+          <p class="demo-label">.og-grid--cols-3 (1 col &lt;768px, 3 cols ≥768px)</p>
+          <div class="og-grid og-grid--cols-3 og-layout--tight mt-1">
+            <div class="og-area grid-cell demo-panel--acid">Col 1</div>
+            <div class="og-area grid-cell">Col 2</div>
+            <div class="og-area grid-cell demo-panel--coral">Col 3</div>
           </div>
-          <p class="demo-label mt-3">.og-grid--auto-fill (preserves empty tracks)</p>
-          <div class="og-grid og-grid--auto-fill mt-1">
-            <div class="og-area grid-cell demo-panel--coral">auto-fill 1</div>
-            <div class="og-area grid-cell">auto-fill 2</div>
+
+          <p class="demo-label mt-3">.og-grid--fixed-4 + span &amp; row-span helpers</p>
+          <div class="og-grid og-grid--fixed-4 og-layout--flush mt-1">
+            <div class="og-area og-area--span-2 og-area--row-span-2 grid-cell demo-panel--acid">.span-2 .row-span-2</div>
+            <div class="og-area og-area--span-2 grid-cell demo-panel--coral">.og-area--span-2</div>
+            <div class="og-area grid-cell">1×1</div>
+            <div class="og-area grid-cell">1×1</div>
+            <div class="og-area og-area--span-full grid-cell demo-panel--blue text-white">.og-area--span-full</div>
           </div>
         </div>
+
         <div class="og-area og-area--right">
-          <p class="demo-label">.og-area--start / --center / --end &amp; .og-subgrid</p>
-          <div class="og-grid align-cell-demo mt-1">
-            <div class="og-area og-area--start grid-cell demo-panel--acid">.og-area--start</div>
-            <div class="og-area og-area--center grid-cell demo-panel--coral">.og-area--center</div>
-            <div class="og-area og-area--end grid-cell">.og-area--end</div>
+          <p class="demo-label">.og-area--start / --center / --end / --stretch &amp; --justify-*</p>
+          <div class="og-grid og-grid--fixed-2 align-cell-demo mt-1">
+            <div class="og-area og-area--start og-area--justify-start grid-cell demo-panel--acid">.start .justify-start</div>
+            <div class="og-area og-area--center og-area--justify-center grid-cell demo-panel--coral">.center .justify-center</div>
+            <div class="og-area og-area--end og-area--justify-end grid-cell">.end .justify-end</div>
+            <div class="og-area og-area--stretch grid-cell demo-panel--blue text-white">.og-area--stretch</div>
           </div>
-          <div class="og-grid subgrid-mini mt-2">
-            <div class="og-subgrid subgrid-mini__card">
+
+          <p class="demo-label mt-3">.og-grid--auto-fit vs --auto-fill &amp; .og-subgrid</p>
+          <div class="og-grid og-grid--auto-fill og-grid--dense mt-1">
+            <div class="og-area grid-cell overflow-wrap-anywhere demo-panel--acid">auto-fill A</div>
+            <div class="og-area grid-cell overflow-wrap-anywhere">auto-fill B</div>
+          </div>
+          <div class="og-layout og-layout--blog og-layout--tight mt-2">
+            <div class="og-area og-area--content grid-cell overflow-wrap-anywhere demo-panel--acid">.og-area--content</div>
+            <div class="og-area og-area--left grid-cell overflow-wrap-anywhere">--left</div>
+            <div class="og-area og-area--right grid-cell overflow-wrap-anywhere">--right</div>
+          </div>
+          <div class="og-grid og-grid--fixed-2 mt-2">
+            <div class="og-subgrid og-area--row-span-2 subgrid-mini__card">
               <strong>.og-subgrid A</strong>
-              <span class="demo-label">Aligned footer</span>
+              <span class="demo-label">Aligned</span>
             </div>
-            <div class="og-subgrid subgrid-mini__card">
-              <strong>.og-subgrid B with extra lines</strong>
-              <span class="demo-label">Aligned footer</span>
+            <div class="og-subgrid og-area--row-span-2 subgrid-mini__card">
+              <strong>.og-subgrid B wraps nicely</strong>
+              <span class="demo-label">Aligned</span>
             </div>
           </div>
         </div>
       </div>
-      <CodeSample slot="code" code={`<div class="og-grid og-grid--auto-fill">...</div>
-<div class="og-grid og-grid--auto-fit og-grid--dense">...</div>
-<article class="og-subgrid">...</article>
-<div class="og-area og-area--content og-area--center">...</div>`} />
+      <CodeSample slot="code" code={`<div class="og-grid og-grid--cols-3 og-layout--tight">...</div>
+<div class="og-grid og-grid--fixed-4 og-layout--flush">
+  <div class="og-area og-area--span-2 og-area--row-span-2">Hero cell</div>
+  <div class="og-area og-area--span-full">Full row</div>
+</div>
+<div class="og-area og-area--center og-area--justify-end">Self aligned</div>`} />
     </ShowcaseCard>
 
     <ShowcaseCard
       id="space"
-      eyebrow="06 / Spacing, Sizing & Radius"
-      title="Gaps, padding, negative & responsive auto margins, sizing, and border radius"
-      description="All spacing steps (0–5 in 0.5rem increments), directional sides, negative margins (-n0..-n5), responsive -md-auto/-lg-auto (test with the preview toggle), pixel .w*/.h* (0–250), and .bor-rad-1..50."
+      eyebrow="06 / Spacing, Sizing & Overflow"
+      title="Gaps, padding, negative & responsive auto margins, sizing, radius, and overflow"
+      description="All spacing steps (0–5 in 0.5rem steps), negative margins (-n0..-n5), responsive -md-auto/-lg-auto, pixel .w*/.h*, .w-full/.max-w-full/.h-full/.min-w-0, .bor-rad-1..50, and .overflow-* helpers."
       preview
     >
-      <div class="og-layout og-layout--split space-examples">
+      <div class="og-layout og-layout--split og-layout--relaxed">
         <div class="og-area og-area--left">
           <p class="demo-label">Grid gaps (.gg-*, .cg-*, .rg-*)</p>
-          <div class="og-grid cg-4 rg-1 gap-preview mt-1">
+          <div class="og-grid og-grid--fixed-2 cg-4 rg-1 p-2 border mt-1">
             <div class="p-1 demo-panel--acid">.cg-4</div>
             <div class="p-1 demo-panel--acid">.rg-1</div>
             <div class="p-1 demo-panel--coral">.p-1</div>
@@ -261,203 +282,176 @@ const utilityGroups = [
           </div>
 
           <p class="demo-label mt-3">Directional padding (.p-*, .px-*, .py-*, .pt/pr/pb/pl-*)</p>
-          <div class="d-flex flex-wrap-demo gg-2 mt-1">
-            <span class="p-2 demo-panel--acid">.p-2</span>
-            <span class="px-4 py-1 demo-panel--acid">.px-4 .py-1</span>
-            <span class="pt-3 pr-2 pb-1 pl-4 demo-panel--coral">.pt-3 .pr-2 .pb-1 .pl-4</span>
+          <div class="d-flex flex-wrap gg-2 mt-1">
+            <span class="p-2 demo-panel--acid border">.p-2</span>
+            <span class="px-4 py-1 demo-panel--acid border">.px-4 .py-1</span>
+            <span class="pt-3 pr-2 pb-1 pl-4 demo-panel--coral border">.pt-3 .pr-2 .pb-1 .pl-4</span>
           </div>
         </div>
 
         <div class="og-area og-area--right">
           <p class="demo-label">Margins, negative margins (-n*), and responsive auto margins</p>
           <div class="spacing-responsive-demo mt-1">
-            <div class="margin-track"><span class="m-auto p-1 demo-panel--acid">.m-auto</span></div>
-            <div class="margin-track"><span class="mx-md-auto p-1 demo-panel--coral">.mx-md-auto (768px+)</span></div>
-            <div class="margin-track"><span class="mx-lg-auto p-1 demo-panel--blue text-white">.mx-lg-auto (1200px+)</span></div>
+            <div class="margin-track d-flex"><span class="m-auto p-1 demo-panel--acid border">.m-auto</span></div>
+            <div class="margin-track d-flex"><span class="mx-md-auto p-1 demo-panel--coral border">.mx-md-auto (768px+)</span></div>
+            <div class="margin-track d-flex"><span class="mx-lg-auto p-1 demo-panel--blue text-white border">.mx-lg-auto (1200px+)</span></div>
           </div>
-          <div class="neg-margin-stage mt-2">
-            <div class="p-2 demo-panel--coral">Base box</div>
-            <div class="p-2 mt-n2 ml-3 demo-panel--acid">.mt-n2 .ml-3 (overlaps upward)</div>
+          <div class="p-2 border mt-2">
+            <div class="p-2 demo-panel--coral border">Base box</div>
+            <div class="p-2 mt-n2 ml-3 demo-panel--acid border">.mt-n2 .ml-3 (overlaps upward)</div>
           </div>
         </div>
       </div>
 
-      <div class="dimension-demo mt-3">
+      <div class="dimension-demo d-flex flex-wrap aic gg-2 mt-3">
         <span class="w100 h40 bor-rad-4">.w100 .h40 .bor-rad-4</span>
         <span class="w150 h60 bor-rad-12">.w150 .h60 .bor-rad-12</span>
-        <span class="w200 h60 bor-rad-30">.w200 .h60 .bor-rad-30</span>
+        <span class="w200 h60 bor-rad-30 max-w-full">.w200 .h60 .bor-rad-30</span>
+        <span class="w-full p-1 overflow-wrap-anywhere">.w-full .min-w-0 .overflow-wrap-anywhere</span>
       </div>
       <CodeSample slot="code" code={`<div class="og-grid cg-4 rg-2 p-3">...</div>
-<div class="mt-n2 ml-3 bor-rad-12 w200 h60">Overlap & radius</div>
-<div class="mx-md-auto mx-lg-auto">Responsive auto margin</div>`} />
+<div class="mt-n2 ml-3 bor-rad-12 w200 h60 max-w-full">Overlap & radius</div>
+<div class="mx-md-auto mx-lg-auto overflow-x-auto min-w-0">Responsive box</div>`} />
     </ShowcaseCard>
 
     <ShowcaseCard
       id="displays"
       eyebrow="07 / Display & Flex"
-      title="All 8 display and flex-direction utilities"
-      description="Demonstrating .d-flex, .d-inline, .d-inflex, .d-inblock, .flex-row, .flex-row-rev, .flex-col, and .flex-col-rev."
+      title="All 12 display, flex-direction, wrap, and growth utilities"
+      description="Demonstrating .d-flex, .d-inline, .d-inflex, .d-inblock, .flex-row, .flex-row-rev, .flex-col, .flex-col-rev, .flex-wrap, .flex-nowrap, .flex-1, and .flex-shrink-0."
     >
-      <div class="og-grid og-grid--auto-fit display-grid">
-        <div class="demo-box">
+      <div class="og-layout og-layout--cards og-layout--tight">
+        <div class="demo-box og-area">
           <p class="demo-label">.d-inline &amp; .d-inblock</p>
           <div class="mt-1">
-            <span class="d-inline p-1 demo-panel--acid">.d-inline</span>
-            <span class="d-inblock p-2 demo-panel--coral">.d-inblock</span>
+            <span class="d-inline p-1 demo-panel--acid border">.d-inline</span>
+            <span class="d-inblock p-2 demo-panel--coral border">.d-inblock</span>
           </div>
         </div>
-        <div class="demo-box">
+        <div class="demo-box og-area">
           <p class="demo-label">.d-inflex .aic</p>
-          <div class="d-inflex aic gg-1 p-1 mt-1 demo-panel--acid">
+          <div class="d-inflex aic gg-1 p-1 mt-1 demo-panel--acid border">
             <span>A</span><span>B</span>
           </div>
         </div>
-        <div class="demo-box">
-          <p class="demo-label">.d-flex .flex-row vs .flex-row-rev</p>
-          <div class="d-flex flex-row gg-1 mt-1"><span class="p-1 demo-panel--acid">1</span><span class="p-1 demo-panel--coral">2</span></div>
-          <div class="d-flex flex-row-rev gg-1 mt-1"><span class="p-1 demo-panel--acid">1</span><span class="p-1 demo-panel--coral">2 (.flex-row-rev)</span></div>
+        <div class="demo-box og-area">
+          <p class="demo-label">.flex-row / .flex-row-rev / .flex-1 / .flex-shrink-0</p>
+          <div class="d-flex flex-row gg-1 mt-1"><span class="p-1 flex-shrink-0 demo-panel--acid border">.flex-shrink-0</span><span class="p-1 flex-1 demo-panel--coral border">.flex-1</span></div>
+          <div class="d-flex flex-row-rev gg-1 mt-1"><span class="p-1 demo-panel--acid border">1</span><span class="p-1 demo-panel--coral border">2 (.flex-row-rev)</span></div>
         </div>
-        <div class="demo-box">
-          <p class="demo-label">.d-flex .flex-col vs .flex-col-rev</p>
-          <div class="d-flex flex-col gg-1 mt-1"><span class="p-1 demo-panel--acid">Top</span><span class="p-1 demo-panel--coral">Bottom</span></div>
-          <div class="d-flex flex-col-rev gg-1 mt-1"><span class="p-1 demo-panel--acid">1st in DOM</span><span class="p-1 demo-panel--coral">2nd (.flex-col-rev)</span></div>
+        <div class="demo-box og-area">
+          <p class="demo-label">.flex-col / .flex-col-rev / .flex-wrap / .flex-nowrap</p>
+          <div class="d-flex flex-col-rev gg-1 mt-1"><span class="p-1 demo-panel--acid border">1st in DOM</span><span class="p-1 demo-panel--coral border">2nd (.flex-col-rev)</span></div>
+          <div class="d-flex flex-wrap gg-1 mt-1"><span class="p-1 demo-panel--acid border">.flex-wrap</span><span class="p-1 flex-nowrap demo-panel--coral border">.flex-nowrap</span></div>
         </div>
       </div>
-      <CodeSample slot="code" code={`<div class="d-flex flex-row-rev gg-1">...</div>
-<div class="d-flex flex-col-rev gg-1">...</div>
-<span class="d-inflex aic">Inline flex</span>`} />
+      <CodeSample slot="code" code={`<div class="d-flex flex-wrap gg-2">
+  <span class="flex-shrink-0">Fixed</span>
+  <span class="flex-1">Grows to fill</span>
+</div>`} />
     </ShowcaseCard>
 
     <ShowcaseCard
       id="alignment"
       eyebrow="08 / Alignment"
-      title="All 25 alignment, distribution, and centering helpers"
-      description="Container and self alignment for start/center/end (.ais/.aic/.aie, .acs/.acc/.ace, .ass/.asc/.ase, .jcs/.jcc/.jce, .jis/.jic/.jie, .jss/.jsc/.jse), space distribution (.jcsa, .jcsb, .jcse), text alignment (.tal, .tac, .tar), and .centered-margin."
+      title="All 27 alignment, placement, distribution, and centering helpers"
+      description="Flex/grid alignment (.ais/.aic/.aie, .acs/.acc/.ace, .ass/.asc/.ase, .jcs/.jcc/.jce, .jis/.jic/.jie, .jss/.jsc/.jse, .place-center, .place-content-center), distribution (.jcsa, .jcsb, .jcse), text align (.tal, .tac, .tar), and .centered-margin."
     >
-      <div class="og-grid og-grid--auto-fit align-showcase">
+      <div class="og-grid og-grid--cols-3 og-layout--tight">
         <div class="alignment-demo d-flex jcs ais gg-1">
-          <span class="p-1 demo-panel--acid">.jcs .ais</span>
-          <span class="p-1 demo-panel--coral">.ass</span>
+          <span class="p-1 demo-panel--acid border">.jcs .ais</span>
+          <span class="p-1 ass demo-panel--coral border">.ass</span>
         </div>
         <div class="alignment-demo d-flex jcc aic gg-1">
-          <span class="p-1 demo-panel--acid">.jcc .aic</span>
-          <span class="p-1 demo-panel--coral asc">.asc</span>
+          <span class="p-1 demo-panel--acid border">.jcc .aic</span>
+          <span class="p-1 asc demo-panel--coral border">.asc</span>
         </div>
         <div class="alignment-demo d-flex jce aie gg-1">
-          <span class="p-1 demo-panel--acid">.jce .aie</span>
-          <span class="p-1 demo-panel--coral ase">.ase</span>
+          <span class="p-1 demo-panel--acid border">.jce .aie</span>
+          <span class="p-1 ase demo-panel--coral border">.ase</span>
         </div>
       </div>
 
-      <div class="og-grid og-grid--auto-fit align-showcase mt-2">
-        <div class="og-grid align-box acs jis"><span class="p-1 demo-panel--acid">.acs .jis</span><span class="p-1 jss demo-panel--coral">.jss</span></div>
-        <div class="og-grid align-box acc jic"><span class="p-1 demo-panel--acid">.acc .jic</span><span class="p-1 jsc demo-panel--coral">.jsc</span></div>
-        <div class="og-grid align-box ace jie"><span class="p-1 demo-panel--acid">.ace .jie</span><span class="p-1 jse demo-panel--coral">.jse</span></div>
+      <div class="og-grid og-grid--cols-3 og-layout--tight mt-2">
+        <div class="og-grid align-box acs jis"><span class="p-1 demo-panel--acid border">.acs .jis</span><span class="p-1 jss demo-panel--coral border">.jss</span></div>
+        <div class="og-grid align-box acc jic"><span class="p-1 demo-panel--acid border">.acc .jic</span><span class="p-1 jsc demo-panel--coral border">.jsc</span></div>
+        <div class="og-grid align-box ace jie"><span class="p-1 demo-panel--acid border">.ace .jie</span><span class="p-1 jse demo-panel--coral border">.jse</span></div>
       </div>
 
-      <div class="og-grid space-dist mt-2">
+      <div class="og-grid og-grid--cols-2 og-layout--tight mt-2">
+        <div class="og-grid align-box place-center"><span class="p-1 demo-panel--acid border">.place-center</span></div>
+        <div class="og-grid align-box place-content-center"><span class="p-1 demo-panel--coral border">.place-content-center</span></div>
+      </div>
+
+      <div class="og-grid og-grid--cols-3 og-layout--tight mt-2">
         <div class="d-flex jcsa p-1 border"><span class="p-1 demo-panel--acid">.jcsa</span><span class="p-1 demo-panel--acid">around</span></div>
         <div class="d-flex jcsb p-1 border"><span class="p-1 demo-panel--coral">.jcsb</span><span class="p-1 demo-panel--coral">between</span></div>
         <div class="d-flex jcse p-1 border"><span class="p-1 demo-panel--blue text-white">.jcse</span><span class="p-1 demo-panel--blue text-white">evenly</span></div>
       </div>
 
-      <div class="alignment-copy og-grid mt-2">
+      <div class="alignment-copy og-layout og-layout--stack og-layout--tight mt-2">
         <p class="tal">.tal — text-align: left</p>
         <p class="tac">.tac — text-align: center</p>
         <p class="tar">.tar — text-align: right</p>
       </div>
       <div class="mt-2 border p-1">
-        <div class="centered-margin w200 max-w-full p-1 tac demo-panel--acid">.centered-margin (margin: 0 auto)</div>
+        <div class="centered-margin w200 max-w-full p-1 tac demo-panel--acid border">.centered-margin (margin: 0 auto)</div>
       </div>
-      <CodeSample slot="code" code={`<div class="d-flex jcsb aic"><span class="asc">Center</span></div>
-<div class="og-grid acc jic"><span class="jse">End</span></div>
+      <CodeSample slot="code" code={`<div class="og-grid place-center">Centered grid item</div>
+<div class="d-flex jcsb aic"><span class="asc">Center</span></div>
 <div class="centered-margin w200 tac">Centered block</div>`} />
     </ShowcaseCard>
 
     <ShowcaseCard
       id="media"
       eyebrow="09 / Media"
-      title="All 7 image crop and span classes"
-      description="Real <img> elements using .image-cover, .image-cover-center, .image-cover-left, .image-cover-right, .image-cover-center-top, .image-cover-bottom, and .image-span."
+      title="Image crops & full-row grid spans"
+      description="Wide 3:1 panoramic imagery inside portrait frames clearly demonstrates .image-cover-left / -center / -right; tall 1:3 imagery inside landscape frames demonstrates .image-cover-center-top / -bottom; and direct-child <img class='image-span'> spans the full grid."
     >
-      <div class="media-demo og-grid gg-2">
-        <figure class="crop-frame">
-          <img class="image-cover" src={cropSvg} alt="Default object-fit cover crop" />
+      <p class="demo-label mb-1">Horizontal focal points (3:1 wide source cropped inside tall portrait frames)</p>
+      <div class="og-grid og-grid--cols-4 og-layout--tight">
+        <figure class="crop-portrait">
+          <img class="image-cover" src={wideCropSvg} alt="Default cover crop centered horizontally" />
           <figcaption>.image-cover</figcaption>
         </figure>
-        <figure class="crop-frame">
-          <img class="image-cover-center" src={cropSvg} alt="Center crop anchor" />
-          <figcaption>.image-cover-center</figcaption>
-        </figure>
-        <figure class="crop-frame">
-          <img class="image-cover-left" src={cropSvg} alt="Left crop anchor" />
+        <figure class="crop-portrait">
+          <img class="image-cover-left" src={wideCropSvg} alt="Left anchor cropping to LEFT yellow circle" />
           <figcaption>.image-cover-left</figcaption>
         </figure>
-        <figure class="crop-frame">
-          <img class="image-cover-right" src={cropSvg} alt="Right crop anchor" />
+        <figure class="crop-portrait">
+          <img class="image-cover-center" src={wideCropSvg} alt="Center anchor cropping to CENTER coral diamond" />
+          <figcaption>.image-cover-center</figcaption>
+        </figure>
+        <figure class="crop-portrait">
+          <img class="image-cover-right" src={wideCropSvg} alt="Right anchor cropping to RIGHT blue square" />
           <figcaption>.image-cover-right</figcaption>
         </figure>
-        <figure class="crop-frame">
-          <img class="image-cover-center-top" src={cropSvg} alt="Top crop anchor" />
+      </div>
+
+      <p class="demo-label mt-3 mb-1">Vertical focal points (1:3 tall source cropped inside wide landscape frames) &amp; direct-child .image-span</p>
+      <div class="media-vert-grid og-grid og-grid--cols-2 og-layout--tight">
+        <figure class="crop-landscape">
+          <img class="image-cover-center-top" src={tallCropSvg} alt="Top anchor cropping to TOP yellow band" />
           <figcaption>.image-cover-center-top</figcaption>
         </figure>
-        <figure class="crop-frame">
-          <img class="image-cover-bottom" src={cropSvg} alt="Bottom crop anchor" />
+        <figure class="crop-landscape">
+          <img class="image-cover-bottom" src={tallCropSvg} alt="Bottom anchor cropping to BOTTOM blue band" />
           <figcaption>.image-cover-bottom</figcaption>
         </figure>
-        <figure class="crop-frame crop-frame--span">
-          <img class="image-span image-cover-center" src={cropSvg} alt="Full grid span crop" />
-          <figcaption>.image-span (grid-column: 1 / -1)</figcaption>
-        </figure>
+        <img class="image-span image-cover-center h120" src={wideCropSvg} alt="Direct child image spanning full grid columns with .image-span" />
       </div>
-      <CodeSample slot="code" code={`<img class="image-cover-center-top" src="photo.jpg" alt="..." />
-<img class="image-span image-cover-bottom" src="banner.jpg" alt="..." />`} />
+      <CodeSample slot="code" code={`<!-- Portrait frame cropping a wide image to its right focal point -->
+<img class="image-cover-right" src="panorama.jpg" alt="..." />
+
+<!-- Landscape frame cropping a tall image to its top edge -->
+<img class="image-cover-center-top" src="poster.jpg" alt="..." />
+
+<!-- Direct grid child spanning every column -->
+<img class="image-span image-cover-center" src="banner.jpg" alt="..." />`} />
     </ShowcaseCard>
 
-    <ShowcaseCard
-      id="motion"
-      eyebrow="10 / Motion Hooks"
-      title="Motion states and custom properties"
-      description="Toggle data-og-motion-state='hidden' on .og-motion--fade and .og-motion--reveal, hover .og-motion--lift, and tune --og-motion-duration, --og-motion-easing, and --og-motion-distance."
-    >
-      <div class="motion-controls">
-        <button class="site-button site-button--secondary" type="button" data-motion-toggle>
-          Toggle hidden state
-        </button>
-        <label>
-          <span>Duration: <strong data-motion-dur-label>250ms</strong></span>
-          <input type="range" min="100" max="900" step="50" value="250" data-motion-dur />
-        </label>
-        <label>
-          <span>Distance: <strong data-motion-dist-label>1rem</strong></span>
-          <input type="range" min="0.25" max="2.5" step="0.25" value="1" data-motion-dist />
-        </label>
-      </div>
-      <div class="og-grid og-grid--auto-fit motion-grid mt-2" data-motion-stage>
-        <div class="motion-tile og-motion--fade" data-motion-demo data-og-motion-state="visible">
-          <span>.og-motion--fade</span>
-          <small>opacity + hidden state</small>
-        </div>
-        <div class="motion-tile og-motion--lift">
-          <span>.og-motion--lift</span>
-          <small>hover to lift</small>
-        </div>
-        <div class="motion-tile og-motion--reveal" data-motion-demo data-og-motion-state="visible">
-          <span>.og-motion--reveal</span>
-          <small>opacity + translateY</small>
-        </div>
-      </div>
-      <CodeSample slot="code" code={`<article
-  class="og-motion--reveal"
-  data-og-motion-state="hidden"
-  style="--og-motion-duration: 400ms; --og-motion-easing: cubic-bezier(.2,.8,.2,1); --og-motion-distance: 1.5rem;"
->
-  Application controls state
-</article>`} />
-    </ShowcaseCard>
-
-    <section class="showcase-card og-area" id="api-index" aria-labelledby="api-index-title">
-      <header class="showcase-card__header og-layout og-layout--split">
+    <section class="showcase-card og-area min-w-0" id="api-index" aria-labelledby="api-index-title">
+      <header class="showcase-card__header og-layout og-layout--split og-layout--items-end">
         <div class="og-area og-area--left">
           <p class="eyebrow">Complete inventory</p>
           <h2 id="api-index-title">All exported classes in outgrid.css</h2>
@@ -465,11 +459,11 @@ const utilityGroups = [
         <p class="showcase-card__description og-area og-area--right">Every class and numeric scale available in the full stylesheet (sass/main.scss).</p>
       </header>
       <div class="showcase-card__demo">
-        <div class="utility-index og-grid">
+        <div class="og-grid og-grid--cols-2">
           {utilityGroups.map(([groupName, classesList]) => (
-            <article class="utility-index__group og-area">
+            <article class="utility-index__group og-area min-w-0">
               <h3>{groupName}</h3>
-              <p><code>{classesList}</code></p>
+              <p><code class="overflow-wrap-anywhere">{classesList}</code></p>
             </article>
           ))}
         </div>
@@ -479,85 +473,34 @@ const utilityGroups = [
 </SiteLayout>
 
 <style>
-  .flex-wrap-demo {
-    flex-wrap: wrap;
-  }
-
   .nav-controls {
-    margin-bottom: 0.75rem;
     font-size: 0.8rem;
     font-weight: 700;
   }
 
-  .nav-controls label {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .nav-demo {
-    overflow-x: auto;
+  .nav-demo,
+  .nav-tags {
     border: 1px solid var(--ink);
   }
 
   .nav-tags {
-    overflow-x: auto;
     background: var(--paper);
-  }
-
-  .type-demo {
-    --og-columns: 1fr;
-    --og-gap: 0.5rem;
-
-    min-width: 0;
-    overflow: hidden;
   }
 
   .type-demo p {
     line-height: 1;
   }
 
-  .utility-chips,
-  .link-demo {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .utility-chips span {
-    padding: 0.55rem 0.8rem;
-    border: 1px solid var(--line);
-  }
-
   .background-ink-chip {
     background: var(--ink);
   }
 
-  .swatch-grid {
-    --og-columns-md: repeat(2, minmax(0, 1fr));
-    --og-columns-lg: repeat(5, minmax(0, 1fr));
-    --og-gap: 0.75rem;
-  }
-
-  @media (min-width: 1200px) {
-    .swatch-grid {
-      --og-columns-md: var(--og-columns-lg);
-    }
-  }
-
   .swatch {
-    display: flex;
-    min-height: 9rem;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 1rem;
+    min-height: 8.5rem;
     border: 1px solid var(--ink);
   }
 
   .swatch--pattern {
-    padding: 0;
     background: repeating-linear-gradient(45deg, var(--acid) 0 0.75rem, var(--blue) 0.75rem 1.5rem);
   }
 
@@ -565,13 +508,16 @@ const utilityGroups = [
     font-size: 0.75rem;
   }
 
-  .core-util-split {
-    --og-gap: 1.5rem;
+  @media (min-width: 1200px) {
+    .swatch-grid {
+      --og-columns-md: repeat(4, minmax(0, 1fr));
+    }
   }
 
   .grid-cell {
     display: grid;
     min-width: 0;
+    overflow-wrap: anywhere;
     padding: 0.75rem;
     border: 1px solid var(--ink);
     place-items: center;
@@ -579,40 +525,20 @@ const utilityGroups = [
   }
 
   .align-cell-demo {
-    --og-columns: repeat(3, minmax(0, 1fr));
-
-    min-height: 8rem;
+    min-height: 9rem;
     padding: 0.5rem;
     border: 1px solid var(--line);
     background: var(--paper);
   }
 
-  .subgrid-mini {
-    --og-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .subgrid-mini__card {
-    grid-row: span 2;
     gap: 0.4rem;
     padding: 0.75rem;
     border: 1px solid var(--ink);
     background: var(--paper);
   }
 
-  .space-examples {
-    --og-gap: 1.5rem;
-  }
-
-  .gap-preview {
-    --og-columns: repeat(2, minmax(0, 1fr));
-
-    padding: 0.75rem;
-    border: 1px solid var(--line);
-    background: var(--paper);
-  }
-
   .margin-track {
-    display: flex;
     height: 3.2rem;
     border: 1px dashed var(--line);
     background: var(--paper);
@@ -622,36 +548,12 @@ const utilityGroups = [
     margin-top: 0.5rem;
   }
 
-  .neg-margin-stage {
-    padding: 0.75rem;
-    border: 1px solid var(--line);
-    background: var(--paper);
-  }
-
-  .dimension-demo {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
   .dimension-demo span {
     display: inline-grid;
-    max-width: 100%;
     border: 1px solid var(--ink);
     place-items: center;
     background: var(--acid);
     font-size: 0.78rem;
-  }
-
-  .display-grid,
-  .align-showcase {
-    --og-min-track: min(100%, 13rem);
-    --og-gap: 0.75rem;
-  }
-
-  .max-w-full {
-    max-width: 100%;
   }
 
   .demo-box {
@@ -668,92 +570,46 @@ const utilityGroups = [
     background: var(--paper);
   }
 
-  .space-dist {
-    --og-columns-md: repeat(3, minmax(0, 1fr));
-    --og-gap: 0.75rem;
-  }
-
-  .alignment-copy {
-    --og-columns: 1fr;
-    --og-gap: 0.5rem;
-  }
-
   .alignment-copy p {
     padding: 0.65rem 0.9rem;
     border: 1px solid var(--line);
     background: var(--paper);
   }
 
-  .media-demo {
-    --og-columns-md: repeat(3, minmax(0, 1fr));
-
-    grid-auto-rows: 10rem;
-  }
-
-  .crop-frame {
+  .crop-portrait,
+  .crop-landscape {
     position: relative;
     min-width: 0;
     overflow: hidden;
     border: 1px solid var(--ink);
   }
 
-  .crop-frame--span {
-    grid-column: 1 / -1;
+  .crop-portrait {
+    height: 16rem;
   }
 
-  .crop-frame figcaption {
+  .crop-landscape {
+    height: 11rem;
+  }
+
+  .crop-portrait figcaption,
+  .crop-landscape figcaption {
     position: absolute;
     right: 0.5rem;
     bottom: 0.5rem;
     left: 0.5rem;
     padding: 0.35rem;
     color: var(--paper);
-    background: rgb(17 19 15 / 84%);
+    background: rgb(17 19 15 / 86%);
     font-size: 0.7rem;
     text-align: center;
   }
 
-  .motion-controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem 1.5rem;
-  }
-
-  .motion-controls label {
-    display: grid;
-    gap: 0.2rem;
-    font-size: 0.78rem;
-    font-weight: 700;
-  }
-
-  .motion-grid {
-    --og-min-track: min(100%, 12rem);
-    --og-gap: 1rem;
-  }
-
-  .motion-tile {
-    display: flex;
-    min-height: 11rem;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+  .media-vert-grid > img.image-span {
     border: 1px solid var(--ink);
-    background: var(--acid);
-  }
-
-  .motion-tile small {
-    margin-top: 0.4rem;
-    color: var(--muted);
-  }
-
-  .utility-index {
-    --og-columns-md: repeat(2, minmax(0, 1fr));
-    --og-gap: 1rem;
   }
 
   .utility-index__group {
-    min-width: 0;
     padding: 1rem 1.25rem;
     border: 1px solid var(--line);
     background: var(--paper);
@@ -766,19 +622,10 @@ const utilityGroups = [
   }
 
   .utility-index__group code {
-    overflow-wrap: anywhere;
     color: var(--muted);
     font-family: "SFMono-Regular", Consolas, monospace;
     font-size: 0.78rem;
     line-height: 1.6;
-  }
-
-  @media (max-width: 767.98px) {
-    .swatch-grid,
-    .media-demo,
-    .utility-index {
-      --og-columns: 1fr;
-    }
   }
 </style>
 
@@ -792,31 +639,5 @@ const utilityGroups = [
     if (!navPreview) return;
     navPreview.className = navPreview.className.replace(/\bnav-\d+\b/, `nav-${count}`);
     if (navReadout) navReadout.textContent = `.nav-${count}`;
-  });
-
-  const toggle = document.querySelector<HTMLButtonElement>('[data-motion-toggle]');
-  const motionTargets = document.querySelectorAll<HTMLElement>('[data-motion-demo]');
-  const motionStage = document.querySelector<HTMLElement>('[data-motion-stage]');
-  const durInput = document.querySelector<HTMLInputElement>('[data-motion-dur]');
-  const distInput = document.querySelector<HTMLInputElement>('[data-motion-dist]');
-  const durLabel = document.querySelector<HTMLElement>('[data-motion-dur-label]');
-  const distLabel = document.querySelector<HTMLElement>('[data-motion-dist-label]');
-
-  toggle?.addEventListener('click', () => {
-    motionTargets.forEach((el) => {
-      el.dataset.ogMotionState = el.dataset.ogMotionState === 'hidden' ? 'visible' : 'hidden';
-    });
-  });
-
-  durInput?.addEventListener('input', () => {
-    const val = `${durInput.value}ms`;
-    motionStage?.style.setProperty('--og-motion-duration', val);
-    if (durLabel) durLabel.textContent = val;
-  });
-
-  distInput?.addEventListener('input', () => {
-    const val = `${distInput.value}rem`;
-    motionStage?.style.setProperty('--og-motion-distance', val);
-    if (distLabel) distLabel.textContent = val;
   });
 </script>

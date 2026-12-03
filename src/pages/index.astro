@@ -37,61 +37,61 @@ const cssSample = `.documentation {
 
 <SiteLayout title="Responsive CSS Grid layouts" active="home">
   <section class="page-hero">
-    <div class="page-shell page-hero__content home-hero og-layout og-layout--hero">
+    <div class="page-shell home-hero og-layout og-layout--hero og-layout--items-center">
       <div class="og-area og-area--main">
         <p class="eyebrow">CSS Grid templates · responsive · no JavaScript</p>
-        <h1 class="home-hero__title"><span>Ready-made page layouts.</span></h1>
+        <h1 class="home-hero__title"><span>Ready-made</span><span>page layouts.</span></h1>
         <p class="page-hero__lede">
           Outgrid gives you responsive CSS Grid layouts for dashboards, checkouts, docs,
           galleries, and editorial pages. Name sections like <code>main</code>,{' '}
           <code>sidebar</code>, and <code>purchase</code> instead of wrestling with grid-column math.
         </p>
-        <div class="button-row">
-          <a class="site-button site-button--primary" href={`${base}layouts/`}>See the layouts</a>
-          <a class="site-button site-button--secondary" href={`${base}#install`}>How to install</a>
+        <div class="button-row d-flex flex-wrap aic gg-2">
+          <a class="site-button site-button--primary d-inflex aic jcc" href={`${base}layouts/`}>See the layouts</a>
+          <a class="site-button site-button--secondary d-inflex aic jcc" href={`${base}#install`}>How to install</a>
         </div>
       </div>
       <div class="og-area og-area--media" aria-hidden="true">
-        <div class="hero-grid og-grid">
-          <div class="hero-grid__cell"></div>
-          <div class="hero-grid__cell"></div>
-          <div class="hero-grid__cell"></div>
-          <div class="hero-grid__cell"></div>
-          <div class="hero-grid__cell"></div>
-          <div class="hero-grid__cell"></div>
+        <div class="hero-grid og-grid og-grid--fixed-4">
+          <div class="hero-grid__cell hero-grid__cell--coral og-area og-area--span-2 og-area--row-span-2"></div>
+          <div class="hero-grid__cell hero-grid__cell--blue og-area og-area--span-2"></div>
+          <div class="hero-grid__cell hero-grid__cell--ink og-area og-area--row-span-3"></div>
+          <div class="hero-grid__cell og-area"></div>
+          <div class="hero-grid__cell hero-grid__cell--panel og-area og-area--span-2"></div>
+          <div class="hero-grid__cell hero-grid__cell--stripe og-area og-area--span-2"></div>
         </div>
       </div>
     </div>
   </section>
 
   <section class="before-after page-shell" aria-labelledby="before-after-title">
-    <div class="before-after__intro og-layout og-layout--split">
+    <div class="before-after__intro og-layout og-layout--split og-layout--items-end">
       <div class="og-area og-area--left">
         <p class="eyebrow">One layout, less grid math</p>
         <h2 id="before-after-title">Describe the page. Let the layout handle the tracks.</h2>
       </div>
       <p class="og-area og-area--right">Both examples create the same checkout structure. The Outgrid version explains what each section means instead of where it lands on a grid.</p>
     </div>
-    <div class="before-after__grid og-layout og-layout--split">
-      <article class="before-after__example og-area og-area--left">
+    <div class="before-after__grid og-layout og-layout--split og-layout--flush">
+      <article class="before-after__example og-area og-area--left overflow-hidden">
         <p class="demo-label">Before: coordinate-heavy grid</p>
-        <pre><code>{beforeCheckout}</code></pre>
+        <pre class="overflow-x-auto"><code>{beforeCheckout}</code></pre>
       </article>
-      <article class="before-after__example before-after__example--after og-area og-area--right">
+      <article class="before-after__example before-after__example--after og-area og-area--right overflow-hidden">
         <p class="demo-label">With Outgrid</p>
-        <pre><code>{afterCheckout}</code></pre>
+        <pre class="overflow-x-auto"><code>{afterCheckout}</code></pre>
       </article>
     </div>
   </section>
 
-  <div class="page-shell metric-strip og-grid" aria-label="Framework highlights">
-    <div class="metric og-area"><strong>16</strong><span>Organized layouts</span></div>
-    <div class="metric og-area"><strong>5</strong><span>Page categories</span></div>
+  <div class="page-shell metric-strip og-grid og-grid--cols-3 og-layout--flush" aria-label="Framework highlights">
+    <div class="metric og-area"><strong>20</strong><span>Organized layouts</span></div>
+    <div class="metric og-area"><strong>6</strong><span>Layout categories</span></div>
     <div class="metric og-area"><strong>0</strong><span>Runtime dependencies</span></div>
   </div>
 
   <section class="section page-shell" aria-labelledby="foundation-title">
-    <div class="section-heading og-layout og-layout--split">
+    <div class="section-heading og-layout og-layout--split og-layout--items-end">
       <div class="og-area og-area--left">
         <p class="eyebrow">What you can build</p>
         <h2 id="foundation-title">Start with a structure you already recognize.</h2>
@@ -101,22 +101,22 @@ const cssSample = `.documentation {
         or column sizes with CSS variables.
       </p>
     </div>
-    <div class="feature-grid og-grid og-grid--auto-fit">
-      <article class="feature-card og-area">
+    <div class="og-layout og-layout--cards">
+      <article class="feature-card og-area d-flex flex-col jcsb">
         <span class="feature-card__number">01 / SEMANTIC</span>
         <div>
           <h3>Classes describe page sections.</h3>
           <p>Read <code>media</code>, <code>details</code>, and <code>purchase</code> instead of decoding columns.</p>
         </div>
       </article>
-      <article class="feature-card og-area">
+      <article class="feature-card og-area d-flex flex-col jcsb">
         <span class="feature-card__number">02 / RESPONSIVE</span>
         <div>
           <h3>Layouts work from mobile to desktop.</h3>
           <p>Each pattern stacks in useful source order, then adds tracks at larger widths.</p>
         </div>
       </article>
-      <article class="feature-card og-area">
+      <article class="feature-card og-area d-flex flex-col jcsb">
         <span class="feature-card__number">03 / CUSTOMIZABLE</span>
         <div>
           <h3>Adjust CSS variables, not every grid line.</h3>
@@ -127,7 +127,7 @@ const cssSample = `.documentation {
   </section>
 
   <section class="code-band" aria-labelledby="quick-start-title">
-    <div class="page-shell code-band__inner og-layout og-layout--split">
+    <div class="page-shell code-band__inner og-layout og-layout--band">
       <div class="og-area og-area--left">
         <p class="eyebrow">Make it yours</p>
         <h2 id="quick-start-title">Keep the semantic markup. Choose the proportions.</h2>
@@ -139,18 +139,18 @@ const cssSample = `.documentation {
   </section>
 
   <section class="install-section page-shell" id="install" aria-labelledby="install-title">
-    <div class="install-section__intro og-layout og-layout--split">
+    <div class="install-section__intro og-layout og-layout--split og-layout--items-end">
       <div class="og-area og-area--left">
         <p class="eyebrow">Get started</p>
         <h2 id="install-title">Use the stylesheet or build it from Sass.</h2>
       </div>
       <p class="og-area og-area--right">Outgrid is a CSS framework you can add directly to a project. It is not an npm package or JavaScript runtime.</p>
     </div>
-    <div class="install-steps og-grid">
+    <div class="install-steps og-grid og-grid--cols-3 og-layout--flush">
       <article class="og-area">
         <span>01</span>
         <h3>Add the CSS</h3>
-        <pre><code>{linkSample}</code></pre>
+        <pre class="overflow-x-auto"><code>{linkSample}</code></pre>
         <p>
           <a href={coreStylesheetUrl} download="outgrid-core.min.css">Download outgrid-core.min.css</a> (layouts only, no reset),{' '}
           <a href={fullStylesheetUrl} download="outgrid.css">outgrid.css</a> (with utilities), or run{' '}
@@ -165,22 +165,22 @@ const cssSample = `.documentation {
       <article class="og-area">
         <span>03</span>
         <h3>Tweak locally</h3>
-        <pre><code>{cssSample}</code></pre>
+        <pre class="overflow-x-auto"><code>{cssSample}</code></pre>
       </article>
     </div>
   </section>
 
   <section class="section page-shell" aria-labelledby="browse-title">
-    <div class="section-heading og-layout og-layout--split">
+    <div class="section-heading og-layout og-layout--split og-layout--items-end">
       <div class="og-area og-area--left">
         <p class="eyebrow">Start with a real page</p>
         <h2 id="browse-title">Start with the pages you build every day.</h2>
       </div>
-      <p class="og-area og-area--right">Explore sixteen organized recipes for editorial, commerce, dashboards, media, and application pages.</p>
+      <p class="og-area og-area--right">Explore twenty organized recipes for editorial, commerce, dashboards, media, applications, and structural frames.</p>
     </div>
-    <div class="button-row">
-      <a class="site-button site-button--primary" href={`${base}layouts/`}>Browse layouts</a>
-      <a class="site-button site-button--secondary" href={`${base}contract/`}>How it works</a>
+    <div class="button-row d-flex flex-wrap aic gg-2">
+      <a class="site-button site-button--primary d-inflex aic jcc" href={`${base}layouts/`}>Browse layouts</a>
+      <a class="site-button site-button--secondary d-inflex aic jcc" href={`${base}contract/`}>How it works</a>
     </div>
   </section>
 </SiteLayout>

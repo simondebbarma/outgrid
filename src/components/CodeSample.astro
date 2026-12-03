@@ -7,8 +7,8 @@ interface Props {
 const { code, label = 'HTML' } = Astro.props;
 ---
 
-<div class="code-sample">
-  <div class="code-sample__header">
+<div class="code-sample min-w-0 max-w-full overflow-hidden">
+  <div class="code-sample__header d-flex aic jcsb gg-2">
     <span class="code-sample__label">{label}</span>
     <button
       class="code-sample__copy"
@@ -19,7 +19,7 @@ const { code, label = 'HTML' } = Astro.props;
       Copy
     </button>
   </div>
-  <pre><code>{code}</code></pre>
+  <pre class="overflow-x-auto"><code>{code}</code></pre>
 </div>
 
 <script>

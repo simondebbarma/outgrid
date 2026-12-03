@@ -21,18 +21,22 @@ const matrixRows = [
   ['Application', '.og-layout--docs', 'navigation, main, sidebar', 'navigation → main → sidebar', 'navigation main sidebar', 'Widened 3-track'],
   ['Application', '.og-layout--holy-grail', 'header, main, navigation, sidebar, footer', 'header → main → nav → sidebar → footer', 'header / nav main / sidebar / footer', '3-track: nav main sidebar'],
   ['Application', '.og-layout--settings', 'header, navigation, main, footer', 'header → navigation → main → footer', 'header / nav main / footer', 'Nav spans beside main + footer'],
+  ['Structural', '.og-layout--bar', 'left, main, right', 'left → main → right', 'auto | 1fr | auto (centered)', 'Supports --og-columns-lg'],
+  ['Structural', '.og-layout--band', 'left, right', 'left → right', '0.75fr | 1.25fr (centered)', 'Supports --og-columns-lg'],
+  ['Structural', '.og-layout--cards', '.og-area children', 'auto-fit 17rem+ cards', 'auto-fit 17rem+ cards', 'Controlled via --og-min-track'],
+  ['Structural', '.og-layout--stack', '.og-area children', 'Single-column vertical stack', 'Single-column vertical stack', 'Uses --og-gap / --tight / --relaxed'],
 ];
 ---
 
 <SiteLayout
   title="Layouts"
-  description="Sixteen organized Outgrid layout contracts for editorial, commerce, dashboards, media, and applications."
+  description="Twenty organized Outgrid layout contracts for editorial, commerce, dashboards, media, applications, and structural frames."
   active="layouts"
 >
-  <header class="page-shell page-intro og-layout og-layout--split">
+  <header class="page-shell page-intro og-layout og-layout--split og-layout--items-end">
     <div class="og-area og-area--left">
-      <p class="eyebrow">Layout catalog · 16 recipes</p>
-      <h1>Sixteen layouts.<br />Five categories.</h1>
+      <p class="eyebrow">Layout catalog · 20 recipes</p>
+      <h1>Twenty layouts.<br />Six categories.</h1>
     </div>
     <p class="page-intro__aside og-area og-area--right">
       Every recipe stacks in source order below 768px, introduces named tracks at 768px,
@@ -40,29 +44,30 @@ const matrixRows = [
     </p>
   </header>
 
-  <nav class="page-nav" aria-label="Layout categories">
-    <div class="page-nav__inner">
+  <nav class="page-nav overflow-x-auto" aria-label="Layout categories">
+    <div class="page-nav__inner d-flex">
       <a href="#viewport-lab">Viewport lab</a>
       <a href="#cat-editorial">Editorial (4)</a>
       <a href="#cat-commerce">Commerce (3)</a>
       <a href="#cat-dashboard">Dashboards (2)</a>
       <a href="#cat-media">Media (3)</a>
       <a href="#cat-application">Applications (4)</a>
+      <a href="#cat-structural">Structural (4)</a>
       <a href="#primitives">Primitives</a>
       <a href="#customization">Nesting &amp; tokens</a>
       <a href="#matrix">Region matrix</a>
     </div>
   </nav>
 
-  <section class="page-shell viewport-lab" id="viewport-lab" aria-labelledby="viewport-lab-title" data-core-css={`${base}css/outgrid-core.min.css`}>
-    <div class="viewport-lab__header">
+  <section class="page-shell viewport-lab min-w-0" id="viewport-lab" aria-labelledby="viewport-lab-title" data-core-css={`${base}css/outgrid-core.min.css`}>
+    <div class="viewport-lab__header d-flex flex-wrap aie jcsb gg-2">
       <div>
         <p class="eyebrow">Responsive inspector</p>
         <h2 id="viewport-lab-title">Test real CSS breakpoints without resizing your window.</h2>
       </div>
-      <div class="viewport-lab__global">
+      <div class="d-flex flex-wrap aic gg-1">
         <span class="demo-label">All cards below:</span>
-        <div class="bp-toggle-group" role="group" aria-label="Switch all layout cards">
+        <div class="d-flex flex-wrap gg-1" role="group" aria-label="Switch all layout cards">
           <button class="bp-toggle" type="button" data-global-bp="auto" aria-pressed="true">Auto</button>
           <button class="bp-toggle" type="button" data-global-bp="mobile" aria-pressed="false">&lt; 768px</button>
           <button class="bp-toggle" type="button" data-global-bp="medium" aria-pressed="false">768px+</button>
@@ -71,8 +76,8 @@ const matrixRows = [
       </div>
     </div>
 
-    <div class="viewport-lab__controls">
-      <label class="viewport-lab__field">
+    <div class="viewport-lab__controls d-flex flex-wrap aie jcsb gg-2">
+      <label class="viewport-lab__field og-grid og-layout--tight">
         <span>Recipe</span>
         <select data-lab-recipe>
           <optgroup label="Editorial & Content">
@@ -102,23 +107,29 @@ const matrixRows = [
             <option value="settings">Settings (.og-layout--settings)</option>
             <option value="nested">Nested Shell + Gallery</option>
           </optgroup>
+          <optgroup label="Structural & Composition">
+            <option value="bar">Bar (.og-layout--bar)</option>
+            <option value="band">Band (.og-layout--band)</option>
+            <option value="cards">Cards (.og-layout--cards)</option>
+            <option value="stack">Stack (.og-layout--stack)</option>
+          </optgroup>
         </select>
       </label>
 
-      <div class="viewport-lab__presets" role="group" aria-label="Iframe viewport width presets">
+      <div class="d-flex flex-wrap gg-1" role="group" aria-label="Iframe viewport width presets">
         <button class="bp-toggle" type="button" data-lab-width="375" aria-pressed="false">Mobile 375px</button>
         <button class="bp-toggle" type="button" data-lab-width="820" aria-pressed="true">Medium 820px</button>
         <button class="bp-toggle" type="button" data-lab-width="1240" aria-pressed="false">Wide 1240px</button>
       </div>
 
-      <label class="viewport-lab__slider">
+      <label class="viewport-lab__slider og-grid og-layout--tight flex-1">
         <span>Width: <strong data-lab-readout>820px · Medium (≥768px)</strong></span>
-        <input type="range" min="320" max="1360" step="10" value="820" data-lab-range />
+        <input class="w-full" type="range" min="320" max="1360" step="10" value="820" data-lab-range />
       </label>
     </div>
 
-    <div class="viewport-lab__stage" data-lab-stage>
-      <div class="viewport-lab__frame-wrap" data-lab-wrap>
+    <div class="viewport-lab__stage overflow-hidden" data-lab-stage>
+      <div class="viewport-lab__frame-wrap mx-auto overflow-hidden" data-lab-wrap>
         <iframe
           class="viewport-lab__iframe"
           title="Live Outgrid responsive viewport preview"
@@ -128,17 +139,17 @@ const matrixRows = [
     </div>
   </section>
 
-  <div class="page-shell showcase-stack og-grid">
+  <div class="page-shell showcase-stack og-layout og-layout--stack">
     <!-- Category 1: Editorial & Content -->
     <section class="category-band og-area" id="cat-editorial" aria-labelledby="cat-editorial-title">
-      <div class="category-band__header og-layout og-layout--split">
+      <div class="category-band__header og-layout og-layout--split og-layout--items-end">
         <div class="og-area og-area--left">
           <p class="eyebrow">Category 01 / Editorial &amp; Content</p>
           <h2 id="cat-editorial-title">Reading, comparison, and activity streams.</h2>
         </div>
         <p class="og-area og-area--right">Keep primary content first in DOM order while rails, comparison columns, and stream sidebars step in at 768px and 1200px.</p>
       </div>
-      <div class="category-band__list og-grid">
+      <div class="og-layout og-layout--stack category-band__list">
         <ShowcaseCard
           id="blog"
           eyebrow="01 / Editorial"
@@ -146,7 +157,7 @@ const matrixRows = [
           description="A readable primary article with optional left and right rails. The content remains first in the document."
           preview
         >
-          <div class="layout-demo og-layout og-layout--blog">
+          <div class="og-layout og-layout--blog og-layout--tight min-w-0">
             <article class="og-area og-area--main demo-region demo-region--feature">
               <p class="demo-label">.og-area--main</p>
               <h3>Editorial content</h3>
@@ -175,12 +186,12 @@ const matrixRows = [
           description="Equal columns at 768px, weighted 1.25fr / 1fr at 1200px, or tuned via --og-columns-lg."
           preview
         >
-          <div class="layout-demo split-demo og-layout og-layout--split">
+          <div class="split-demo og-layout og-layout--split og-layout--tight min-w-0">
             <div class="og-area og-area--left demo-region demo-region--acid">
               <p class="demo-label">.og-area--left</p>
               <h3>Make the point.</h3>
             </div>
-            <div class="og-area og-area--right demo-region split-art og-grid" aria-label="Abstract split layout illustration">
+            <div class="og-area og-area--right demo-region split-art og-grid og-grid--fixed-3 og-layout--flush" aria-label="Abstract split layout illustration">
               <div></div><div></div><div></div>
             </div>
           </div>
@@ -199,7 +210,7 @@ const matrixRows = [
           description="Evaluate two alternatives with a shared conclusion while retaining a useful stacked reading order."
           preview
         >
-          <section class="layout-demo comparison-demo og-layout og-layout--comparison">
+          <section class="comparison-demo og-layout og-layout--comparison og-layout--tight overflow-hidden">
             <article class="og-area og-area--left comparison-option">
               <p class="demo-label">Option A</p>
               <h3>Build the tracks.</h3>
@@ -228,12 +239,12 @@ const matrixRows = [
           description="Keep the main timeline right after the header on mobile, share a rail at 768px, and expand to three tracks at 1200px."
           preview
         >
-          <section class="layout-demo feed-demo og-layout og-layout--feed">
-            <header class="og-area og-area--header dashboard-bar">
+          <section class="demo-frame og-layout og-layout--feed og-layout--tight overflow-hidden">
+            <header class="og-area og-area--header dashboard-bar d-flex aic jcsb">
               <strong>Dispatch</strong>
               <span>Following · Latest</span>
             </header>
-            <div class="og-area og-area--main feed-stream og-grid">
+            <div class="og-area og-area--main og-layout og-layout--stack og-layout--tight">
               <article class="demo-region demo-region--feature">
                 <p class="demo-label">.og-area--main</p>
                 <h3>Release notes v1.2</h3>
@@ -244,11 +255,11 @@ const matrixRows = [
                 <p>Subgrid card alignment ships in core CSS.</p>
               </article>
             </div>
-            <nav class="og-area og-area--navigation feed-nav" aria-label="Feed channels">
+            <nav class="og-area og-area--navigation feed-nav d-flex flex-col gg-1" aria-label="Feed channels">
               <p class="demo-label">.og-area--navigation</p>
               <span>Home</span><span>Explore</span><span>Saved</span>
             </nav>
-            <aside class="og-area og-area--sidebar feed-aside">
+            <aside class="og-area og-area--sidebar feed-aside d-flex flex-col gg-1">
               <p class="demo-label">.og-area--sidebar</p>
               <strong>Trending topics</strong>
               <p>CSS Grid · Subgrid · Tokens</p>
@@ -266,14 +277,14 @@ const matrixRows = [
 
     <!-- Category 2: Commerce & Conversion -->
     <section class="category-band og-area" id="cat-commerce" aria-labelledby="cat-commerce-title">
-      <div class="category-band__header og-layout og-layout--split">
+      <div class="category-band__header og-layout og-layout--split og-layout--items-end">
         <div class="og-area og-area--left">
           <p class="eyebrow">Category 02 / Commerce &amp; Conversion</p>
           <h2 id="cat-commerce-title">Product pages, checkouts, and pricing tiers.</h2>
         </div>
         <p class="og-area og-area--right">Keep details, forms, and purchase actions clear across every screen size without hiding CTAs.</p>
       </div>
-      <div class="category-band__list og-grid">
+      <div class="og-layout og-layout--stack category-band__list">
         <ShowcaseCard
           id="product"
           eyebrow="05 / Commerce"
@@ -281,8 +292,8 @@ const matrixRows = [
           description="Media, details, and purchase decisions become distinct regions that adapt from compact card to full page."
           preview
         >
-          <section class="layout-demo product-demo og-layout og-layout--product">
-            <div class="og-area og-area--media product-demo__media og-grid" role="img" aria-label="Geometric lime backpack placeholder">
+          <section class="product-demo og-layout og-layout--product og-layout--flush overflow-hidden">
+            <div class="og-area og-area--media product-demo__media og-grid og-layout--center" role="img" aria-label="Geometric lime backpack placeholder">
               <div class="pack"><span></span></div>
             </div>
             <div class="og-area og-area--details product-demo__details">
@@ -290,9 +301,9 @@ const matrixRows = [
               <h3>Traverse daypack</h3>
               <p>Weatherproof shell, 18-liter capacity, and a responsive structure that works from card to checkout.</p>
             </div>
-            <div class="og-area og-area--purchase product-demo__purchase">
+            <div class="og-area og-area--purchase product-demo__purchase d-flex aic jcsb">
               <strong>$89</strong>
-              <button class="site-button site-button--primary" type="button">Add to pack</button>
+              <button class="site-button site-button--primary d-inflex aic jcc" type="button">Add to pack</button>
             </div>
           </section>
           <CodeSample slot="code" code={`<section class="og-layout og-layout--product">
@@ -309,7 +320,7 @@ const matrixRows = [
           description="Keep the form first in source order, then summarize the order and place the final purchase action beside it."
           preview
         >
-          <section class="layout-demo checkout-demo og-layout og-layout--checkout">
+          <section class="checkout-demo og-layout og-layout--checkout og-layout--tight overflow-hidden">
             <form class="og-area og-area--main checkout-form">
               <p class="demo-label">Contact and delivery</p>
               <h3>Where should it go?</h3>
@@ -322,8 +333,8 @@ const matrixRows = [
               <div><span>Delivery</span><strong>Free</strong></div>
               <div class="checkout-total"><span>Total</span><strong>$89</strong></div>
             </aside>
-            <div class="og-area og-area--purchase checkout-action">
-              <button class="site-button site-button--primary" type="button">Place order</button>
+            <div class="og-area og-area--purchase checkout-action d-flex flex-col aic jcc gg-1">
+              <button class="site-button site-button--primary d-inflex aic jcc" type="button">Place order</button>
               <small>Secure checkout</small>
             </div>
           </section>
@@ -341,8 +352,8 @@ const matrixRows = [
           description="Highlight the recommended tier full-width at 768px above two secondary plans, then align all three side-by-side at 1200px."
           preview
         >
-          <section class="layout-demo pricing-demo og-layout og-layout--pricing">
-            <header class="og-area og-area--header dashboard-bar">
+          <section class="demo-frame og-layout og-layout--pricing og-layout--tight overflow-hidden">
+            <header class="og-area og-area--header dashboard-bar d-flex aic jcsb">
               <strong>Simple plans</strong>
               <span>Monthly · Annual</span>
             </header>
@@ -378,14 +389,14 @@ const matrixRows = [
 
     <!-- Category 3: Dashboards & Workspaces -->
     <section class="category-band og-area" id="cat-dashboard" aria-labelledby="cat-dashboard-title">
-      <div class="category-band__header og-layout og-layout--split">
+      <div class="category-band__header og-layout og-layout--split og-layout--items-end">
         <div class="og-area og-area--left">
           <p class="eyebrow">Category 03 / Dashboards &amp; Workspaces</p>
           <h2 id="cat-dashboard-title">Metrics, lists, and inspector panels.</h2>
         </div>
         <p class="og-area og-area--right">Structured multi-panel work surfaces that expand cleanly from two columns at 768px to three at 1200px.</p>
       </div>
-      <div class="category-band__list og-grid">
+      <div class="og-layout og-layout--stack category-band__list">
         <ShowcaseCard
           id="dashboard"
           eyebrow="08 / Dashboard"
@@ -393,19 +404,19 @@ const matrixRows = [
           description="A header, persistent navigation, flexible workspace, and footer share one named template."
           preview
         >
-          <div class="layout-demo dashboard-demo og-layout og-layout--dashboard" aria-label="Dashboard layout example">
-            <header class="og-area og-area--header dashboard-bar">
+          <div class="dashboard-demo og-layout og-layout--dashboard og-layout--tight overflow-hidden" aria-label="Dashboard layout example">
+            <header class="og-area og-area--header dashboard-bar d-flex aic jcsb">
               <strong>Northstar</strong>
               <span>Last 30 days</span>
             </header>
-            <nav class="og-area og-area--sidebar dashboard-side" aria-label="Dashboard navigation">
+            <nav class="og-area og-area--sidebar dashboard-side d-flex flex-col gg-1" aria-label="Dashboard navigation">
               <p class="demo-label">Workspace</p>
               <span>Overview</span><span>Reports</span><span>Team</span>
             </nav>
-            <div class="og-area og-area--main metrics-grid og-grid">
-              <div><small>Revenue</small><strong>$42.8k</strong></div>
-              <div><small>Sessions</small><strong>18,240</strong></div>
-              <div class="chart" aria-label="Rising activity chart">
+            <div class="og-area og-area--main metrics-grid og-grid og-grid--fixed-2 og-layout--tight">
+              <div class="d-flex flex-col jcc"><small>Revenue</small><strong>$42.8k</strong></div>
+              <div class="d-flex flex-col jcc"><small>Sessions</small><strong>18,240</strong></div>
+              <div class="chart og-area og-area--span-full d-flex aie gg-1" aria-label="Rising activity chart">
                 <span></span><span></span><span></span><span></span><span></span><span></span>
               </div>
             </div>
@@ -426,8 +437,8 @@ const matrixRows = [
           description="Keep a list, selected workspace, and inspector distinct. At 1200px the inspector promotes into a third track."
           preview
         >
-          <section class="layout-demo master-demo og-layout og-layout--master-detail">
-            <nav class="og-area og-area--sidebar master-list" aria-label="Project list">
+          <section class="master-demo og-layout og-layout--master-detail og-layout--tight overflow-hidden">
+            <nav class="og-area og-area--sidebar master-list d-flex flex-col gg-1" aria-label="Project list">
               <span>Projects</span>
               <a href="#master-detail" aria-current="page">Atlas</a>
               <a href="#master-detail">Beacon</a>
@@ -436,7 +447,7 @@ const matrixRows = [
             <section class="og-area og-area--main master-workspace" aria-label="Selected project">
               <p class="demo-label">Selected project</p>
               <h3>Atlas release</h3>
-              <div class="master-rows og-grid"><span></span><span></span><span></span></div>
+              <div class="master-rows og-layout og-layout--stack og-layout--tight"><span></span><span></span><span></span></div>
             </section>
             <aside class="og-area og-area--toolbar master-inspector">
               <p class="demo-label">Inspector</p>
@@ -454,14 +465,14 @@ const matrixRows = [
 
     <!-- Category 4: Media & Showcase -->
     <section class="category-band og-area" id="cat-media" aria-labelledby="cat-media-title">
-      <div class="category-band__header og-layout og-layout--split">
+      <div class="category-band__header og-layout og-layout--split og-layout--items-end">
         <div class="og-area og-area--left">
           <p class="eyebrow">Category 04 / Media &amp; Showcase</p>
           <h2 id="cat-media-title">Canvas stages, auto-fit galleries, and bento grids.</h2>
         </div>
         <p class="og-area og-area--right">Pair accessible HTML with canvas, video, imagery, and asymmetric showcase cards.</p>
       </div>
-      <div class="category-band__list og-grid">
+      <div class="og-layout og-layout--stack category-band__list">
         <ShowcaseCard
           id="hero"
           eyebrow="10 / Media"
@@ -469,7 +480,7 @@ const matrixRows = [
           description="Keep accessible copy beside independent visual media, with an optional overlay area for scene controls or captions."
           preview
         >
-          <section class="layout-demo hero-demo og-layout og-layout--hero">
+          <section class="hero-demo og-layout og-layout--hero og-layout--flush overflow-hidden">
             <div class="og-area og-area--main hero-demo__copy">
               <p class="demo-label">.og-area--main</p>
               <h3>A canvas-ready stage.</h3>
@@ -497,13 +508,13 @@ const matrixRows = [
           description="Auto-fit tracks choose their own count. Minimum track size and dense placement are available as custom properties."
           preview
         >
-          <div class="layout-demo gallery-demo og-layout og-layout--gallery" aria-label="Responsive gallery example">
-            <figure class="og-area"><span>01</span></figure>
-            <figure class="og-area"><span>02</span></figure>
-            <figure class="og-area"><span>03</span></figure>
-            <figure class="og-area"><span>04</span></figure>
-            <figure class="og-area"><span>05</span></figure>
-            <figure class="og-area"><span>06</span></figure>
+          <div class="gallery-demo og-layout og-layout--gallery og-layout--tight" aria-label="Responsive gallery example">
+            <figure class="og-area og-grid og-layout--center"><span>01</span></figure>
+            <figure class="og-area og-grid og-layout--center"><span>02</span></figure>
+            <figure class="og-area og-grid og-layout--center"><span>03</span></figure>
+            <figure class="og-area og-grid og-layout--center"><span>04</span></figure>
+            <figure class="og-area og-grid og-layout--center"><span>05</span></figure>
+            <figure class="og-area og-grid og-layout--center"><span>06</span></figure>
           </div>
           <CodeSample slot="code" code={`<div class="og-layout og-layout--gallery gallery">
   <figure class="og-area">One</figure>
@@ -523,13 +534,13 @@ const matrixRows = [
           description="A 2×2 showcase at 768px that expands into an asymmetric 3-column bento composition at 1200px."
           preview
         >
-          <section class="layout-demo bento-demo og-layout og-layout--bento">
+          <section class="demo-frame og-layout og-layout--bento og-layout--tight overflow-hidden">
             <article class="og-area og-area--main demo-region demo-region--acid">
               <p class="demo-label">.og-area--main</p>
               <h3>Headline story</h3>
               <p>Spans both rows on the left at 1200px+.</p>
             </article>
-            <div class="og-area og-area--media demo-region bento-media">
+            <div class="og-area og-area--media demo-region bento-media d-flex flex-col jcsb">
               <p class="demo-label">.og-area--media</p>
               <strong>Visual</strong>
             </div>
@@ -555,14 +566,14 @@ const matrixRows = [
 
     <!-- Category 5: Applications & Documentation -->
     <section class="category-band og-area" id="cat-application" aria-labelledby="cat-application-title">
-      <div class="category-band__header og-layout og-layout--split">
+      <div class="category-band__header og-layout og-layout--split og-layout--items-end">
         <div class="og-area og-area--left">
           <p class="eyebrow">Category 05 / Applications &amp; Documentation</p>
           <h2 id="cat-application-title">App frames, docs, holy grail, and settings.</h2>
         </div>
         <p class="og-area og-area--right">Persistent navigation, toolbars, outlines, and settings panels with predictable landmark order.</p>
       </div>
-      <div class="category-band__list og-grid">
+      <div class="og-layout og-layout--stack category-band__list">
         <ShowcaseCard
           id="shell"
           eyebrow="13 / Application"
@@ -570,17 +581,17 @@ const matrixRows = [
           description="Brand navigation, toolbar, main workspace, and status form a full-height responsive application frame."
           preview
         >
-          <div class="layout-demo shell-demo og-layout og-layout--shell" aria-label="Application shell layout example">
-            <nav class="og-area og-area--navigation shell-nav" aria-label="Application navigation">
+          <div class="shell-demo og-layout og-layout--shell og-layout--tight overflow-hidden" aria-label="Application shell layout example">
+            <nav class="og-area og-area--navigation shell-nav d-flex aic jcsb" aria-label="Application navigation">
               <strong>Orbit</strong>
               <span>Project / Atlas</span>
             </nav>
-            <div class="og-area og-area--toolbar shell-toolbar">
+            <div class="og-area og-area--toolbar shell-toolbar d-flex flex-col gg-1">
               <span>Files</span><span>Activity</span><span>Settings</span>
             </div>
             <section class="og-area og-area--main shell-main" aria-label="Application workspace">
               <p class="demo-label">Application workspace</p>
-              <div class="shell-cards og-grid"><div></div><div></div><div></div></div>
+              <div class="shell-cards og-grid og-grid--fixed-3 og-layout--tight"><div></div><div></div><div></div></div>
             </section>
             <footer class="og-area og-area--status shell-status">Connected · 3 collaborators</footer>
           </div>
@@ -599,8 +610,8 @@ const matrixRows = [
           description="A local table of contents, readable article, and on-page outline remain separate landmarks at every width."
           preview
         >
-          <section class="layout-demo docs-demo og-layout og-layout--docs">
-            <nav class="og-area og-area--navigation docs-nav" aria-label="Documentation sections">
+          <section class="docs-demo og-layout og-layout--docs og-layout--tight overflow-hidden">
+            <nav class="og-area og-area--navigation docs-nav d-flex flex-col gg-1" aria-label="Documentation sections">
               <span>Guide</span>
               <a href="#docs" aria-current="page">Layout contract</a>
               <a href="#docs">Custom properties</a>
@@ -612,7 +623,7 @@ const matrixRows = [
               <p>Recipes own relationships. A project owns content, semantics, tracks, and application behavior.</p>
               <p>The same source order remains useful when sidebars disappear into a stacked mobile view.</p>
             </article>
-            <aside class="og-area og-area--sidebar docs-outline">
+            <aside class="og-area og-area--sidebar docs-outline d-flex flex-col gg-1">
               <strong>On this page</strong>
               <a href="#docs">Anatomy</a>
               <a href="#docs">Breakpoints</a>
@@ -633,8 +644,8 @@ const matrixRows = [
           description="Classic 5-region page shell where main follows header in source order, shifts beside nav at 768px, and opens 3 columns at 1200px."
           preview
         >
-          <section class="layout-demo holy-demo og-layout og-layout--holy-grail">
-            <header class="og-area og-area--header dashboard-bar">
+          <section class="demo-frame og-layout og-layout--holy-grail og-layout--tight overflow-hidden">
+            <header class="og-area og-area--header dashboard-bar d-flex aic jcsb">
               <strong>.og-area--header</strong>
               <span>Top bar</span>
             </header>
@@ -665,15 +676,15 @@ const matrixRows = [
           id="settings"
           eyebrow="16 / Application"
           title="Settings"
-          description="Header, vertical section navigation, preferences body, and a sticky-ready save footer aligned beneath main at 1200px."
+          description="Header, vertical section navigation, preferences body, and a save footer aligned beneath main at 1200px."
           preview
         >
-          <section class="layout-demo settings-demo og-layout og-layout--settings">
-            <header class="og-area og-area--header dashboard-bar">
+          <section class="demo-frame og-layout og-layout--settings og-layout--tight overflow-hidden">
+            <header class="og-area og-area--header dashboard-bar d-flex aic jcsb">
               <strong>Account settings</strong>
               <span>Profile · Security</span>
             </header>
-            <nav class="og-area og-area--navigation master-list" aria-label="Settings sections">
+            <nav class="og-area og-area--navigation master-list d-flex flex-col gg-1" aria-label="Settings sections">
               <span>Sections</span>
               <a href="#settings" aria-current="page">General</a>
               <a href="#settings">Notifications</a>
@@ -684,9 +695,9 @@ const matrixRows = [
               <h3>Workspace identity</h3>
               <label>Workspace name<input type="text" value="Outgrid Studio" /></label>
             </div>
-            <footer class="og-area og-area--footer settings-footer">
+            <footer class="og-area og-area--footer settings-footer d-flex flex-wrap aic jcsb gg-2">
               <span>Unsaved changes</span>
-              <button class="site-button site-button--primary" type="button">Save settings</button>
+              <button class="site-button site-button--primary d-inflex aic jcc" type="button">Save settings</button>
             </footer>
           </section>
           <CodeSample slot="code" code={`<section class="og-layout og-layout--settings">
@@ -699,15 +710,107 @@ const matrixRows = [
       </div>
     </section>
 
+    <!-- Category 6: Structural & Frame Layouts (Dogfooded across this site) -->
+    <section class="category-band og-area" id="cat-structural" aria-labelledby="cat-structural-title">
+      <div class="category-band__header og-layout og-layout--split og-layout--items-end">
+        <div class="og-area og-area--left">
+          <p class="eyebrow">Category 06 / Structural &amp; Frame Layouts</p>
+          <h2 id="cat-structural-title">Bars, feature bands, card decks, and stacks.</h2>
+        </div>
+        <p class="og-area og-area--right">These four structural recipes power the Outgrid showcase itself—from footer bars and dark code bands to responsive card grids and stacked feeds.</p>
+      </div>
+      <div class="og-layout og-layout--stack category-band__list">
+        <ShowcaseCard
+          id="bar"
+          eyebrow="17 / Structural"
+          title="Bar"
+          description="Three-slot horizontal bar (auto | 1fr | auto) at 768px+ for footers, headers, and action strips; stacks cleanly on mobile."
+          preview
+        >
+          <footer class="demo-frame og-layout og-layout--bar og-layout--tight">
+            <strong class="og-area og-area--left demo-region demo-region--acid">.og-area--left (Brand)</strong>
+            <span class="og-area og-area--main demo-region">.og-area--main (Flexible middle)</span>
+            <span class="og-area og-area--right demo-region demo-region--coral">.og-area--right (Meta / CTA)</span>
+          </footer>
+          <CodeSample slot="code" code={`<footer class="og-layout og-layout--bar">
+  <div class="og-area og-area--left">Brand</div>
+  <p class="og-area og-area--main">Summary</p>
+  <p class="og-area og-area--right">Copyright</p>
+</footer>`} />
+        </ShowcaseCard>
+
+        <ShowcaseCard
+          id="band"
+          eyebrow="18 / Structural"
+          title="Band"
+          description="Asymmetric 0.75fr / 1.25fr feature band centered vertically at 768px+—ideal for pairing a headline with code, media, or specs."
+          preview
+        >
+          <section class="demo-frame band-dark og-layout og-layout--band">
+            <div class="og-area og-area--left">
+              <p class="demo-label">.og-area--left</p>
+              <h3>Intro &amp; copy</h3>
+              <p>Aligned vertically beside wider content at 768px+.</p>
+            </div>
+            <div class="og-area og-area--right demo-region demo-region--acid">
+              <p class="demo-label">.og-area--right</p>
+              <strong>Code sample, chart, or visual panel</strong>
+            </div>
+          </section>
+          <CodeSample slot="code" code={`<section class="og-layout og-layout--band">
+  <div class="og-area og-area--left">Headline</div>
+  <div class="og-area og-area--right">Media or code</div>
+</section>`} />
+        </ShowcaseCard>
+
+        <ShowcaseCard
+          id="cards"
+          eyebrow="19 / Structural"
+          title="Card deck"
+          description="Fluid auto-fit card grid (17rem minimum track, clamped to 100% on narrow mobile) for feature lists and catalog grids."
+          preview
+        >
+          <div class="og-layout og-layout--cards og-layout--tight">
+            <article class="og-area demo-region demo-region--acid"><strong>Card 01</strong><p>Fluid 17rem+ track</p></article>
+            <article class="og-area demo-region demo-region--coral"><strong>Card 02</strong><p>Wraps automatically</p></article>
+            <article class="og-area demo-region"><strong>Card 03</strong><p>Clamps safely at 320px</p></article>
+          </div>
+          <CodeSample slot="code" code={`<div class="og-layout og-layout--cards">
+  <article class="og-area">Card 1</article>
+  <article class="og-area">Card 2</article>
+  <article class="og-area">Card 3</article>
+</div>`} />
+        </ShowcaseCard>
+
+        <ShowcaseCard
+          id="stack"
+          eyebrow="20 / Structural"
+          title="Vertical stack"
+          description="Single-column CSS Grid stack controlled by --og-gap, .og-layout--tight, or .og-layout--relaxed."
+          preview
+        >
+          <div class="og-layout og-layout--stack og-layout--tight">
+            <div class="og-area demo-region demo-region--acid">Stack item 01</div>
+            <div class="og-area demo-region">Stack item 02</div>
+            <div class="og-area demo-region demo-region--coral">Stack item 03</div>
+          </div>
+          <CodeSample slot="code" code={`<div class="og-layout og-layout--stack og-layout--tight">
+  <div class="og-area">Item 1</div>
+  <div class="og-area">Item 2</div>
+</div>`} />
+        </ShowcaseCard>
+      </div>
+    </section>
+
     <!-- Core Primitives -->
     <ShowcaseCard
       id="primitives"
       eyebrow="Core primitives"
-      title="Auto grids, subgrid, and area alignment"
-      description="Generic grids (.og-grid, --auto-fit, --auto-fill, --dense), .og-subgrid, self-alignment helpers (.og-area--start, --center, --end), and the .og-area--content alias."
+      title="Auto grids, fixed & responsive columns, subgrid, and area helpers"
+      description="Generic grids (.og-grid, --auto-fit, --auto-fill, --cols-2/3/4, --fixed-2/3/4, --dense), gap & alignment modifiers, .og-subgrid, and .og-area--* span/alignment helpers."
       preview
     >
-      <div class="primitive-split og-layout og-layout--split">
+      <div class="og-layout og-layout--split">
         <div class="primitive-card og-area og-area--left">
           <p class="demo-label">.og-grid--auto-fit vs .og-grid--auto-fill</p>
           <div class="og-grid og-grid--auto-fit og-grid--dense primitive-grid">
@@ -720,14 +823,14 @@ const matrixRows = [
           </div>
         </div>
         <div class="primitive-card og-area og-area--right">
-          <p class="demo-label">.og-subgrid row alignment</p>
-          <div class="og-grid subgrid-demo">
-            <article class="og-subgrid subgrid-card">
+          <p class="demo-label">.og-subgrid &amp; .og-area--row-span-3</p>
+          <div class="og-grid og-grid--fixed-2 subgrid-demo">
+            <article class="og-subgrid og-area--row-span-3 subgrid-card">
               <strong>Starter</strong>
               <p>Short summary text.</p>
               <span class="demo-label">Footer aligned</span>
             </article>
-            <article class="og-subgrid subgrid-card">
+            <article class="og-subgrid og-area--row-span-3 subgrid-card">
               <strong>Production team plan</strong>
               <p>Longer description that normally pushes card footers out of alignment when siblings vary in height.</p>
               <span class="demo-label">Footer aligned</span>
@@ -736,28 +839,34 @@ const matrixRows = [
         </div>
       </div>
 
-      <div class="primitive-split primitive-split--spaced og-layout og-layout--split">
+      <div class="primitive-split--spaced og-layout og-layout--split">
         <div class="primitive-card og-area og-area--left">
-          <p class="demo-label">.og-area--start / --center / --end</p>
-          <div class="og-grid align-demo">
+          <p class="demo-label">.og-area--start / --center / --end &amp; --span-full</p>
+          <div class="og-grid og-grid--fixed-3 align-demo">
             <div class="og-area og-area--start demo-region demo-region--acid">.og-area--start</div>
             <div class="og-area og-area--center demo-region demo-region--coral">.og-area--center</div>
             <div class="og-area og-area--end demo-region">.og-area--end</div>
+            <div class="og-area og-area--span-full demo-region">.og-area--span-full</div>
           </div>
         </div>
         <div class="primitive-card og-area og-area--right">
-          <p class="demo-label">.og-area--content alias</p>
+          <p class="demo-label">.og-grid--cols-3 &amp; .og-area--content alias</p>
+          <div class="og-grid og-grid--cols-3 og-layout--tight mt-1">
+            <div class="og-area demo-region demo-region--acid">1 / 3 at 768px</div>
+            <div class="og-area demo-region">2 / 3 at 768px</div>
+            <div class="og-area demo-region demo-region--coral">3 / 3 at 768px</div>
+          </div>
           <div class="og-layout og-layout--split content-alias-demo">
             <div class="og-area og-area--content demo-region demo-region--acid">.og-area--content (aliases --main)</div>
             <div class="og-area og-area--right demo-region">.og-area--right</div>
           </div>
         </div>
       </div>
-      <CodeSample slot="code" code={`<div class="og-grid og-grid--auto-fill">...</div>
-<div class="og-grid og-grid--auto-fit og-grid--dense">...</div>
+      <CodeSample slot="code" code={`<div class="og-grid og-grid--cols-3 og-layout--tight">...</div>
+<div class="og-grid og-grid--fixed-2">...</div>
 
-<section class="og-grid" style="--og-columns: repeat(2, minmax(0, 1fr))">
-  <article class="og-subgrid" style="grid-row: span 3">
+<section class="og-grid og-grid--fixed-2">
+  <article class="og-subgrid og-area--row-span-3">
     <h3>Title</h3><p>Body</p><footer>Action</footer>
   </article>
 </section>
@@ -765,7 +874,7 @@ const matrixRows = [
 <div class="og-area og-area--start">Top</div>
 <div class="og-area og-area--center">Middle</div>
 <div class="og-area og-area--end">Bottom</div>
-<article class="og-area og-area--content">Main alias</article>`} />
+<div class="og-area og-area--span-full">Full row span</div>`} />
     </ShowcaseCard>
 
     <ShowcaseCard
@@ -775,12 +884,12 @@ const matrixRows = [
       description="Every recipe is an ordinary .og-layout, so recipes nest cleanly and tune tracks, templates, rows, and auto-flow with --og-* variables."
       preview
     >
-      <div class="layout-demo og-layout og-layout--shell nested-demo">
-        <nav class="og-area og-area--navigation shell-nav" aria-label="Nested demo navigation">
+      <div class="og-layout og-layout--shell og-layout--tight nested-demo">
+        <nav class="og-area og-area--navigation shell-nav d-flex aic jcsb" aria-label="Nested demo navigation">
           <strong>Workspace</strong>
           <span>--og-template-md · --og-rows-md</span>
         </nav>
-        <div class="og-area og-area--toolbar shell-toolbar">
+        <div class="og-area og-area--toolbar shell-toolbar d-flex flex-col gg-1">
           <span>Catalog</span><span>Filters</span>
         </div>
         <section class="og-area og-area--main og-layout og-layout--gallery nested-gallery" aria-label="Nested gallery">
@@ -812,15 +921,15 @@ const matrixRows = [
     </ShowcaseCard>
 
     <section class="showcase-card og-area" id="matrix" aria-labelledby="matrix-title">
-      <header class="showcase-card__header og-layout og-layout--split">
+      <header class="showcase-card__header og-layout og-layout--split og-layout--items-end">
         <div class="og-area og-area--left">
           <p class="eyebrow">Reference matrix</p>
-          <h2 id="matrix-title">All 16 recipes &amp; accepted regions</h2>
+          <h2 id="matrix-title">All 20 recipes &amp; accepted regions</h2>
         </div>
         <p class="showcase-card__description og-area og-area--right">Organized by category: the regions each recipe arranges and how it adapts across breakpoints.</p>
       </header>
       <div class="showcase-card__demo">
-        <div class="matrix-scroll">
+        <div class="overflow-x-auto">
           <table class="api-matrix">
             <thead>
               <tr>
@@ -867,7 +976,6 @@ const matrixRows = [
     margin-bottom: 1.25rem;
     padding-bottom: 1rem;
     border-bottom: 1px solid var(--ink);
-    align-items: end;
   }
 
   .category-band__header h2 {
@@ -883,14 +991,7 @@ const matrixRows = [
   }
 
   .category-band__list {
-    --og-columns: minmax(0, 1fr);
     --og-gap: 1.5rem;
-  }
-
-  .layout-demo {
-    --og-gap: 0.75rem;
-
-    min-width: 0;
   }
 
   .demo-region {
@@ -932,9 +1033,6 @@ const matrixRows = [
   }
 
   .split-art {
-    --og-columns: repeat(3, 1fr);
-    --og-gap: 0;
-
     min-height: 16rem;
     padding: 0;
     background: var(--blue);
@@ -959,43 +1057,25 @@ const matrixRows = [
   .dashboard-demo,
   .shell-demo {
     min-height: 24rem;
-    overflow: hidden;
     border: 1px solid var(--ink);
   }
 
   .dashboard-demo > *,
   .shell-demo > * {
-    min-width: 0;
     padding: 1rem;
   }
 
   .dashboard-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
     color: var(--paper);
     background: var(--ink);
   }
 
   .dashboard-side {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
     border-right: 1px solid var(--ink);
     background: var(--acid);
   }
 
-  .metrics-grid {
-    --og-columns: repeat(2, minmax(0, 1fr));
-    --og-gap: 0.75rem;
-
-    align-items: stretch;
-  }
-
   .metrics-grid > div {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
     padding: 1rem;
     border: 1px solid var(--line);
     background: var(--panel);
@@ -1007,12 +1087,7 @@ const matrixRows = [
   }
 
   .chart {
-    display: flex !important;
     min-height: 9rem;
-    flex-direction: row !important;
-    align-items: end !important;
-    gap: 0.5rem;
-    grid-column: 1 / -1;
   }
 
   .chart span {
@@ -1034,34 +1109,32 @@ const matrixRows = [
     font-size: 0.75rem;
   }
 
-  .feed-demo,
-  .pricing-demo,
-  .bento-demo,
-  .holy-demo,
-  .settings-demo {
-    overflow: hidden;
+  .demo-frame {
     padding: 0.75rem;
     border: 1px solid var(--ink);
     background: var(--paper);
   }
 
-  .feed-demo > header,
-  .pricing-demo > header,
-  .holy-demo > header,
-  .settings-demo > header {
+  .demo-frame > header {
     padding: 1rem;
   }
 
-  .feed-stream {
-    --og-columns: 1fr;
-    --og-gap: 0.75rem;
+  .band-dark {
+    padding: 1.5rem;
+    color: var(--paper);
+    background: var(--ink);
+  }
+
+  .band-dark .demo-label {
+    color: var(--acid);
+  }
+
+  .band-dark .demo-region--acid {
+    color: var(--ink);
   }
 
   .feed-nav,
   .feed-aside {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
     padding: 1.15rem;
     border: 1px solid var(--ink);
     background: var(--acid);
@@ -1072,28 +1145,18 @@ const matrixRows = [
   }
 
   .bento-media {
-    display: flex;
     min-height: 11rem;
-    flex-direction: column;
-    justify-content: space-between;
     background: var(--blue);
   }
 
   .settings-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
     padding: 1rem 1.25rem;
     border-top: 1px solid var(--ink);
     background: var(--paper);
   }
 
   .hero-demo {
-    --og-gap: 0;
-
     min-height: 25rem;
-    overflow: hidden;
     color: var(--paper);
     background: var(--ink);
   }
@@ -1123,7 +1186,6 @@ const matrixRows = [
 
   .hero-demo__overlay {
     z-index: 2;
-    margin: 0;
     padding: 0.9rem 1.25rem;
     color: var(--ink);
     background: var(--acid);
@@ -1132,15 +1194,11 @@ const matrixRows = [
   }
 
   .product-demo {
-    --og-gap: 0;
-
-    overflow: hidden;
     border: 1px solid var(--ink);
   }
 
   .product-demo__media {
     min-height: 22rem;
-    place-items: center;
     background:
       linear-gradient(135deg, transparent 50%, rgb(17 19 15 / 12%) 50%),
       var(--blue);
@@ -1188,9 +1246,6 @@ const matrixRows = [
   }
 
   .product-demo__purchase {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
     border-top: 1px solid var(--line);
   }
 
@@ -1204,10 +1259,7 @@ const matrixRows = [
   }
 
   .gallery-demo figure {
-    display: grid;
     min-height: 10rem;
-    place-items: center;
-    margin: 0;
     border: 1px solid var(--ink);
     background: var(--acid);
   }
@@ -1238,17 +1290,11 @@ const matrixRows = [
   }
 
   .shell-nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
     border-bottom: 1px solid var(--ink);
     background: var(--acid);
   }
 
   .shell-toolbar {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
     border-right: 1px solid var(--ink);
     background: var(--panel);
   }
@@ -1258,9 +1304,6 @@ const matrixRows = [
   }
 
   .shell-cards {
-    --og-columns: repeat(3, minmax(0, 1fr));
-    --og-gap: 0.75rem;
-
     height: 9rem;
     margin-top: 2rem;
   }
@@ -1285,7 +1328,6 @@ const matrixRows = [
   }
 
   .comparison-demo {
-    overflow: hidden;
     border: 1px solid var(--ink);
   }
 
@@ -1321,7 +1363,6 @@ const matrixRows = [
   .docs-demo,
   .checkout-demo {
     min-height: 25rem;
-    overflow: hidden;
     border: 1px solid var(--ink);
   }
 
@@ -1338,9 +1379,6 @@ const matrixRows = [
   }
 
   .master-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
     border-right: 1px solid var(--ink);
     background: var(--acid);
   }
@@ -1379,9 +1417,6 @@ const matrixRows = [
   }
 
   .master-rows {
-    --og-columns: 1fr;
-    --og-gap: 0.75rem;
-
     margin-top: 2.5rem;
   }
 
@@ -1423,9 +1458,6 @@ const matrixRows = [
 
   .docs-nav,
   .docs-outline {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
     background: var(--paper);
   }
 
@@ -1497,21 +1529,12 @@ const matrixRows = [
   }
 
   .checkout-action {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 0.5rem;
     color: var(--paper);
     background: var(--ink);
   }
 
   .checkout-action small {
     color: #b9bcb1;
-  }
-
-  .primitive-split {
-    --og-gap: 1rem;
   }
 
   .primitive-card {
@@ -1525,7 +1548,6 @@ const matrixRows = [
   }
 
   .viewport-lab {
-    min-width: 0;
     margin-top: 2rem;
     padding: clamp(1rem, 3vw, 2rem);
     border: 1px solid var(--ink);
@@ -1535,11 +1557,6 @@ const matrixRows = [
   }
 
   .viewport-lab__header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    justify-content: space-between;
-    gap: 1.25rem;
     padding-bottom: 1.25rem;
     border-bottom: 1px solid var(--line);
   }
@@ -1552,26 +1569,12 @@ const matrixRows = [
     line-height: 1.05;
   }
 
-  .viewport-lab__global {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.6rem;
-  }
-
   .viewport-lab__controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    justify-content: space-between;
-    gap: 1rem 1.5rem;
     padding-block: 1.25rem;
   }
 
   .viewport-lab__field,
   .viewport-lab__slider {
-    display: grid;
-    gap: 0.35rem;
     font-size: 0.78rem;
     font-weight: 700;
   }
@@ -1584,32 +1587,21 @@ const matrixRows = [
     background: var(--paper);
   }
 
-  .viewport-lab__presets {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-
   .viewport-lab__slider {
     min-width: min(100%, 16rem);
-    flex: 1 1 16rem;
   }
 
   .viewport-lab__slider input {
-    width: 100%;
     accent-color: var(--ink);
   }
 
   .viewport-lab__stage {
-    overflow: hidden;
     padding: 1rem;
     border: 1px solid var(--line);
     background: repeating-linear-gradient(-45deg, var(--paper) 0 0.75rem, rgb(201 202 191 / 25%) 0.75rem 1.5rem);
   }
 
   .viewport-lab__frame-wrap {
-    margin-inline: auto;
-    overflow: hidden;
     border: 1px solid var(--ink);
     background: var(--paper);
     box-shadow: 0.25rem 0.25rem 0 var(--ink);
@@ -1631,13 +1623,10 @@ const matrixRows = [
   }
 
   .subgrid-demo {
-    --og-columns: repeat(2, minmax(0, 1fr));
-
     margin-top: 1rem;
   }
 
   .subgrid-card {
-    grid-row: span 3;
     gap: 0.5rem;
     padding: 1rem;
     border: 1px solid var(--ink);
@@ -1650,8 +1639,6 @@ const matrixRows = [
   }
 
   .align-demo {
-    --og-columns: repeat(3, minmax(0, 1fr));
-
     min-height: 9rem;
     margin-top: 1rem;
     padding: 0.75rem;
@@ -1664,7 +1651,6 @@ const matrixRows = [
   }
 
   .nested-demo {
-    --og-gap: 0.75rem;
     --og-rows-md: auto minmax(12rem, 1fr) auto;
     --og-columns-md: minmax(10rem, 1fr) minmax(0, 4fr);
 
@@ -1673,7 +1659,6 @@ const matrixRows = [
   }
 
   .nested-demo > * {
-    min-width: 0;
     padding: 1rem;
   }
 
@@ -1682,10 +1667,6 @@ const matrixRows = [
     --og-auto-flow: dense;
 
     background: var(--blue);
-  }
-
-  .matrix-scroll {
-    overflow-x: auto;
   }
 
   .api-matrix {
@@ -1902,6 +1883,25 @@ const matrixRows = [
         <div class="og-area box acid">Card 3</div>
       </section>
       <footer class="og-area og-area--status box ink"><strong>Status</strong></footer>
+    </div>`,
+    bar: `<footer class="og-layout og-layout--bar">
+      <strong class="og-area og-area--left box acid">Brand</strong>
+      <span class="og-area og-area--main box panel">Middle summary</span>
+      <span class="og-area og-area--right box coral">Meta</span>
+    </footer>`,
+    band: `<section class="og-layout og-layout--band box ink">
+      <div class="og-area og-area--left"><strong>.og-area--left</strong><p>Feature intro</p></div>
+      <div class="og-area og-area--right box acid" style="color:#11130f"><strong>.og-area--right</strong><p>Wider code or visual</p></div>
+    </section>`,
+    cards: `<div class="og-layout og-layout--cards">
+      <div class="og-area box acid">Card 1</div>
+      <div class="og-area box coral">Card 2</div>
+      <div class="og-area box panel">Card 3</div>
+    </div>`,
+    stack: `<div class="og-layout og-layout--stack og-layout--tight">
+      <div class="og-area box acid">Stack 1</div>
+      <div class="og-area box panel">Stack 2</div>
+      <div class="og-area box coral">Stack 3</div>
     </div>`,
   };
 

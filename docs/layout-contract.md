@@ -14,14 +14,15 @@ The following are supported public APIs:
 - Dashboards & Workspaces: `.og-layout--dashboard`, `--master-detail`
 - Media & Showcase: `.og-layout--hero`, `--gallery`, `--bento`
 - Applications & Docs: `.og-layout--shell`, `--docs`, `--holy-grail`, `--settings`
-- `.og-area`, the named `.og-area--*` region classes, and `.og-area--start`, `.og-area--center`, `.og-area--end`
+- Structural & Composition: `.og-layout--bar`, `--band`, `--cards`, `--stack`
+- `.og-grid--auto-fit`, `.og-grid--auto-fill`, `.og-grid--dense`, `.og-grid--cols-2/3/4`, `.og-grid--fixed-2/3/4`
+- `.og-layout--flush`, `--tight`, `--relaxed`, `--items-start`, `--items-center`, `--items-end`, `--center`
+- `.og-area`, the named `.og-area--*` region classes, `.og-area--start/--center/--end/--stretch`, `.og-area--justify-start/--justify-center/--justify-end`, and `.og-area--span-2/--span-full/--row-span-2/--row-span-3`
 - The documented `--og-*` custom properties
-- `.og-grid--auto-fit`, `.og-grid--auto-fill`, and `.og-grid--dense`
-- `.og-motion--fade`, `.og-motion--lift`, and `.og-motion--reveal`
 
 ### Optional utilities (`sass/main.scss` / `css/outgrid.css`)
 
-Spacing, alignment, display, typography, color, link, navbar, button, and media crop helpers remain available in `css/outgrid.css` (`sass/main.scss`). New projects that only need semantic recipes and motion hooks should use `css/outgrid-core.min.css`, which ships without the global reset or utility classes.
+Spacing, alignment, display/flex, typography, color, link, navbar, button, overflow, and media crop helpers live in `css/outgrid.css` (`sass/main.scss`). New projects that only need semantic layouts and grid helpers should use `css/outgrid-core.min.css`, which ships without the global reset or utility classes.
 
 ## Anatomy
 
@@ -79,11 +80,8 @@ Container queries are an application concern today. A parent with constrained wi
 | `--og-template-lg` | Wide-breakpoint named areas (`holy-grail`, `bento`, `pricing`, `feed`, `settings`, `master-detail`) | Recipe-specific |
 | `--og-gap` | Row and column gap | `1rem` |
 | `--og-auto-flow` | Automatic item placement | `row` |
-| `--og-min-track` | Minimum gallery or auto-grid track | `15rem` or `16rem` |
+| `--og-min-track` | Minimum gallery, card, or auto-grid track | `15rem`, `16rem`, or `17rem` |
 | `--og-density` | Gallery flow, such as `dense` | `row` |
-| `--og-motion-duration` | Motion transition duration | `250ms` |
-| `--og-motion-easing` | Motion timing function | `ease` |
-| `--og-motion-distance` | Lift/reveal distance | Hook-specific |
 
 Project code should set custom properties on a local class. Avoid recreating a recipe with repeated `grid-template-*` overrides when the public custom properties express the change.
 
@@ -116,18 +114,3 @@ Every recipe is also an ordinary `.og-layout`, so recipes may nest:
 ```
 
 Keep nesting shallow enough that the document structure remains understandable without the CSS.
-
-## Motion and integrations
-
-Outgrid is CSS-only. Motion classes do not own library state:
-
-```html
-<article
-  class="og-area og-area--main og-motion--reveal"
-  data-og-motion-state="hidden"
->
-  Project-controlled content
-</article>
-```
-
-Application code may target `.og-*` classes or `data-og-motion-state` (`hidden` sets `opacity: 0` on `.og-motion--fade` and `.og-motion--reveal`), while Three.js and canvas libraries may fill a `.og-area--media` region. Respect `prefers-reduced-motion`, and keep meaningful content present when JavaScript does not initialize.

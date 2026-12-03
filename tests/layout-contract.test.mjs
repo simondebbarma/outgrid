@@ -46,9 +46,13 @@ const recipes = [
   'pricing',
   'feed',
   'settings',
+  'bar',
+  'band',
+  'cards',
+  'stack',
 ];
 
-const responsiveTrackRecipes = recipes.filter((recipe) => recipe !== 'gallery');
+const responsiveTrackRecipes = recipes.filter((recipe) => !['gallery', 'cards', 'stack'].includes(recipe));
 
 const regions = [
   'left',
@@ -88,29 +92,52 @@ test('exports every stable layout recipe in core and full CSS', () => {
   }
 });
 
-test('exports the bounded region vocabulary, subgrid, and alignment helpers', () => {
+test('exports the bounded region vocabulary, subgrid, and alignment/span helpers', () => {
   for (const region of regions) {
     assert.match(css, new RegExp(`\\.og-area--${region}(?![a-z-])`), region);
     assert.match(coreCss, new RegExp(`\\.og-area--${region}(?![a-z-])`), region);
   }
 
-  for (const helper of ['.og-subgrid', '.og-area--start', '.og-area--center', '.og-area--end']) {
+  for (const helper of [
+    '.og-subgrid',
+    '.og-grid--cols-2',
+    '.og-grid--cols-3',
+    '.og-grid--cols-4',
+    '.og-grid--fixed-2',
+    '.og-grid--fixed-3',
+    '.og-grid--fixed-4',
+    '.og-layout--flush',
+    '.og-layout--tight',
+    '.og-layout--relaxed',
+    '.og-layout--items-center',
+    '.og-layout--items-end',
+    '.og-layout--center',
+    '.og-area--start',
+    '.og-area--center',
+    '.og-area--end',
+    '.og-area--stretch',
+    '.og-area--span-2',
+    '.og-area--span-full',
+    '.og-area--row-span-2',
+    '.og-area--row-span-3',
+  ]) {
     assert.ok(coreCss.includes(helper), `core CSS should export ${helper}`);
   }
 });
 
-test('removes legacy 12-column and legacy blog classes from Sass and CSS', () => {
+test('removes legacy 12-column, legacy blog, and motion classes from Sass and CSS', () => {
   assert.ok(!existsSync(join(root, 'sass/layouts/_grid.scss')));
   assert.ok(!existsSync(join(root, 'sass/layouts/_blog.scss')));
+  assert.ok(!existsSync(join(root, 'sass/_motion.scss')));
   assert.ok(!existsSync(join(root, 'src/pages/migration.astro')));
 
-  for (const legacy of ['.container-12-12', '.col-1-2', '.autofit-150', '.blog-content', '.blog-aside-left']) {
-    assert.ok(!css.includes(legacy), `outgrid.css should not include removed legacy class ${legacy}`);
-    assert.ok(!coreCss.includes(legacy), `outgrid-core.css should not include removed legacy class ${legacy}`);
+  for (const removed of ['.container-12-12', '.col-1-2', '.autofit-150', '.blog-content', '.og-motion--fade', '.og-motion--reveal']) {
+    assert.ok(!css.includes(removed), `outgrid.css should not include removed class ${removed}`);
+    assert.ok(!coreCss.includes(removed), `outgrid-core.css should not include removed class ${removed}`);
   }
 });
 
-test('keeps the customization and motion contracts', () => {
+test('keeps the customization contract', () => {
   for (const property of properties) {
     assert.ok(compositions.includes(property) || coreCss.includes(property), property);
   }
@@ -121,15 +148,12 @@ test('keeps the customization and motion contracts', () => {
     );
     assert.ok(lgMatch, `.og-layout--${recipe} should support --og-columns-lg falling back to --og-columns-md`);
   }
-
-  assert.match(coreCss, /\[data-og-motion-state="?hidden"?\]\.og-motion--fade/);
-  assert.match(coreCss, /\[data-og-motion-state="?hidden"?\]\.og-motion--reveal/);
 });
 
 test('keeps core and full CSS lean without global reset bloat in core', () => {
   assert.doesNotMatch(coreCss, /blockquote::before/);
-  assert.ok(Buffer.byteLength(coreCss) < 20_000, `core CSS grew to ${Buffer.byteLength(coreCss)} bytes`);
-  assert.ok(Buffer.byteLength(css) < 60_000, `full CSS grew to ${Buffer.byteLength(css)} bytes`);
+  assert.ok(Buffer.byteLength(coreCss) < 25_000, `core CSS grew to ${Buffer.byteLength(coreCss)} bytes`);
+  assert.ok(Buffer.byteLength(css) < 65_000, `full CSS grew to ${Buffer.byteLength(css)} bytes`);
   assert.ok(Buffer.byteLength(coreMinCss) > 0 && Buffer.byteLength(coreMinCss) < Buffer.byteLength(coreCss));
   assert.ok(Buffer.byteLength(fullMinCss) > 0 && Buffer.byteLength(fullMinCss) < Buffer.byteLength(css));
 });
@@ -154,7 +178,7 @@ test('documents every core class and static utility class on the website', () =>
   }
 
   const scssFiles = collectFiles(join(root, 'sass'), '.scss').filter(
-    (file) => !/(_variables|_reset|_areas|_motion|_compositions|main|core)\.scss$/.test(file),
+    (file) => !/(_variables|_reset|_areas|_compositions|main|core)\.scss$/.test(file),
   );
   for (const file of scssFiles) {
     const scss = readFileSync(file, 'utf8');
@@ -170,9 +194,10 @@ test('documents every core class and static utility class on the website', () =>
   }
 });
 
-test('entire showcase site uses Outgrid layouts and grids and removes dead classes', () => {
+test('entire showcase site uses Outgrid layouts and grids without custom grid/flex boilerplate', () => {
   assert.doesNotMatch(astroSources, /class="[^"]*\b(site-footer__meta|home-hero__copy|motion-demo)\b/);
   assert.doesNotMatch(globalCss, /\.demo-panel\s*\{/);
+  assert.doesNotMatch(globalCss, /grid-template-columns:/);
 
   for (const file of astroFiles) {
     if (/Brand\.astro|CodeSample\.astro/.test(file)) continue;
@@ -184,7 +209,7 @@ test('entire showcase site uses Outgrid layouts and grids and removes dead class
     assert.ok(previewCss.includes(`[data-preview-bp="${bp}"]`), `Missing ${bp} preview styles`);
   }
   for (const recipe of recipes) {
-    if (recipe !== 'gallery') {
+    if (!['gallery', 'cards', 'stack'].includes(recipe)) {
       assert.ok(previewCss.includes(`.og-layout--${recipe}`), `Preview styles missing ${recipe}`);
     }
   }
@@ -270,7 +295,7 @@ test('homepage explains the product and delivery model early', () => {
 
 test('primary navigation avoids contract jargon', () => {
   const homepage = readFileSync(join(root, 'dist/index.html'), 'utf8');
-  const nav = homepage.match(/<nav class="primary-nav"[\s\S]*?<\/nav>/)?.[0] ?? '';
+  const nav = homepage.match(/<nav class="primary-nav\b[^"]*"[\s\S]*?<\/nav>/)?.[0] ?? '';
 
   assert.match(nav, />Layouts</);
   assert.match(nav, />Install</);
@@ -284,7 +309,7 @@ test('exposes contract measurements for regressions', () => {
   const coreMinBytes = Buffer.byteLength(coreMinCss);
   const runtimeDependencies = 0;
 
-  assert.ok(cssBytes < 60_000, `Generated CSS grew to ${cssBytes} bytes`);
+  assert.ok(cssBytes < 65_000, `Generated CSS grew to ${cssBytes} bytes`);
   assert.equal(runtimeDependencies, 0);
 
   console.log(`Outgrid contract: ${recipes.length} recipes, ${regions.length} regions, ${coreCssBytes} core CSS bytes (${coreMinBytes} min), ${cssBytes} full CSS bytes, ${runtimeDependencies} runtime dependencies`);
