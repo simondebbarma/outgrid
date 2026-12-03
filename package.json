@@ -1,12 +1,14 @@
 {
   "name": "outgrid",
   "version": "0.1.0",
-  "description": "A 12-column CSS framework and composable layout system built on CSS Grid",
+  "description": "Semantic layout contracts for modern interfaces, powered by native CSS Grid",
   "type": "module",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro check && astro build",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "test:contract": "node --test tests/layout-contract.test.mjs",
     "preview": "astro preview",
     "build:css": "sass sass/main.scss css/main.css --style=expanded --no-source-map"
   },

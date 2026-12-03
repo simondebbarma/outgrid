@@ -29,8 +29,8 @@
 
 .og-layout--hero {
   --og-template:
-    "media"
     "main"
+    "media"
     "overlay";
 }
 
@@ -56,6 +56,34 @@
     "main"
     "status";
   min-height: 100vh;
+}
+
+.og-layout--comparison {
+  --og-template:
+    "left"
+    "right"
+    "footer";
+}
+
+.og-layout--master-detail {
+  --og-template:
+    "sidebar"
+    "main"
+    "toolbar";
+}
+
+.og-layout--docs {
+  --og-template:
+    "navigation"
+    "main"
+    "sidebar";
+}
+
+.og-layout--checkout {
+  --og-template:
+    "main"
+    "sidebar"
+    "purchase";
 }
 
 @media screen and (min-width: variables.$break-medium) {
@@ -112,6 +140,46 @@
       var(--og-columns-md, var(--og-columns, minmax(10rem, 1fr) minmax(0, 5fr)))
     );
   }
+
+  .og-layout--comparison {
+    @include og-template(
+      "left right" "footer footer",
+      var(--og-columns-md, var(--og-columns, minmax(0, 1fr) minmax(0, 1fr)))
+    );
+  }
+
+  .og-layout--master-detail {
+    @include og-template(
+      "sidebar main" "toolbar toolbar",
+      var(
+        --og-columns-md,
+        var(--og-columns, minmax(12rem, 1fr) minmax(0, 3fr))
+      )
+    );
+  }
+
+  .og-layout--docs {
+    @include og-template(
+      "navigation main sidebar",
+      var(
+        --og-columns-md,
+        var(
+          --og-columns,
+          minmax(10rem, 1fr) minmax(0, 3fr) minmax(9rem, 1fr)
+        )
+      )
+    );
+  }
+
+  .og-layout--checkout {
+    @include og-template(
+      "main sidebar" "main purchase",
+      var(
+        --og-columns-md,
+        var(--og-columns, minmax(0, 2fr) minmax(16rem, 1fr))
+      )
+    );
+  }
 }
 
 @media screen and (min-width: variables.$break-large) {
@@ -140,6 +208,41 @@
     grid-template-columns: var(
       --og-columns-lg,
       var(--og-columns, minmax(12rem, 1fr) minmax(0, 6fr))
+    );
+  }
+
+  .og-layout--comparison {
+    grid-template-columns: var(
+      --og-columns-lg,
+      var(--og-columns, minmax(0, 1fr) minmax(0, 1fr))
+    );
+  }
+
+  .og-layout--master-detail {
+    grid-template-areas: "sidebar main toolbar";
+    grid-template-columns: var(
+      --og-columns-lg,
+      var(
+        --og-columns,
+        minmax(12rem, 1fr) minmax(0, 3fr) minmax(12rem, 1fr)
+      )
+    );
+  }
+
+  .og-layout--docs {
+    grid-template-columns: var(
+      --og-columns-lg,
+      var(
+        --og-columns,
+        minmax(12rem, 1fr) minmax(0, 4fr) minmax(10rem, 1fr)
+      )
+    );
+  }
+
+  .og-layout--checkout {
+    grid-template-columns: var(
+      --og-columns-lg,
+      var(--og-columns, minmax(0, 3fr) minmax(18rem, 1fr))
     );
   }
 }

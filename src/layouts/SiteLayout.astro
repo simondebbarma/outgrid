@@ -6,7 +6,7 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description?: string;
-  active?: 'home' | 'components' | 'layouts';
+  active?: 'home' | 'components' | 'layouts' | 'contract' | 'migration';
 }
 
 const {
@@ -17,8 +17,10 @@ const {
 const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
 const links = [
   { href: base, label: 'Overview', key: 'home' },
-  { href: `${base}components/`, label: 'Components', key: 'components' },
-  { href: `${base}layouts/`, label: 'Layouts', key: 'layouts' },
+  { href: `${base}layouts/`, label: 'Recipes', key: 'layouts' },
+  { href: `${base}contract/`, label: 'Contract', key: 'contract' },
+  { href: `${base}migration/`, label: 'Migration', key: 'migration' },
+  { href: `${base}components/`, label: 'Utilities', key: 'components' },
 ];
 ---
 

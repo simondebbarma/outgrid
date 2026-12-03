@@ -5,19 +5,19 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
 ---
 
-<SiteLayout title="Composable CSS Grid framework" active="home">
+<SiteLayout title="Semantic layout contracts" active="home">
   <section class="page-hero">
     <div class="page-shell page-hero__content home-hero og-layout og-layout--hero">
       <div class="home-hero__copy og-area og-area--main">
-        <p class="eyebrow">12 columns · named areas · zero JavaScript</p>
-        <h1 class="home-hero__title"><span>Structure</span><span>without</span><span>the straitjacket.</span></h1>
+        <p class="eyebrow">Semantic regions · responsive contracts · zero JavaScript</p>
+        <h1 class="home-hero__title"><span>Layout</span><span>without</span><span>coordinates.</span></h1>
         <p class="page-hero__lede">
-          Outgrid pairs a familiar utility API with composable, semantic CSS Grid layouts.
-          Start with a recipe, then reshape it with custom properties.
+          Outgrid is a CSS-only layout contract layer for the interfaces utility classes and
+          component libraries leave you to invent. Name the regions, then customize the tracks.
         </p>
         <div class="button-row">
-          <a class="site-button site-button--primary" href={`${base}layouts/`}>Explore layouts</a>
-          <a class="site-button site-button--secondary" href={`${base}components/`}>Browse components</a>
+          <a class="site-button site-button--primary" href={`${base}layouts/`}>Explore recipes</a>
+          <a class="site-button site-button--secondary" href={`${base}contract/`}>Read the contract</a>
         </div>
       </div>
       <div class="og-area og-area--media" aria-hidden="true">
@@ -34,42 +34,42 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
   </section>
 
   <div class="page-shell metric-strip" aria-label="Framework highlights">
-    <div class="metric"><strong>12</strong><span>Flexible columns</span></div>
-    <div class="metric"><strong>7</strong><span>Named compositions</span></div>
+    <div class="metric"><strong>11</strong><span>Stable recipes</span></div>
+    <div class="metric"><strong>5</strong><span>Interface families</span></div>
     <div class="metric"><strong>0</strong><span>Runtime dependencies</span></div>
   </div>
 
   <section class="section page-shell" aria-labelledby="foundation-title">
     <div class="section-heading">
       <div>
-        <p class="eyebrow">One small foundation</p>
-        <h2 id="foundation-title">From prototype to product.</h2>
+        <p class="eyebrow">The missing layout layer</p>
+        <h2 id="foundation-title">Hard interfaces should not require hard-to-read markup.</h2>
       </div>
       <p>
-        Legacy utilities stay useful while the <code>og-*</code> layer adds readable regions,
-        responsive tracks, motion hooks, and overridable defaults.
+        Components own local behavior. Utilities own small decisions. Outgrid owns the
+        page-level relationship between meaningful regions.
       </p>
     </div>
     <div class="feature-grid">
       <article class="feature-card">
-        <span class="feature-card__number">01 / PRIMITIVES</span>
+        <span class="feature-card__number">01 / INTENT</span>
         <div>
-          <h3>Grid, areas, and spacing.</h3>
-          <p>Compose interfaces with the original 12-column utility vocabulary.</p>
+          <h3>Markup that says what the regions mean.</h3>
+          <p>Read <code>media</code>, <code>details</code>, and <code>purchase</code> instead of decoding columns.</p>
         </div>
       </article>
       <article class="feature-card">
-        <span class="feature-card__number">02 / COMPOSITIONS</span>
+        <span class="feature-card__number">02 / CONTRACT</span>
         <div>
-          <h3>Semantic layouts on demand.</h3>
-          <p>Choose a blog, split, dashboard, hero, product, gallery, or shell.</p>
+          <h3>Responsive rules you can reason about.</h3>
+          <p>Every recipe documents source order, breakpoints, named tracks, and nesting behavior.</p>
         </div>
       </article>
       <article class="feature-card">
-        <span class="feature-card__number">03 / OVERRIDES</span>
+        <span class="feature-card__number">03 / EXTENSION</span>
         <div>
-          <h3>Custom properties, not caveats.</h3>
-          <p>Tune tracks, gaps, density, and breakpoints without rewriting the recipe.</p>
+          <h3>Custom properties, not forked recipes.</h3>
+          <p>Tune tracks, gaps, rows, and density without replacing the semantic structure.</p>
         </div>
       </article>
     </div>
@@ -78,20 +78,20 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
   <section class="code-band" aria-labelledby="quick-start-title">
     <div class="page-shell code-band__inner">
       <div>
-        <p class="eyebrow">Quick start</p>
-        <h2 id="quick-start-title">Name the regions. Let Grid handle the rest.</h2>
+        <p class="eyebrow">A real contract</p>
+        <h2 id="quick-start-title">The class names communicate the interface.</h2>
       </div>
       <CodeSample
-        code={`<section class="og-layout og-layout--product product-card">
-  <div class="og-area og-area--media">Media</div>
-  <div class="og-area og-area--details">Details</div>
-  <div class="og-area og-area--purchase">Purchase</div>
+        code={`<section class="og-layout og-layout--checkout checkout">
+  <form class="og-area og-area--main">Checkout details</form>
+  <aside class="og-area og-area--sidebar">Order summary</aside>
+  <div class="og-area og-area--purchase">Place order</div>
 </section>
 
 <style>
-  .product-card {
+  .checkout {
     --og-gap: 1.5rem;
-    --og-columns-lg: 1fr 1.4fr;
+    --og-columns-lg: minmax(0, 3fr) minmax(18rem, 1fr);
   }
 </style>`}
       />
@@ -101,14 +101,14 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
   <section class="section page-shell" aria-labelledby="browse-title">
     <div class="section-heading">
       <div>
-        <p class="eyebrow">Working examples</p>
-        <h2 id="browse-title">See every pattern in use.</h2>
+        <p class="eyebrow">Start with a hard interface</p>
+        <h2 id="browse-title">Recipes for pages with real relationships.</h2>
       </div>
-      <p>The showcase renders the framework’s real classes, including its compatibility layer and motion-safe hooks.</p>
+      <p>Editorial, commerce, dashboards, media scenes, and applications are presented as complete, copyable structures.</p>
     </div>
     <div class="button-row">
-      <a class="site-button site-button--primary" href={`${base}components/`}>Component gallery</a>
-      <a class="site-button site-button--secondary" href={`${base}layouts/`}>Layout gallery</a>
+      <a class="site-button site-button--primary" href={`${base}layouts/`}>Browse the recipe catalog</a>
+      <a class="site-button site-button--secondary" href={`${base}migration/`}>Migrate an existing grid</a>
     </div>
   </section>
 </SiteLayout>

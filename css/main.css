@@ -23178,8 +23178,8 @@ a {
 
 .og-layout--hero {
   --og-template:
-    "media"
     "main"
+    "media"
     "overlay";
 }
 
@@ -23205,6 +23205,34 @@ a {
     "main"
     "status";
   min-height: 100vh;
+}
+
+.og-layout--comparison {
+  --og-template:
+    "left"
+    "right"
+    "footer";
+}
+
+.og-layout--master-detail {
+  --og-template:
+    "sidebar"
+    "main"
+    "toolbar";
+}
+
+.og-layout--docs {
+  --og-template:
+    "navigation"
+    "main"
+    "sidebar";
+}
+
+.og-layout--checkout {
+  --og-template:
+    "main"
+    "sidebar"
+    "purchase";
 }
 
 @media screen and (min-width: 768px) {
@@ -23238,6 +23266,26 @@ a {
     grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(10rem, 1fr) minmax(0, 5fr)));
     grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
   }
+  .og-layout--comparison {
+    grid-template-areas: var(--og-template-md, "left right" "footer footer");
+    grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(0, 1fr) minmax(0, 1fr)));
+    grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
+  }
+  .og-layout--master-detail {
+    grid-template-areas: var(--og-template-md, "sidebar main" "toolbar toolbar");
+    grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(12rem, 1fr) minmax(0, 3fr)));
+    grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
+  }
+  .og-layout--docs {
+    grid-template-areas: var(--og-template-md, "navigation main sidebar");
+    grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(10rem, 1fr) minmax(0, 3fr) minmax(9rem, 1fr)));
+    grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
+  }
+  .og-layout--checkout {
+    grid-template-areas: var(--og-template-md, "main sidebar" "main purchase");
+    grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(0, 2fr) minmax(16rem, 1fr)));
+    grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
+  }
 }
 @media screen and (min-width: 1200px) {
   .og-layout--blog {
@@ -23251,6 +23299,19 @@ a {
   }
   .og-layout--shell {
     grid-template-columns: var(--og-columns-lg, var(--og-columns, minmax(12rem, 1fr) minmax(0, 6fr)));
+  }
+  .og-layout--comparison {
+    grid-template-columns: var(--og-columns-lg, var(--og-columns, minmax(0, 1fr) minmax(0, 1fr)));
+  }
+  .og-layout--master-detail {
+    grid-template-areas: "sidebar main toolbar";
+    grid-template-columns: var(--og-columns-lg, var(--og-columns, minmax(12rem, 1fr) minmax(0, 3fr) minmax(12rem, 1fr)));
+  }
+  .og-layout--docs {
+    grid-template-columns: var(--og-columns-lg, var(--og-columns, minmax(12rem, 1fr) minmax(0, 4fr) minmax(10rem, 1fr)));
+  }
+  .og-layout--checkout {
+    grid-template-columns: var(--og-columns-lg, var(--og-columns, minmax(0, 3fr) minmax(18rem, 1fr)));
   }
 }
 .blog {

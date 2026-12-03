@@ -2,21 +2,23 @@
 import CodeSample from '../components/CodeSample.astro';
 import ShowcaseCard from '../components/ShowcaseCard.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
+
+const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
 ---
 
 <SiteLayout
-  title="Components and utilities"
-  description="A live reference for Outgrid buttons, typography, navigation, grids, spacing, alignment, media, and motion utilities."
+  title="Utilities and compatibility"
+  description="A compatibility reference for Outgrid buttons, typography, navigation, grids, spacing, alignment, media, and motion utilities."
   active="components"
 >
   <header class="page-shell page-intro">
     <div>
-      <p class="eyebrow">Component reference</p>
-      <h1>Small classes.<br />Clear jobs.</h1>
+      <p class="eyebrow">Utility and compatibility reference</p>
+      <h1>The useful<br />foundation.</h1>
     </div>
     <p class="page-intro__aside">
-      Every block below is rendered with Outgrid’s actual utility API. Combine a few
-      predictable classes or move to the semantic layout layer when regions become meaningful.
+      These classes remain supported for compatibility and small composition decisions.
+      Start a new complex interface with a named recipe, then use utilities inside its regions.
     </p>
   </header>
 
@@ -59,7 +61,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       <div class="nav-demo nav-5 aic gg-1">
         <a class="nav-grid-item bolder" href="#navigation">Outgrid</a>
         <a class="nav-grid-item" href="#grid">Grid</a>
-        <a class="nav-grid-item" href="#layout">Layouts</a>
+        <a class="nav-grid-item" href={`${base}layouts/`}>Layouts</a>
         <a class="nav-grid-item" href="#motion">Motion</a>
         <a class="nav-grid-item border" href="https://github.com/simondebbarma/outgrid">GitHub</a>
       </div>
@@ -214,11 +216,14 @@ import SiteLayout from '../layouts/SiteLayout.astro';
           <span>.og-motion--lift</span>
           <small>hover to lift</small>
         </div>
-        <div class="motion-tile og-motion--reveal" data-og-motion-state="visible">
+        <div class="motion-tile og-motion--reveal" data-motion-demo data-og-motion-state="visible">
           <span>.og-motion--reveal</span>
           <small>attribute-driven</small>
         </div>
       </div>
+      <button class="site-button site-button--secondary motion-demo__button" type="button" data-motion-toggle>
+        Toggle reveal state
+      </button>
       <CodeSample slot="code" code={`<article class="og-motion--reveal" data-og-motion-state="hidden">
   Application controls visibility
 </article>`} />
@@ -415,6 +420,11 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     color: var(--muted);
   }
 
+  .motion-demo__button {
+    margin-top: 1rem;
+    cursor: pointer;
+  }
+
   .og-motion--fade:hover {
     opacity: 0.4;
   }
@@ -444,3 +454,14 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     }
   }
 </style>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-motion-toggle]');
+  const reveal = document.querySelector<HTMLElement>('[data-motion-demo]');
+
+  toggle?.addEventListener('click', () => {
+    if (!reveal) return;
+    reveal.dataset.ogMotionState =
+      reveal.dataset.ogMotionState === 'hidden' ? 'visible' : 'hidden';
+  });
+</script>
