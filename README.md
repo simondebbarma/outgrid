@@ -1,10 +1,10 @@
 # Outgrid
 
-> Semantic layout contracts for modern interfaces, powered by native CSS Grid.
+> Responsive CSS Grid page layouts with semantic sections.
 
-Outgrid solves a problem that utility and component libraries often leave to every project: how to structure difficult, responsive page layouts without turning markup into coordinates. Recipes name their regions, preserve source order, and expose a small custom-property contract for project-specific tracks, gaps, and density.
+Outgrid provides ready-made layouts for dashboards, checkouts, docs, galleries, and editorial pages. Give a section a role such as `main`, `sidebar`, or `purchase`, then use CSS variables for local spacing and column proportions.
 
-The original 12-column utilities remain available as a compatibility and prototyping layer. The `og-*` recipes are the primary public API for editorial, commerce, dashboard, media, and application layouts.
+The original 12-column utilities remain available for compatibility and small layout decisions. The `og-layout--*` patterns are the primary API for complete, responsive pages.
 
 ## Local development
 
@@ -31,6 +31,8 @@ The built showcase is written to `dist/`. Preview it locally with `npm run previ
 
 ## Use the framework
 
+Outgrid is a CSS and Sass framework. There is currently no npm package or JavaScript runtime.
+
 Outgrid's Sass entry point is `sass/main.scss`. Compile a distributable stylesheet with:
 
 ```sh
@@ -43,7 +45,7 @@ Load `css/main.css` for the framework and keep project-specific presentation in 
 <link rel="stylesheet" href="css/main.css" />
 ```
 
-## Layout contracts
+## Page layouts
 
 Add `.og-layout`, choose one recipe, and assign semantic children to named regions. Every recipe stacks in source order before its medium breakpoint.
 
@@ -68,9 +70,9 @@ Available compositions are:
 - `.og-layout--docs`
 - `.og-layout--checkout`
 
-The detailed naming, source-order, override, compatibility, and accessibility guarantees are documented in [the layout contract](docs/layout-contract.md). Existing applications can continue using `.blog`, `.blog-content`, `.blog-aside-left`, `.blog-aside-right`, and the unnamespaced utility classes.
+The detailed naming, source-order, override, compatibility, and accessibility guarantees are documented in [How Outgrid layouts work](docs/layout-contract.md). Existing applications can continue using `.blog`, `.blog-content`, `.blog-aside-left`, `.blog-aside-right`, and the unnamespaced utility classes.
 
-## Customization boundary
+## Customize with CSS variables
 
 Layouts read a small shared contract:
 
@@ -93,7 +95,7 @@ Composition tracks can be overridden at all sizes, at the medium breakpoint with
 }
 ```
 
-## Responsive contract
+## Responsive behavior
 
 Compositions stack in source order below 768px and introduce desktop tracks at 768px. Wider refinements use 1200px. This preserves the existing framework breakpoints. No meaningful content is hidden to create a layout.
 
@@ -146,7 +148,7 @@ The Astro site is organized into:
 
 - `/` - positioning and quick start
 - `/layouts/` - live recipe catalog and compatibility examples
-- `/contract/` - the stable layout, responsive, and customization contract
+- `/contract/` - how layouts, breakpoints, and CSS variables work
 - `/components/` - legacy utility and component reference
 - `/migration/` - adoption path from coordinates to semantic regions
 
