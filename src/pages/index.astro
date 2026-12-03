@@ -3,32 +3,35 @@ import CodeSample from '../components/CodeSample.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 
 const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
-const beforeCheckout = `<section class="d-grid container-3-2 gg-2">
-  <form class="col-1-2 row-1-3">Checkout</form>
-  <aside class="col-2-3 row-1-2">Summary</aside>
-  <button class="col-2-3 row-2-3">Place order</button>
+const stylesheetUrl =
+  'https://raw.githubusercontent.com/simondebbarma/outgrid/master/css/outgrid.css';
+const beforeCheckout = `<section class="grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(18rem,1fr)]">
+  <form class="lg:row-span-2">Checkout</form>
+  <aside class="lg:col-start-2">Summary</aside>
+  <button class="lg:col-start-2">Place order</button>
 </section>`;
 const afterCheckout = `<section class="og-layout og-layout--checkout">
   <form class="og-area og-area--main">Checkout</form>
   <aside class="og-area og-area--sidebar">Summary</aside>
   <button class="og-area og-area--purchase">Place order</button>
 </section>`;
-const checkoutSample = `<section class="og-layout og-layout--checkout checkout">
-  <form class="og-area og-area--main">Checkout details</form>
-  <aside class="og-area og-area--sidebar">Order summary</aside>
-  <div class="og-area og-area--purchase">Place order</div>
-</section>
+const dashboardSample = `<div class="og-layout og-layout--dashboard dashboard">
+  <header class="og-area og-area--header">Header</header>
+  <nav class="og-area og-area--sidebar">Navigation</nav>
+  <main class="og-area og-area--main">Metrics</main>
+  <footer class="og-area og-area--footer">Status</footer>
+</div>
 
 <style>
-  .checkout {
+  .dashboard {
     --og-gap: 1.5rem;
-    --og-columns-lg: minmax(0, 3fr) minmax(18rem, 1fr);
+    --og-columns-lg: minmax(14rem, 1fr) minmax(0, 4fr);
   }
 </style>`;
-const linkSample = '<link rel="stylesheet" href="css/main.css">';
-const cssSample = `.checkout {
+const linkSample = '<link rel="stylesheet" href="/styles/outgrid.css">';
+const cssSample = `.documentation {
   --og-gap: 1.5rem;
-  --og-columns-lg: 3fr 1fr;
+  --og-columns-lg: 12rem minmax(0, 52rem) 14rem;
 }`;
 ---
 
@@ -81,7 +84,7 @@ const cssSample = `.checkout {
 
   <div class="page-shell metric-strip" aria-label="Framework highlights">
     <div class="metric"><strong>11</strong><span>Ready-to-use layouts</span></div>
-    <div class="metric"><strong>5</strong><span>Interface families</span></div>
+    <div class="metric"><strong>5</strong><span>Page categories</span></div>
     <div class="metric"><strong>0</strong><span>Runtime dependencies</span></div>
   </div>
 
@@ -89,7 +92,7 @@ const cssSample = `.checkout {
     <div class="section-heading">
       <div>
         <p class="eyebrow">What you can build</p>
-        <h2 id="foundation-title">A page layout for a pattern you use again and again.</h2>
+        <h2 id="foundation-title">Start with a structure you already recognize.</h2>
       </div>
       <p>
         Pick a layout that matches the page, copy its HTML, and add project-specific spacing
@@ -127,7 +130,7 @@ const cssSample = `.checkout {
         <p class="eyebrow">Make it yours</p>
         <h2 id="quick-start-title">Keep the semantic markup. Choose the proportions.</h2>
       </div>
-      <CodeSample code={checkoutSample} />
+      <CodeSample code={dashboardSample} />
     </div>
   </section>
 
@@ -142,11 +145,15 @@ const cssSample = `.checkout {
         <span>01</span>
         <h3>Add the CSS</h3>
         <pre><code>{linkSample}</code></pre>
+        <p>
+          <a href={stylesheetUrl} download>Download outgrid.css</a>, or run{' '}
+          <code>npm run build:css</code> to generate it from Sass.
+        </p>
       </article>
       <article>
         <span>02</span>
         <h3>Copy a layout</h3>
-        <p>Choose the checkout, dashboard, blog, docs, or another complete layout.</p>
+        <p>Choose one recipe and keep its region classes on direct children.</p>
       </article>
       <article>
         <span>03</span>
@@ -160,9 +167,9 @@ const cssSample = `.checkout {
     <div class="section-heading">
       <div>
         <p class="eyebrow">Start with a real page</p>
-        <h2 id="browse-title">Layouts for pages with real relationships.</h2>
+        <h2 id="browse-title">Start with the pages you build every day.</h2>
       </div>
-      <p>Editorial, commerce, dashboards, media scenes, and applications are presented as complete, copyable structures.</p>
+      <p>Explore eleven responsive recipes for editorial, commerce, dashboards, media, and application pages.</p>
     </div>
     <div class="button-row">
       <a class="site-button site-button--primary" href={`${base}layouts/`}>Browse layouts</a>

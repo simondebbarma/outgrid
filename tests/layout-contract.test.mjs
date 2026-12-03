@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 
 const root = new URL('../', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
-const css = readFileSync(join(root, 'css/main.css'), 'utf8');
+const css = readFileSync(join(root, 'css/outgrid.css'), 'utf8');
 const compositions = readFileSync(join(root, 'sass/layouts/_compositions.scss'), 'utf8');
 
 const recipes = [

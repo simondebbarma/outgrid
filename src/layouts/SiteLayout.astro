@@ -18,7 +18,7 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
 const links = [
   { href: base, label: 'Overview', key: 'home' },
   { href: `${base}layouts/`, label: 'Layouts', key: 'layouts' },
-  { href: `${base}#install`, label: 'Install', key: 'home' },
+  { href: `${base}#install`, label: 'Install' },
   { href: `${base}contract/`, label: 'How it works', key: 'how-it-works' },
   { href: `${base}migration/`, label: 'Migration', key: 'migration' },
   { href: `${base}components/`, label: 'Utilities', key: 'components' },
@@ -43,7 +43,7 @@ const links = [
         <nav class="primary-nav" aria-label="Primary navigation">
           {
             links.map((link) => (
-              <a href={link.href} aria-current={active === link.key ? 'page' : undefined}>
+              <a href={link.href} aria-current={link.key && active === link.key ? 'page' : undefined}>
                 {link.label}
               </a>
             ))
