@@ -1,0 +1,103 @@
+$og-break-medium: 768px;
+$og-break-large: 1200px;
+
+.og-layout,
+.og-grid {
+  display: grid;
+  grid-template-columns: var(--og-columns, 1fr);
+  grid-template-rows: var(--og-rows, auto);
+  grid-template-areas: var(--og-template, none);
+  grid-auto-flow: var(--og-auto-flow, row);
+  gap: var(--og-gap, 1rem);
+}
+
+.og-grid--auto-fit,
+.og-grid--auto-fill {
+  grid-template-columns: repeat(auto-fit, minmax(var(--og-min-track, 16rem), 1fr));
+}
+
+.og-grid--auto-fill {
+  grid-template-columns: repeat(auto-fill, minmax(var(--og-min-track, 16rem), 1fr));
+}
+
+.og-grid--dense {
+  grid-auto-flow: dense;
+}
+
+@supports (grid-template-columns: subgrid) {
+  .og-subgrid {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-template-rows: subgrid;
+  }
+}
+
+.og-area {
+  min-width: 0;
+  min-height: 0;
+}
+
+.og-area--left {
+  grid-area: left;
+}
+
+.og-area--right {
+  grid-area: right;
+}
+
+.og-area--content,
+.og-area--main {
+  grid-area: main;
+}
+
+.og-area--media {
+  grid-area: media;
+}
+
+.og-area--details {
+  grid-area: details;
+}
+
+.og-area--purchase {
+  grid-area: purchase;
+}
+
+.og-area--header {
+  grid-area: header;
+}
+
+.og-area--sidebar {
+  grid-area: sidebar;
+}
+
+.og-area--footer {
+  grid-area: footer;
+}
+
+.og-area--navigation {
+  grid-area: navigation;
+}
+
+.og-area--toolbar {
+  grid-area: toolbar;
+}
+
+.og-area--status {
+  grid-area: status;
+}
+
+.og-area--overlay {
+  grid-area: overlay;
+}
+
+.og-area--start {
+  align-self: start;
+}
+
+.og-area--center {
+  align-self: center;
+}
+
+.og-area--end {
+  align-self: end;
+}

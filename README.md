@@ -1,67 +1,126 @@
 # Outgrid
 
-> A 12-col CSS Framework built on top of CSS Grid
+> A 12-column CSS framework built on CSS Grid.
 
----
+Outgrid combines its original utility API with a namespaced, composable layout foundation for blogs, product experiences, dashboards, galleries, and media scenes.
 
-<img src="https://media.giphy.com/media/26gstMoYksEdQRRC0/giphy.gif" width="100%">
+## Install and build
 
----
+```sh
+npm install
+npm install outgrid
+npx gulp
+```
 
-## Built With
+Load `css/main.css` for the framework and keep any project-specific presentation in your own stylesheet.
 
-- SASS
-- Gulp
+```html
+<link rel="stylesheet" href="css/main.css">
+```
 
----
+## Composable areas
 
-## Live Demo
+Add `.og-layout` to a container, choose one `.og-layout--*` composition, and assign semantic children to `.og-area--*` regions.
 
-[Live Demo Link](https://simonpeterdebbarma.github.io/outgrid/)
+```html
+<section class="og-layout og-layout--split">
+  <article class="og-area og-area--left">Story</article>
+  <aside class="og-area og-area--right">Supporting information</aside>
+</section>
+```
 
----
+Available compositions are:
 
-### Install
+- `.og-layout--blog`
+- `.og-layout--split`
+- `.og-layout--dashboard`
+- `.og-layout--hero`
+- `.og-layout--product`
+- `.og-layout--gallery`
+- `.og-layout--shell`
 
-`npm -i outgrid`
+The existing `.container-*`, `.area-*`, `.nav-*`, spacing, display, and alignment utilities remain supported. Existing applications can keep using `.blog`, `.blog-content`, `.blog-aside-left`, and `.blog-aside-right`.
 
----
+## Custom properties
 
-## Authors
+Layouts read a small shared contract:
 
+| Property | Purpose | Default |
+| --- | --- | --- |
+| `--og-columns` | Grid tracks | `1fr` |
+| `--og-rows` | Grid rows | `auto` |
+| `--og-template` | Named areas | `none` |
+| `--og-gap` | Row and column gap | `1rem` |
+| `--og-auto-flow` | Item placement flow | `row` |
+| `--og-min-track` | Auto-fit/auto-fill minimum | `15rem` or `16rem` |
+| `--og-density` | Gallery flow, such as `dense` | `row` |
 
-👤 **Santiago Rueda Ortiz**
+Composition tracks can be overridden at all sizes, at the medium breakpoint with `--og-columns-md`, or at the large breakpoint with `--og-columns-lg`.
 
-- Github: [@srueda27](https://github.com/srueda27)
-- Linkedin: [Linkedin](https://www.linkedin.com/in/santiago-rueda-ortiz-2a3432194/)
+```css
+.article-layout {
+  --og-gap: 2rem;
+  --og-columns-md: minmax(12rem, 1fr) minmax(0, 3fr) minmax(10rem, 1fr);
+}
+```
 
-👤 **Simon Peter Debbarma**
+## Responsive behavior
 
-- Github: [@simonpeterdebbarma](https://github.com/simonpeterdebbarma)
-- Twitter: [@SimonLikelySaid](https://twitter.com/SimonLikelySaid)
-- Linkedin: [Linkedin](https://www.linkedin.com/in/simon-peter-debbarma/)
-- Keybase: @simonpd
+Compositions stack in source order below 768px and introduce desktop tracks at 768px. Wider refinements use 1200px. This preserves the existing framework breakpoints. No meaningful content is hidden to create a layout.
 
----
+The gallery uses auto-fit, so it adapts independently:
 
-## 🤝 Contributing
+```html
+<div class="og-layout og-layout--gallery">
+  <img class="og-area" src="one.jpg" alt="One">
+  <img class="og-area" src="two.jpg" alt="Two">
+</div>
+```
 
-Contributions, issues and feature requests are welcome!
+Layouts can be nested because every composition is also an ordinary `.og-layout` grid:
 
-Feel free to check the [issues page](issues/).
+```html
+<main class="og-layout og-layout--shell">
+  <nav class="og-area og-area--navigation">Navigation</nav>
+  <section class="og-area og-area--main og-layout og-layout--gallery">
+    <article class="og-area">Card</article>
+  </section>
+</main>
+```
 
-## Show your support
+## Common compositions
 
-Give a ⭐️ if you like this project!
+- **Blog:** use `--main`, `--left`, and `--right` areas. Keep the primary article first in the DOM.
+- **Commerce:** use `--media`, `--details`, and `--purchase` for responsive product cards or pages.
+- **Dashboard:** use `--header`, `--sidebar`, `--main`, and `--footer`.
+- **Hero and canvas:** use `--main`, `--media`, and `--overlay`. A `<canvas>` can fill `.og-area--media` while separate HTML remains accessible.
 
-## Acknowledgments
+## Motion integrations
 
-- [Microverse](https://microverse.org)
+Outgrid is CSS-only and does not install animation or 3D libraries. GSAP, Three.js, and other libraries can target stable semantic area classes or `.og-motion-*` hooks. `.og-motion--fade`, `.og-motion--lift`, and `.og-motion--reveal` are reduced-motion safe.
 
----
+```html
+<article
+  class="og-area og-area--main og-motion--reveal"
+  data-og-motion-state="hidden"
+>
+  Animated by your application
+</article>
+```
 
-## 📝 License
+Motion classes do not own library state. Application JavaScript should change the attribute or transform values it manages.
 
-This project is [MIT](/LICENSE) licensed.
+## Development
 
----
+Compile Sass and validate the generated CSS:
+
+```sh
+npx gulp
+npx stylelint "css/**/*.css"
+```
+
+The demo at [simondebbarma.github.io/outgrid](https://simondebbarma.github.io/outgrid/) includes every composition and is responsive at 320px, 768px, 1024px, and 1200px.
+
+## License
+
+[MIT](LICENSE)
