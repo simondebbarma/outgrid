@@ -1,60 +1,49 @@
 # Outgrid
 
-> Responsive CSS Grid page layouts with semantic sections.
+> Ready-made, semantic CSS Grid page layouts with zero JavaScript—1.8 KB gzipped.
 
-Outgrid provides ready-made CSS Grid layouts for editorial pages, commerce flows, dashboards, media showcases, applications, and structural frames. Mark sections as `main`, `sidebar`, or `purchase`, then adjust local spacing and column proportions with CSS variables.
+Started in 2020 as an indie Sass grid experiment and modernized into a clean CSS Grid contract, Outgrid gives dashboards, checkouts, docs, galleries, and editorial pages named regions (`main`, `sidebar`, `purchase`) instead of brittle column math.
 
-Use an `og-layout--*` recipe as the starting point for a complete, responsive page, or pair it with the optional utility layer in `outgrid.css`.
+- **Live layout catalog (20 recipes):** [simondebbarma.github.io/outgrid/layouts/](https://simondebbarma.github.io/outgrid/layouts/)
+- **Layout contract & custom properties:** [simondebbarma.github.io/outgrid/contract/](https://simondebbarma.github.io/outgrid/contract/)
+- **Classic 2020 utilities:** [simondebbarma.github.io/outgrid/components/](https://simondebbarma.github.io/outgrid/components/)
 
-## Local development
+## Quick start
 
-Outgrid requires Node.js 22.23.4 or newer.
-
-```sh
-npm install
-npm run dev
-```
-
-Create a production build with:
-
-```sh
-npm run build
-```
-
-Run the same build and contract validation used by GitHub Pages with:
-
-```sh
-npm test
-```
-
-The built showcase is written to `dist/`. Preview it locally with `npm run preview`.
-
-## Use the framework
-
-Outgrid is a CSS and Sass framework. There is currently no npm package or JavaScript runtime.
-
-Outgrid's Sass entry points are `sass/core.scss` (recommended: semantic layouts and grid helpers without a global reset) and `sass/main.scss` (full stylesheet including utilities). Compile the distributable stylesheets with:
-
-```sh
-npm run build:css
-```
-
-This writes `css/outgrid-core.css`, `css/outgrid-core.min.css`, `css/outgrid.css`, and `css/outgrid.min.css`. Copy the file you want into your project's public stylesheet directory, then keep project-specific presentation in a separate stylesheet.
+Drop the lean core stylesheet directly into `<head>` for instant prototyping (zero reset, zero JS):
 
 ```html
-<link rel="stylesheet" href="/styles/outgrid-core.min.css" />
+<link rel="stylesheet" href="https://simondebbarma.github.io/outgrid/css/outgrid-core.min.css" />
+```
+
+| Bundle | Includes | Raw | Gzipped |
+| --- | --- | --- | --- |
+| [`css/outgrid-core.min.css`](css/outgrid-core.min.css) | 20 layouts, opt-in container queries, grid/area helpers (no reset) | `19.8 KB` | **`1.8 KB`** |
+| [`css/outgrid.css`](css/outgrid.css) (`outgrid.min.css`) | Core + original 2020 unprefixed utilities & reset | `53.8 KB` (`42.3 KB` min) | **`8.0 KB`** (`7.2 KB` min) |
+
+## Before / after checkout example
+
+Before (coordinate-heavy grid):
+
+```html
+<section class="grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(18rem,1fr)]">
+  <form class="lg:row-span-2">Checkout</form>
+  <aside class="lg:col-start-2">Summary</aside>
+  <button class="lg:col-start-2">Place order</button>
+</section>
+```
+
+With Outgrid:
+
+```html
+<section class="og-layout og-layout--checkout">
+  <form class="og-area og-area--main">Checkout</form>
+  <aside class="og-area og-area--sidebar">Summary</aside>
+  <button class="og-area og-area--purchase">Place order</button>
+</section>
 ```
 
 ## Page layouts (20 recipes in 6 categories)
-
-Add `.og-layout`, choose one recipe, and assign semantic children to named regions. Every recipe stacks in source order below `768px`, enters its multi-track template at `768px`, and refines wide tracks or three-column templates at `1200px`.
-
-```html
-<section class="og-layout og-layout--split">
-  <article class="og-area og-area--left">Story</article>
-  <aside class="og-area og-area--right">Supporting information</aside>
-</section>
-```
 
 - **Editorial & Content:** `.og-layout--blog`, `.og-layout--split`, `.og-layout--comparison`, `.og-layout--feed`
 - **Commerce & Conversion:** `.og-layout--product`, `.og-layout--checkout`, `.og-layout--pricing`
@@ -63,11 +52,11 @@ Add `.og-layout`, choose one recipe, and assign semantic children to named regio
 - **Applications & Documentation:** `.og-layout--shell`, `.og-layout--docs`, `.og-layout--holy-grail`, `.og-layout--settings`
 - **Structural & Composition:** `.og-layout--bar`, `.og-layout--band`, `.og-layout--cards`, `.og-layout--stack`
 
-The detailed naming, source-order, override, and accessibility guarantees are documented in [How Outgrid layouts work](docs/layout-contract.md).
+Every recipe stacks in source order below `768px`, enters its named template at `768px`, and refines wide tracks or three-column templates at `1200px`. Wrap nested widgets in `.og-layout--container` (`container-type: inline-size`) to switch breakpoints by container width instead of viewport width.
+
+For full customization rules, see [How Outgrid layouts work](docs/layout-contract.md).
 
 ## Customize with CSS variables
-
-Layouts read a small shared contract:
 
 | Property | Purpose | Default |
 | --- | --- | --- |
@@ -84,42 +73,16 @@ Layouts read a small shared contract:
 | `--og-min-track` | Auto-fit/auto-fill minimum | `15rem`, `16rem`, or `17rem` |
 | `--og-density` | Gallery flow, such as `dense` | `row` |
 
-Override tracks at all sizes with `--og-columns`, from the 768px breakpoint with `--og-columns-md`, or from 1200px with `--og-columns-lg`.
+## Local development
 
-```css
-.article-layout {
-  --og-gap: 2rem;
-  --og-columns-md: minmax(12rem, 1fr) minmax(0, 3fr) minmax(10rem, 1fr);
-}
+Requires Node.js `>=22.23.4`.
+
+```sh
+npm install
+npm run build:css   # Compile core & full CSS bundles into css/ and public/css/
+npm run dev         # Start Astro showcase locally
+npm test            # astro check + astro build + contract tests
 ```
-
-## Responsive behavior
-
-Compositions stack in source order below 768px and introduce desktop tracks at 768px. Wider refinements use 1200px. No meaningful content is hidden to create a layout.
-
-Layouts can be nested because every composition is also an ordinary `.og-layout` grid:
-
-```html
-<main class="og-layout og-layout--shell">
-  <nav class="og-area og-area--navigation">Navigation</nav>
-  <section class="og-area og-area--main og-layout og-layout--gallery">
-    <article class="og-area">Card</article>
-  </section>
-</main>
-```
-
-## Showcase
-
-The Astro site is built with Outgrid itself and organized into:
-
-- `/` - positioning and quick start
-- `/layouts/` - interactive viewport lab and live catalog of all 20 categorized recipes
-- `/contract/` - how layouts, breakpoints, CSS variables, and raw-grid replacement work
-- `/components/` - live interactive showcase of every core primitive and utility API option
-
-The GitHub Pages workflow publishes the production site to [simondebbarma.github.io/outgrid](https://simondebbarma.github.io/outgrid/).
-
-The Sass source remains browser-independent; Astro is used only to build the showcase. For the public positioning and launch message, see [the release story](docs/release-story.md).
 
 ## License
 

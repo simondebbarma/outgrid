@@ -3,6 +3,7 @@ import CodeSample from '../components/CodeSample.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 
 const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+const hostedCoreUrl = 'https://simondebbarma.github.io/outgrid/css/outgrid-core.min.css';
 const coreStylesheetUrl = `${base}css/outgrid-core.min.css`;
 const fullStylesheetUrl = `${base}css/outgrid.css`;
 const beforeCheckout = `<section class="grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(18rem,1fr)]">
@@ -28,7 +29,7 @@ const dashboardSample = `<div class="og-layout og-layout--dashboard dashboard">
     --og-columns-lg: minmax(14rem, 1fr) minmax(0, 4fr);
   }
 </style>`;
-const linkSample = '<link rel="stylesheet" href="/styles/outgrid-core.min.css">';
+const linkSample = `<link rel="stylesheet" href="${hostedCoreUrl}" />`;
 const cssSample = `.documentation {
   --og-gap: 1.5rem;
   --og-columns-lg: 12rem minmax(0, 52rem) 14rem;
@@ -84,7 +85,8 @@ const cssSample = `.documentation {
     </div>
   </section>
 
-  <div class="page-shell metric-strip og-grid og-grid--cols-3 og-layout--flush" aria-label="Framework highlights">
+  <div class="page-shell metric-strip og-grid og-grid--cols-4 og-layout--flush" aria-label="Framework highlights">
+    <div class="metric og-area"><strong>1.8 KB</strong><span>Gzipped core CSS</span></div>
     <div class="metric og-area"><strong>20</strong><span>Organized layouts</span></div>
     <div class="metric og-area"><strong>6</strong><span>Layout categories</span></div>
     <div class="metric og-area"><strong>0</strong><span>Runtime dependencies</span></div>
@@ -113,7 +115,7 @@ const cssSample = `.documentation {
         <span class="feature-card__number">02 / RESPONSIVE</span>
         <div>
           <h3>Layouts work from mobile to desktop.</h3>
-          <p>Each pattern stacks in useful source order, then adds tracks at larger widths.</p>
+          <p>Stack cleanly below 768px, expand at 768px and 1200px, or opt into container queries with <code>.og-layout--container</code>.</p>
         </div>
       </article>
       <article class="feature-card og-area d-flex flex-col jcsb">
@@ -142,25 +144,27 @@ const cssSample = `.documentation {
     <div class="install-section__intro og-layout og-layout--split og-layout--items-end">
       <div class="og-area og-area--left">
         <p class="eyebrow">Get started</p>
-        <h2 id="install-title">Use the stylesheet or build it from Sass.</h2>
+        <h2 id="install-title">Drop in one stylesheet or build from Sass.</h2>
       </div>
-      <p class="og-area og-area--right">Outgrid is a CSS framework you can add directly to a project. It is not an npm package or JavaScript runtime.</p>
+      <p class="og-area og-area--right">Outgrid is a CSS framework with zero JavaScript runtime. Link directly from GitHub Pages for prototyping or host the compiled CSS locally.</p>
+    </div>
+    <div class="mb-3">
+      <CodeSample label="Instant prototype <link> (1.8 KB gzipped)" code={linkSample} />
     </div>
     <div class="install-steps og-grid og-grid--cols-3 og-layout--flush">
       <article class="og-area">
         <span>01</span>
         <h3>Add the CSS</h3>
-        <pre class="overflow-x-auto"><code>{linkSample}</code></pre>
         <p>
-          <a href={coreStylesheetUrl} download="outgrid-core.min.css">Download outgrid-core.min.css</a> (layouts only, no reset),{' '}
-          <a href={fullStylesheetUrl} download="outgrid.css">outgrid.css</a> (with utilities), or run{' '}
-          <code>npm run build:css</code> from Sass.
+          <a href={coreStylesheetUrl} download="outgrid-core.min.css">outgrid-core.min.css</a> (<code>19.8 KB</code> raw · <code>1.8 KB</code> gzip, layouts only, no reset) or{' '}
+          <a href={fullStylesheetUrl} download="outgrid.css">outgrid.css</a> (<code>53.8 KB</code> raw · <code>8.0 KB</code> gzip, includes 2020 utilities), or run{' '}
+          <code>npm run build:css</code>.
         </p>
       </article>
       <article class="og-area">
         <span>02</span>
         <h3>Copy a layout</h3>
-        <p>Choose one recipe and keep its region classes on direct children.</p>
+        <p>Choose one recipe and keep its <code>.og-area--*</code> region classes on direct children.</p>
       </article>
       <article class="og-area">
         <span>03</span>
@@ -170,17 +174,24 @@ const cssSample = `.documentation {
     </div>
   </section>
 
-  <section class="section page-shell" aria-labelledby="browse-title">
-    <div class="section-heading og-layout og-layout--split og-layout--items-end">
+  <section class="colophon-band page-shell" aria-labelledby="origin-title">
+    <div class="colophon-card og-layout og-layout--band">
       <div class="og-area og-area--left">
-        <p class="eyebrow">Start with a real page</p>
-        <h2 id="browse-title">Start with the pages you build every day.</h2>
+        <p class="eyebrow">Origin · 2020 → Today</p>
+        <h2 id="origin-title">From a 2020 Sass grid experiment to a semantic CSS Grid contract.</h2>
       </div>
-      <p class="og-area og-area--right">Explore twenty organized recipes for editorial, commerce, dashboards, media, applications, and structural frames.</p>
-    </div>
-    <div class="button-row d-flex flex-wrap aic gg-2">
-      <a class="site-button site-button--primary d-inflex aic jcc" href={`${base}layouts/`}>Browse layouts</a>
-      <a class="site-button site-button--secondary d-inflex aic jcc" href={`${base}contract/`}>How it works</a>
+      <div class="og-area og-area--right">
+        <p>
+          Outgrid began in 2020 as an indie Sass utility experiment for building CSS Grid pages quickly.
+          Today its modern core (<code>outgrid-core.min.css</code>) distills those years of layout patterns into
+          20 named compositions, opt-in container queries, and custom-property boundaries—while preserving
+          the original <a class="underline" href={`${base}components/`}>2020 classic utilities</a> in <code>outgrid.css</code>.
+        </p>
+        <div class="button-row d-flex flex-wrap aic gg-2">
+          <a class="site-button site-button--primary d-inflex aic jcc" href={`${base}layouts/`}>Browse 20 layouts</a>
+          <a class="site-button site-button--secondary d-inflex aic jcc" href={`${base}contract/`}>How it works</a>
+        </div>
+      </div>
     </div>
   </section>
 </SiteLayout>

@@ -880,8 +880,8 @@ const matrixRows = [
     <ShowcaseCard
       id="customization"
       eyebrow="Composition & tokens"
-      title="Nesting recipes & custom properties"
-      description="Every recipe is an ordinary .og-layout, so recipes nest cleanly and tune tracks, templates, rows, and auto-flow with --og-* variables."
+      title="Nesting recipes, container queries, & custom properties"
+      description="Every recipe is an ordinary .og-layout, so recipes nest cleanly, tune tracks with --og-* variables, and can opt into container queries with .og-layout--container."
       preview
     >
       <div class="og-layout og-layout--shell og-layout--tight nested-demo">
@@ -899,12 +899,54 @@ const matrixRows = [
         </section>
         <footer class="og-area og-area--status shell-status">Nested .og-layout--gallery inside .og-layout--shell</footer>
       </div>
-      <CodeSample slot="code" label="HTML + CSS" code={`<main class="og-layout og-layout--shell workspace">
+
+      <div class="cq-demo mt-3" id="container-queries">
+        <div class="d-flex flex-wrap aic jcsb gg-2 mb-2">
+          <div>
+            <p class="demo-label">Opt-in container queries (.og-layout--container)</p>
+            <p class="cq-note">Resize the wrapper below—even on a wide desktop screen, the nested <code>.og-layout--product</code> switches tracks based on its container width.</p>
+          </div>
+          <div class="d-flex flex-wrap aic gg-1">
+            <button class="bp-toggle" type="button" data-cq-width="420" aria-pressed="true">Narrow (420px)</button>
+            <button class="bp-toggle" type="button" data-cq-width="820" aria-pressed="false">Wide (820px)</button>
+            <span class="bp-status" data-cq-readout>420px · Stacked (&lt;768px)</span>
+          </div>
+        </div>
+        <div class="cq-stage overflow-x-auto">
+          <div class="cq-box og-layout--container" data-cq-box style="width: 420px">
+            <section class="og-layout og-layout--product og-layout--tight">
+              <div class="og-area og-area--media demo-region demo-region--acid">
+                <p class="demo-label">.og-area--media</p>
+                <strong>Product preview</strong>
+              </div>
+              <div class="og-area og-area--details demo-region">
+                <p class="demo-label">.og-area--details</p>
+                <p>Responds to parent <code>.og-layout--container</code> width at 768px and 1200px.</p>
+              </div>
+              <div class="og-area og-area--purchase demo-region demo-region--coral">
+                <p class="demo-label">.og-area--purchase</p>
+                <strong>$89 · Add to pack</strong>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <CodeSample slot="code" label="HTML + CSS" code={`<!-- Opt-in container queries for sidebars or embedded widgets -->
+<aside class="og-layout--container">
+  <section class="og-layout og-layout--product">
+    <div class="og-area og-area--media">Media</div>
+    <div class="og-area og-area--details">Details</div>
+    <div class="og-area og-area--purchase">Purchase</div>
+  </section>
+</aside>
+
+<!-- Customizing tracks & tokens on a nested shell -->
+<main class="og-layout og-layout--shell workspace">
   <nav class="og-area og-area--navigation">Nav</nav>
   <div class="og-area og-area--toolbar">Tools</div>
   <section class="og-area og-area--main og-layout og-layout--gallery">
     <article class="og-area">Card 1</article>
-    <article class="og-area">Card 2</article>
   </section>
   <footer class="og-area og-area--status">Ready</footer>
 </main>
@@ -1669,6 +1711,31 @@ const matrixRows = [
     background: var(--blue);
   }
 
+  .cq-demo {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .cq-note {
+    margin-top: 0.25rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+
+  .cq-stage {
+    padding: 0.75rem;
+    border: 1px solid var(--line);
+    background: repeating-linear-gradient(-45deg, var(--paper) 0 0.75rem, rgb(201 202 191 / 25%) 0.75rem 1.5rem);
+  }
+
+  .cq-box {
+    max-width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--ink);
+    background: var(--panel);
+    transition: width 180ms ease;
+  }
+
   .api-matrix {
     width: 100%;
     border-collapse: collapse;
@@ -1974,4 +2041,17 @@ const matrixRows = [
     renderIframe();
     updateFrameScale();
   }
+
+  const cqBox = document.querySelector<HTMLElement>('[data-cq-box]');
+  const cqReadout = document.querySelector<HTMLElement>('[data-cq-readout]');
+  const cqButtons = document.querySelectorAll<HTMLButtonElement>('[data-cq-width]');
+
+  cqButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const w = Number(btn.dataset.cqWidth ?? 420);
+      if (cqBox) cqBox.style.width = `${w}px`;
+      if (cqReadout) cqReadout.textContent = w >= 768 ? `${w}px · Container ≥768px` : `${w}px · Stacked (<768px)`;
+      cqButtons.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+    });
+  });
 </script>

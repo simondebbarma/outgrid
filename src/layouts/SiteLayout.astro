@@ -16,6 +16,10 @@ const {
   active = 'home',
 } = Astro.props;
 const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://simondebbarma.github.io';
+const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
+const ogImageUrl = new URL(`${base}og-image.png`, siteOrigin).toString();
+const fullTitle = `${title} | Outgrid`;
 const links = [
   { href: base, label: 'Overview', key: 'home' },
   { href: `${base}layouts/`, label: 'Layouts', key: 'layouts' },
@@ -32,8 +36,21 @@ const links = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#11130f" />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Outgrid" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
-    <title>{title} | Outgrid</title>
+    <title>{fullTitle}</title>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -60,7 +77,7 @@ const links = [
     <footer class="site-footer">
       <div class="site-footer__inner og-layout og-layout--bar">
         <div class="og-area og-area--left"><Brand compact /></div>
-        <p class="og-area og-area--main">Responsive CSS layouts for pages and interfaces.</p>
+        <p class="og-area og-area--main">Started in 2020 as a Sass grid experiment; refined into a semantic CSS Grid contract.</p>
         <p class="og-area og-area--right">MIT licensed · Built with Astro &amp; Outgrid</p>
       </div>
     </footer>

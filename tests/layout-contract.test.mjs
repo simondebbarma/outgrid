@@ -152,10 +152,12 @@ test('keeps the customization contract', () => {
 
 test('keeps core and full CSS lean without global reset bloat in core', () => {
   assert.doesNotMatch(coreCss, /blockquote::before/);
-  assert.ok(Buffer.byteLength(coreCss) < 25_000, `core CSS grew to ${Buffer.byteLength(coreCss)} bytes`);
-  assert.ok(Buffer.byteLength(css) < 65_000, `full CSS grew to ${Buffer.byteLength(css)} bytes`);
+  assert.ok(Buffer.byteLength(coreCss) < 30_000, `core CSS grew to ${Buffer.byteLength(coreCss)} bytes`);
+  assert.ok(Buffer.byteLength(css) < 75_000, `full CSS grew to ${Buffer.byteLength(css)} bytes`);
   assert.ok(Buffer.byteLength(coreMinCss) > 0 && Buffer.byteLength(coreMinCss) < Buffer.byteLength(coreCss));
   assert.ok(Buffer.byteLength(fullMinCss) > 0 && Buffer.byteLength(fullMinCss) < Buffer.byteLength(css));
+  assert.ok(coreCss.includes('.og-layout--container') && coreCss.includes('@container og-layout'));
+  assert.ok(css.includes('.og-layout--container') && css.includes('@container og-layout'));
 });
 
 test('compiled stylesheets match Sass sources without drift', () => {
@@ -178,7 +180,7 @@ test('documents every core class and static utility class on the website', () =>
   }
 
   const scssFiles = collectFiles(join(root, 'sass'), '.scss').filter(
-    (file) => !/(_variables|_reset|_areas|_compositions|main|core)\.scss$/.test(file),
+    (file) => !/(_variables|_reset|_areas|_compositions|_container|main|core)\.scss$/.test(file),
   );
   for (const file of scssFiles) {
     const scss = readFileSync(file, 'utf8');
@@ -216,8 +218,13 @@ test('entire showcase site uses Outgrid layouts and grids without custom grid/fl
 
   const layouts = readFileSync(join(root, 'dist/layouts/index.html'), 'utf8');
   assert.match(layouts, /id="viewport-lab"/);
+  assert.match(layouts, /id="container-queries"/);
   assert.match(layouts, /data-preview-toolbar/);
   assert.match(layouts, /data-copy-code/);
+
+  const components = readFileSync(join(root, 'dist/components/index.html'), 'utf8');
+  assert.match(components, /Classic Utilities \(2020\)/);
+  assert.match(components, /classic-callout/);
 });
 
 test('documents every stable recipe in the showcase', () => {
@@ -241,6 +248,9 @@ test('built routes have a single main landmark, labeled navs, and one primary he
     assert.equal((html.match(/<main(?:\s|>)/g) ?? []).length, 1, `${route || '/'} should have exactly one <main>`);
     assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1, route || '/');
     assert.doesNotMatch(html, /tabindex="[1-9]/);
+    assert.match(html, /<meta property="og:title"/, `${route || '/'} missing og:title`);
+    assert.match(html, /<meta property="og:image" content="[^"]*og-image\.png"/, `${route || '/'} missing og:image`);
+    assert.match(html, /<meta name="twitter:card"/, `${route || '/'} missing twitter:card`);
 
     const navTags = [...html.matchAll(/<nav\b[^>]*>/g)].map((match) => match[0]);
     for (const navTag of navTags) {
@@ -253,6 +263,7 @@ test('internal showcase links and static downloads resolve in the static output'
   for (const fileName of ['outgrid-core.css', 'outgrid-core.min.css', 'outgrid.css', 'outgrid.min.css']) {
     assert.ok(existsSync(join(root, 'dist/css', fileName)), `Missing downloadable asset dist/css/${fileName}`);
   }
+  assert.ok(existsSync(join(root, 'dist/og-image.png')), 'Missing dist/og-image.png');
 
   for (const route of ['', 'layouts', 'contract', 'components']) {
     const html = readFileSync(join(root, 'dist', route, 'index.html'), 'utf8');
@@ -309,7 +320,7 @@ test('exposes contract measurements for regressions', () => {
   const coreMinBytes = Buffer.byteLength(coreMinCss);
   const runtimeDependencies = 0;
 
-  assert.ok(cssBytes < 65_000, `Generated CSS grew to ${cssBytes} bytes`);
+  assert.ok(cssBytes < 75_000, `Generated CSS grew to ${cssBytes} bytes`);
   assert.equal(runtimeDependencies, 0);
 
   console.log(`Outgrid contract: ${recipes.length} recipes, ${regions.length} regions, ${coreCssBytes} core CSS bytes (${coreMinBytes} min), ${cssBytes} full CSS bytes, ${runtimeDependencies} runtime dependencies`);

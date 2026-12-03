@@ -469,6 +469,48 @@ a {
   text-underline-offset: 0.15em;
 }
 
+.colophon-band {
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid var(--line);
+}
+
+.colophon-card {
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  border: 1px solid var(--ink);
+  background: var(--panel);
+  box-shadow: 0.35rem 0.35rem 0 var(--ink);
+}
+
+.colophon-card h2 {
+  max-width: 18ch;
+  font-size: clamp(1.65rem, 3.5vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.colophon-card p:not(.eyebrow) {
+  color: var(--muted);
+}
+
+.classic-callout {
+  margin-top: 2rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--ink);
+  background: var(--acid);
+  box-shadow: 0.25rem 0.25rem 0 var(--ink);
+}
+
+.classic-callout p {
+  margin-top: 0.45rem;
+}
+
+.classic-callout a {
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 .code-band .eyebrow {
   color: var(--acid);
 }
