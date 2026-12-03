@@ -6,258 +6,408 @@ import '../../sass/main.scss';
 
 const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
 const cropSvg = `data:image/svg+xml;utf8,${encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" fill="#5f8cff"/><circle cx="52" cy="90" r="34" fill="#dfff4f" stroke="#11130f" stroke-width="4"/><circle cx="160" cy="90" r="34" fill="#ff795f" stroke="#11130f" stroke-width="4"/><circle cx="268" cy="135" r="30" fill="#fffef8" stroke="#11130f" stroke-width="4"/></svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" fill="#5f8cff"/><circle cx="52" cy="48" r="30" fill="#dfff4f" stroke="#11130f" stroke-width="4"/><circle cx="160" cy="90" r="34" fill="#ff795f" stroke="#11130f" stroke-width="4"/><circle cx="268" cy="132" r="30" fill="#fffef8" stroke="#11130f" stroke-width="4"/></svg>`,
 )}`;
 
 const utilityGroups = [
   [
-    'Alignment (_align.scss)',
-    '.ais, .acs, .ass, .jcs, .jis, .jss · .aic, .acc, .asc, .jcc, .jic, .jsc · .aie, .ace, .ase, .jce, .jie, .jse · .jcsa, .jcsb, .jcse · .tal, .tac, .tar · .centered-margin',
+    'Core Grid & Areas (_areas.scss)',
+    '.og-layout, .og-grid, .og-grid--auto-fit, .og-grid--auto-fill, .og-grid--dense, .og-subgrid, .og-area, .og-area--start, .og-area--center, .og-area--end, .og-area--content + all 14 named regions',
   ],
   [
-    'Display & Flex (_displays.scss)',
-    '.d-flex, .d-inline, .d-inflex, .d-inblock · .flex-col, .flex-col-rev, .flex-row, .flex-row-rev',
-  ],
-  [
-    'Links (_links.scss)',
-    '.no-decoration, .underline, .underline-red, .underline-black, .underline-nohover, .hover-underline, .hover-underline-red, .hover-underline-black',
-  ],
-  [
-    'Media (_media.scss)',
-    '.image-cover, .image-cover-center, .image-cover-left, .image-cover-right, .image-cover-center-top, .image-cover-bottom, .image-span',
-  ],
-  [
-    'Color & Borders (_color.scss, _styling.scss, _button.scss)',
-    '.background-green, .background-red, .background-blue, .background-white, .overlay-greydient · .text-white, .text-green, .text-red, .text-blue, .text-black · .btn, .border, .bor-rad-1..50',
-  ],
-  [
-    'Typography (_text.scss)',
-    '.heading1..heading6 (vw display scale) · .text-uppercase, .text-capitalize, .bolder',
-  ],
-  [
-    'Spacing & Size (_spacing.scss)',
-    '.m-auto, .mx-auto, .my-auto, .m-md-auto, .mx-md-auto, .my-md-auto, .m-lg-auto, .mx-lg-auto, .my-lg-auto · .gg-0..5, .cg-0..5, .rg-0..5 · .p-0..5, .px-0..5, .py-0..5, .pt-0..5, .pr-0..5, .pb-0..5, .pl-0..5 · .m-0..5, .mx-0..5, .my-0..5, .mt-0..5, .mr-0..5, .mb-0..5, .ml-0..5 · negative margins .m-n0..n5, .mx-n0..n5, .my-n0..n5, .mt-n0..n5, .mr-n0..n5, .mb-n0..n5, .ml-n0..n5 · .w0..w250, .h0..h250 (px)',
+    'Buttons & Borders (_button.scss, _styling.scss)',
+    '.btn, .border, .bor-rad-1..50',
   ],
   [
     'Navbar (_navbar.scss)',
     '.nav-1..nav-40, .nav-grid-item, .nav-grid-item-right, .border-left, .border-right, .nav-flex, .nav-flex-item, .nav-flex-item-right, .no-shrink, .rounded',
   ],
   [
-    'Legacy 12-Col Grid (_grid.scss)',
-    '.d-grid, .d-sm-grid, .d-md-grid, .d-lg-grid · .container, .container-percentage, .container-auto-rows, .aut, .autoflow-dense · .autofit-5..1000 & .autofill-5..1000 (+ -md- / -lg-) · .container-1-1..12-12, .container-percentage-1-1..12-12, .area-1-1..12-12, .col-1-1..12-12, .row-1-1..12-12 · .col-1..12, .col-start-1..12, .col-end-1..12, .row-1..12, .row-start-1..12, .row-end-1..12 (+ -md- / -lg-). Note: -sm- variants mirror base unprefixed rules for legacy compatibility.',
+    'Typography (_text.scss)',
+    '.heading1..heading6 · .text-uppercase, .text-capitalize, .bolder · .text-white, .text-green, .text-red, .text-blue, .text-black',
   ],
   [
-    'Legacy Blog (_blog.scss)',
-    '.blog, .blog-content, .blog-aside-left, .blog-aside-right, .blog-header, .blog-column',
+    'Color & Links (_color.scss, _links.scss)',
+    '.background-green, .background-red, .background-blue, .background-white, .overlay-greydient · .no-decoration, .underline, .underline-red, .underline-black, .underline-nohover, .hover-underline, .hover-underline-red, .hover-underline-black',
+  ],
+  [
+    'Display & Flex (_displays.scss)',
+    '.d-flex, .d-inline, .d-inflex, .d-inblock · .flex-row, .flex-row-rev, .flex-col, .flex-col-rev',
+  ],
+  [
+    'Alignment (_align.scss)',
+    '.ais, .acs, .ass, .jcs, .jis, .jss · .aic, .acc, .asc, .jcc, .jic, .jsc · .aie, .ace, .ase, .jce, .jie, .jse · .jcsa, .jcsb, .jcse · .tal, .tac, .tar · .centered-margin',
+  ],
+  [
+    'Spacing, Sizing & Auto Margins (_spacing.scss)',
+    '.m-auto, .mx-auto, .my-auto, .m-md-auto, .mx-md-auto, .my-md-auto, .m-lg-auto, .mx-lg-auto, .my-lg-auto · .gg-0..5, .cg-0..5, .rg-0..5 · .p-0..5, .px-0..5, .py-0..5, .pt-0..5, .pr-0..5, .pb-0..5, .pl-0..5 · .m-0..5, .mx-0..5, .my-0..5, .mt-0..5, .mr-0..5, .mb-0..5, .ml-0..5 · .m-n0..n5, .mx-n0..n5, .my-n0..n5, .mt-n0..n5, .mr-n0..n5, .mb-n0..n5, .ml-n0..n5 · .w0..w250, .h0..h250',
+  ],
+  [
+    'Media (_media.scss)',
+    '.image-cover, .image-cover-center, .image-cover-left, .image-cover-right, .image-cover-center-top, .image-cover-bottom, .image-span',
+  ],
+  [
+    'Motion Hooks (_motion.scss)',
+    '.og-motion--fade, .og-motion--lift, .og-motion--reveal · data-og-motion-state="hidden" · --og-motion-duration, --og-motion-easing, --og-motion-distance',
   ],
 ];
 ---
 
 <SiteLayout
-  title="Utilities and compatibility"
-  description="A compatibility reference for Outgrid buttons, typography, navigation, grids, spacing, alignment, media, and motion utilities."
+  title="Utilities and API options"
+  description="Live examples of every Outgrid utility, display, alignment, spacing, media, navbar, border, and motion API option."
   active="components"
 >
-  <header class="page-shell page-intro">
-    <div>
-      <p class="eyebrow">Utility and compatibility reference</p>
-      <h1>The useful<br />foundation.</h1>
+  <header class="page-shell page-intro og-layout og-layout--split">
+    <div class="og-area og-area--left">
+      <p class="eyebrow">Full utility reference</p>
+      <h1>Every API<br />shown live.</h1>
     </div>
-    <p class="page-intro__aside">
-      These classes remain supported for compatibility and small composition decisions.
-      Start a new complex interface with a named recipe, then use utilities inside its regions.
+    <p class="page-intro__aside og-area og-area--right">
+      Every utility and primitive exported by <code>outgrid.css</code> is demonstrated below with interactive examples.
+      Use <code>outgrid-core.min.css</code> when you only need semantic page layouts.
     </p>
   </header>
 
-  <nav class="page-nav" aria-label="Component sections">
+  <nav class="page-nav" aria-label="Utility sections">
     <div class="page-nav__inner">
       <a href="#buttons">Buttons</a>
       <a href="#navigation">Navigation</a>
       <a href="#type">Typography</a>
-      <a href="#color">Color</a>
-      <a href="#grid">Grid</a>
-      <a href="#space">Spacing</a>
+      <a href="#color">Color &amp; links</a>
+      <a href="#grid">Core grid</a>
+      <a href="#space">Spacing &amp; radius</a>
+      <a href="#displays">Display &amp; flex</a>
       <a href="#alignment">Alignment</a>
       <a href="#media">Media</a>
       <a href="#motion">Motion</a>
-      <a href="#api-index">Full API index</a>
+      <a href="#api-index">API index</a>
     </div>
   </nav>
 
-  <div class="page-shell showcase-stack">
+  <div class="page-shell showcase-stack og-grid">
     <ShowcaseCard
       id="buttons"
-      eyebrow="Component"
+      eyebrow="01 / Components"
       title="Buttons and borders"
-      description="The base button supplies padding, radius, and block display. Pair it with border and color utilities."
+      description="The base .btn supplies padding, 5px radius, and block display. Combine .border with color and radius utilities."
     >
-      <div class="button-demo">
-        <button class="btn border" type="button">Base action</button>
-        <button class="btn border background-blue text-white" type="button">Primary action</button>
-        <button class="btn border background-green text-black" type="button">Positive action</button>
-        <button class="btn border background-red text-white" type="button">Critical action</button>
+      <div class="d-flex flex-wrap-demo gg-2 aic">
+        <button class="btn border" type="button">.btn .border</button>
+        <button class="btn border background-blue text-white" type="button">.background-blue .text-white</button>
+        <button class="btn border background-green text-black" type="button">.background-green .text-black</button>
+        <button class="btn border background-red text-white bor-rad-20" type="button">.background-red .bor-rad-20</button>
       </div>
       <CodeSample slot="code" code={`<button class="btn border background-blue text-white">Primary action</button>`} />
     </ShowcaseCard>
 
     <ShowcaseCard
       id="navigation"
-      eyebrow="Component"
+      eyebrow="02 / Components"
       title="Grid and flex navigation"
-      description="Generate fixed navigation tracks with .nav-1 through .nav-40, then mix alignment and item helpers."
+      description="Switch track counts live (.nav-1 through .nav-40), test .nav-grid-item-right, .nav-flex-item-right, .no-shrink, .border-left/right, and .rounded."
     >
-      <div class="nav-demo nav-5 aic gg-1">
-        <a class="nav-grid-item bolder" href="#navigation">Outgrid</a>
-        <a class="nav-grid-item" href="#grid">Grid</a>
-        <a class="nav-grid-item" href={`${base}layouts/`}>Layouts</a>
-        <a class="nav-grid-item" href="#motion">Motion</a>
-        <a class="nav-grid-item border" href="https://github.com/simondebbarma/outgrid">GitHub</a>
+      <div class="nav-controls">
+        <label>
+          <span>Grid tracks: <strong data-nav-readout>.nav-5</strong></span>
+          <input type="range" min="2" max="8" value="5" data-nav-range />
+        </label>
       </div>
-      <div class="nav-tags nav-flex my-3" aria-label="Flex navigation example">
-        <span class="nav-flex-item border-right">Editorial</span>
-        <span class="nav-flex-item border-right">Product</span>
-        <span class="nav-flex-item border-right">Dashboard</span>
-        <span class="nav-flex-item">Gallery</span>
+      <div class="nav-demo nav-5 aic gg-1" data-nav-preview>
+        <a class="nav-grid-item bolder no-shrink" href="#navigation">.no-shrink</a>
+        <a class="nav-grid-item border-left" href="#grid">.border-left</a>
+        <a class="nav-grid-item border-right" href={`${base}layouts/`}>.border-right</a>
+        <a class="nav-grid-item-right border rounded" href="#motion">.nav-grid-item-right .rounded</a>
+        <a class="nav-grid-item" href="https://github.com/simondebbarma/outgrid">Item</a>
+      </div>
+      <div class="nav-tags nav-flex aic gg-1 mt-3" aria-label="Flex navigation example">
+        <span class="nav-flex-item border-right">.nav-flex-item</span>
+        <span class="nav-flex-item border-right">Item 2</span>
+        <span class="nav-flex-item-right border rounded">.nav-flex-item-right</span>
       </div>
       <CodeSample slot="code" code={`<nav class="nav-5 aic gg-1">
-  <a class="nav-grid-item">Brand</a>
-  <a class="nav-grid-item">Grid</a>
+  <a class="nav-grid-item no-shrink">Brand</a>
+  <a class="nav-grid-item border-left border-right">Links</a>
+  <a class="nav-grid-item-right rounded border">Action</a>
+</nav>
+
+<nav class="nav-flex aic">
+  <span class="nav-flex-item">Left</span>
+  <span class="nav-flex-item-right">Pushed right</span>
 </nav>`} />
     </ShowcaseCard>
 
     <ShowcaseCard
       id="type"
-      eyebrow="Utilities"
-      title="Typography"
-      description="Six fluid display classes and semantic text transformations are available without a font dependency."
+      eyebrow="03 / Typography"
+      title="Display scale, transforms, and text colors"
+      description="All six vw-based display scales (.heading1–.heading6), transforms (.text-uppercase, .text-capitalize), .bolder, and all five .text-* color classes."
     >
-      <div class="type-demo">
-        <p class="heading1">Grid.</p>
-        <p class="heading2">Structure.</p>
-        <p class="heading3">Compose.</p>
-        <p class="heading4">Align.</p>
-        <p class="heading5">Responsive.</p>
-        <p class="heading6">Utility scale.</p>
+      <div class="type-demo og-grid">
+        <p class="heading1">.heading1</p>
+        <p class="heading2">.heading2</p>
+        <p class="heading3">.heading3</p>
+        <p class="heading4">.heading4</p>
+        <p class="heading5">.heading5</p>
+        <p class="heading6">.heading6</p>
       </div>
-      <div class="utility-chips">
-        <span class="text-uppercase">uppercase</span>
-        <span class="text-capitalize">capitalize this label</span>
-        <span class="bolder">bolder</span>
-        <span class="underline">underline</span>
+      <div class="utility-chips mt-3">
+        <span class="text-uppercase">.text-uppercase</span>
+        <span class="text-capitalize">.text-capitalize label</span>
+        <span class="bolder">.bolder</span>
+        <span class="text-black">.text-black</span>
+        <span class="text-blue">.text-blue</span>
+        <span class="text-red">.text-red</span>
+        <span class="text-green background-ink-chip">.text-green</span>
+        <span class="text-white background-ink-chip">.text-white</span>
       </div>
-      <CodeSample slot="code" code={`<h1 class="heading1 text-uppercase">Grid.</h1>`} />
+      <CodeSample slot="code" code={`<h1 class="heading1 text-uppercase">Grid.</h1>
+<p class="heading5 text-capitalize bolder text-blue">Subtitle</p>`} />
     </ShowcaseCard>
 
     <ShowcaseCard
       id="color"
-      eyebrow="Utilities"
-      title="Color and links"
-      description="A compact background and foreground palette, plus explicit underline and hover patterns."
+      eyebrow="04 / Color & Links"
+      title="Backgrounds, overlay, and all 8 link styles"
+      description="All four .background-* fills, .overlay-greydient (50% dark scrim), and every underline/hover link utility."
     >
-      <div class="swatch-grid">
-        <div class="swatch background-green"><strong>.background-green</strong><code>.text-green</code></div>
-        <div class="swatch background-blue text-white"><strong>.background-blue</strong><code>.text-blue</code></div>
-        <div class="swatch background-red text-white"><strong>.background-red</strong><code>.text-red</code></div>
+      <div class="swatch-grid og-grid">
+        <div class="swatch background-green"><strong>.background-green</strong><code>.text-black</code></div>
+        <div class="swatch background-blue text-white"><strong>.background-blue</strong><code>.text-white</code></div>
+        <div class="swatch background-red text-white"><strong>.background-red</strong><code>.text-white</code></div>
         <div class="swatch background-white"><strong>.background-white</strong><code>.text-black</code></div>
+        <div class="swatch swatch--pattern">
+          <div class="overlay-greydient p-2 text-white d-flex flex-col jcsb">
+            <strong>.overlay-greydient</strong>
+            <code>rgba(0,0,0,0.5)</code>
+          </div>
+        </div>
       </div>
-      <div class="link-demo">
-        <a class="underline" href="#color">Always underlined</a>
-        <a class="hover-underline-red" href="#color">Red on hover</a>
-        <a class="hover-underline-black" href="#color">Black on hover</a>
+      <div class="link-demo mt-3">
+        <a class="no-decoration" href="#color">.no-decoration</a>
+        <a class="underline" href="#color">.underline</a>
+        <a class="underline-red" href="#color">.underline-red</a>
+        <a class="underline-black" href="#color">.underline-black</a>
+        <a class="underline-nohover" href="#color">.underline-nohover</a>
+        <a class="hover-underline" href="#color">.hover-underline</a>
+        <a class="hover-underline-red" href="#color">.hover-underline-red</a>
+        <a class="hover-underline-black" href="#color">.hover-underline-black</a>
       </div>
-      <CodeSample slot="code" code={`<div class="background-blue text-white">Color pair</div>
-<a class="hover-underline-red">Interactive link</a>`} />
+      <CodeSample slot="code" code={`<div class="overlay-greydient text-white">Scrim</div>
+<a class="underline-nohover">Removes underline on hover</a>
+<a class="hover-underline-red">Red underline on hover</a>`} />
     </ShowcaseCard>
 
     <ShowcaseCard
       id="grid"
-      eyebrow="Layout utilities"
-      title="12-column & responsive utilities"
-      description="Combine explicit container dimensions, spans, starts, and ends. Toggle the breakpoint preview above to inspect responsive track changes."
+      eyebrow="05 / Core Grid Primitives"
+      title="Auto-fit, auto-fill, dense, subgrid, and area alignment"
+      description="Every primitive in _areas.scss, including .og-grid--auto-fit, --auto-fill, --dense, .og-subgrid, .og-area--content, and .og-area--start / --center / --end."
       preview
     >
-      <div class="grid-demo container-4-3 gg-1 responsive-legacy-demo">
-        <div class="grid-cell area-2-1 demo-panel--acid">area-2-1</div>
-        <div class="grid-cell area-1-2 demo-panel--coral">area-1-2</div>
-        <div class="grid-cell area-1-1 demo-panel--blue">area-1-1</div>
-        <div class="grid-cell col-2-4">col-2-4</div>
-        <div class="grid-cell row-2-4">row-2-4</div>
-        <div class="grid-cell demo-panel--acid">auto</div>
+      <div class="og-layout og-layout--split core-util-split">
+        <div class="og-area og-area--left">
+          <p class="demo-label">.og-grid--auto-fit.og-grid--dense</p>
+          <div class="og-grid og-grid--auto-fit og-grid--dense mt-1">
+            <div class="og-area grid-cell demo-panel--acid">auto-fit 1</div>
+            <div class="og-area grid-cell">auto-fit 2</div>
+          </div>
+          <p class="demo-label mt-3">.og-grid--auto-fill (preserves empty tracks)</p>
+          <div class="og-grid og-grid--auto-fill mt-1">
+            <div class="og-area grid-cell demo-panel--coral">auto-fill 1</div>
+            <div class="og-area grid-cell">auto-fill 2</div>
+          </div>
+        </div>
+        <div class="og-area og-area--right">
+          <p class="demo-label">.og-area--start / --center / --end &amp; .og-subgrid</p>
+          <div class="og-grid align-cell-demo mt-1">
+            <div class="og-area og-area--start grid-cell demo-panel--acid">.og-area--start</div>
+            <div class="og-area og-area--center grid-cell demo-panel--coral">.og-area--center</div>
+            <div class="og-area og-area--end grid-cell">.og-area--end</div>
+          </div>
+          <div class="og-grid subgrid-mini mt-2">
+            <div class="og-subgrid subgrid-mini__card">
+              <strong>.og-subgrid A</strong>
+              <span class="demo-label">Aligned footer</span>
+            </div>
+            <div class="og-subgrid subgrid-mini__card">
+              <strong>.og-subgrid B with extra lines</strong>
+              <span class="demo-label">Aligned footer</span>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="auto-demo d-grid autofit-150 gg-2">
-        <div class="grid-cell">150px</div>
-        <div class="grid-cell">auto-fit</div>
-        <div class="grid-cell">no breakpoint</div>
-        <div class="grid-cell">repeat</div>
-      </div>
-      <CodeSample slot="code" code={`<main class="d-grid autofit-md-250 autoflow-dense gg-3">
-  <article class="area-2-1">Featured</article>
-</main>`} />
+      <CodeSample slot="code" code={`<div class="og-grid og-grid--auto-fill">...</div>
+<div class="og-grid og-grid--auto-fit og-grid--dense">...</div>
+<article class="og-subgrid">...</article>
+<div class="og-area og-area--content og-area--center">...</div>`} />
     </ShowcaseCard>
 
     <ShowcaseCard
       id="space"
-      eyebrow="Utilities"
-      title="Gap, padding, and margin"
-      description="Spacing moves in half-rem steps from zero to five. Negative margin, width, and height variants use the same concise syntax."
+      eyebrow="06 / Spacing, Sizing & Radius"
+      title="Gaps, padding, negative & responsive auto margins, sizing, and border radius"
+      description="All spacing steps (0–5 in 0.5rem increments), directional sides, negative margins (-n0..-n5), responsive -md-auto/-lg-auto (test with the preview toggle), pixel .w*/.h* (0–250), and .bor-rad-1..50."
+      preview
     >
-      <div class="spacing-demo d-grid gg-2">
-        <div class="p-1">.p-1</div>
-        <div class="p-2">.p-2</div>
-        <div class="p-3">.p-3</div>
-        <div class="px-4 py-2">.px-4 .py-2</div>
+      <div class="og-layout og-layout--split space-examples">
+        <div class="og-area og-area--left">
+          <p class="demo-label">Grid gaps (.gg-*, .cg-*, .rg-*)</p>
+          <div class="og-grid cg-4 rg-1 gap-preview mt-1">
+            <div class="p-1 demo-panel--acid">.cg-4</div>
+            <div class="p-1 demo-panel--acid">.rg-1</div>
+            <div class="p-1 demo-panel--coral">.p-1</div>
+            <div class="p-1 demo-panel--coral">.p-1</div>
+          </div>
+
+          <p class="demo-label mt-3">Directional padding (.p-*, .px-*, .py-*, .pt/pr/pb/pl-*)</p>
+          <div class="d-flex flex-wrap-demo gg-2 mt-1">
+            <span class="p-2 demo-panel--acid">.p-2</span>
+            <span class="px-4 py-1 demo-panel--acid">.px-4 .py-1</span>
+            <span class="pt-3 pr-2 pb-1 pl-4 demo-panel--coral">.pt-3 .pr-2 .pb-1 .pl-4</span>
+          </div>
+        </div>
+
+        <div class="og-area og-area--right">
+          <p class="demo-label">Margins, negative margins (-n*), and responsive auto margins</p>
+          <div class="spacing-responsive-demo mt-1">
+            <div class="margin-track"><span class="m-auto p-1 demo-panel--acid">.m-auto</span></div>
+            <div class="margin-track"><span class="mx-md-auto p-1 demo-panel--coral">.mx-md-auto (768px+)</span></div>
+            <div class="margin-track"><span class="mx-lg-auto p-1 demo-panel--blue text-white">.mx-lg-auto (1200px+)</span></div>
+          </div>
+          <div class="neg-margin-stage mt-2">
+            <div class="p-2 demo-panel--coral">Base box</div>
+            <div class="p-2 mt-n2 ml-3 demo-panel--acid">.mt-n2 .ml-3 (overlaps upward)</div>
+          </div>
+        </div>
       </div>
+
       <div class="dimension-demo mt-3">
-        <span class="w100 h40">.w100 .h40</span>
-        <span class="w150 h40">.w150 .h40</span>
-        <span class="mx-auto px-2 h40">.mx-auto</span>
+        <span class="w100 h40 bor-rad-4">.w100 .h40 .bor-rad-4</span>
+        <span class="w150 h60 bor-rad-12">.w150 .h60 .bor-rad-12</span>
+        <span class="w200 h60 bor-rad-30">.w200 .h60 .bor-rad-30</span>
       </div>
-      <CodeSample slot="code" code={`<div class="p-3 my-2 mx-auto w200">Spaced</div>`} />
+      <CodeSample slot="code" code={`<div class="og-grid cg-4 rg-2 p-3">...</div>
+<div class="mt-n2 ml-3 bor-rad-12 w200 h60">Overlap & radius</div>
+<div class="mx-md-auto mx-lg-auto">Responsive auto margin</div>`} />
+    </ShowcaseCard>
+
+    <ShowcaseCard
+      id="displays"
+      eyebrow="07 / Display & Flex"
+      title="All 8 display and flex-direction utilities"
+      description="Demonstrating .d-flex, .d-inline, .d-inflex, .d-inblock, .flex-row, .flex-row-rev, .flex-col, and .flex-col-rev."
+    >
+      <div class="og-grid og-grid--auto-fit display-grid">
+        <div class="demo-box">
+          <p class="demo-label">.d-inline &amp; .d-inblock</p>
+          <div class="mt-1">
+            <span class="d-inline p-1 demo-panel--acid">.d-inline</span>
+            <span class="d-inblock p-2 demo-panel--coral">.d-inblock</span>
+          </div>
+        </div>
+        <div class="demo-box">
+          <p class="demo-label">.d-inflex .aic</p>
+          <div class="d-inflex aic gg-1 p-1 mt-1 demo-panel--acid">
+            <span>A</span><span>B</span>
+          </div>
+        </div>
+        <div class="demo-box">
+          <p class="demo-label">.d-flex .flex-row vs .flex-row-rev</p>
+          <div class="d-flex flex-row gg-1 mt-1"><span class="p-1 demo-panel--acid">1</span><span class="p-1 demo-panel--coral">2</span></div>
+          <div class="d-flex flex-row-rev gg-1 mt-1"><span class="p-1 demo-panel--acid">1</span><span class="p-1 demo-panel--coral">2 (.flex-row-rev)</span></div>
+        </div>
+        <div class="demo-box">
+          <p class="demo-label">.d-flex .flex-col vs .flex-col-rev</p>
+          <div class="d-flex flex-col gg-1 mt-1"><span class="p-1 demo-panel--acid">Top</span><span class="p-1 demo-panel--coral">Bottom</span></div>
+          <div class="d-flex flex-col-rev gg-1 mt-1"><span class="p-1 demo-panel--acid">1st in DOM</span><span class="p-1 demo-panel--coral">2nd (.flex-col-rev)</span></div>
+        </div>
+      </div>
+      <CodeSample slot="code" code={`<div class="d-flex flex-row-rev gg-1">...</div>
+<div class="d-flex flex-col-rev gg-1">...</div>
+<span class="d-inflex aic">Inline flex</span>`} />
     </ShowcaseCard>
 
     <ShowcaseCard
       id="alignment"
-      eyebrow="Utilities"
-      title="Display and alignment"
-      description="Direct flex direction, item alignment, content alignment, and text alignment classes."
+      eyebrow="08 / Alignment"
+      title="All 25 alignment, distribution, and centering helpers"
+      description="Container and self alignment for start/center/end (.ais/.aic/.aie, .acs/.acc/.ace, .ass/.asc/.ase, .jcs/.jcc/.jce, .jis/.jic/.jie, .jss/.jsc/.jse), space distribution (.jcsa, .jcsb, .jcse), text alignment (.tal, .tac, .tar), and .centered-margin."
     >
-      <div class="alignment-demo d-flex jcsb aic">
-        <div class="d-inblock ass">.ass</div>
-        <div class="d-inblock asc">.asc</div>
-        <div class="d-inblock ase">.ase</div>
+      <div class="og-grid og-grid--auto-fit align-showcase">
+        <div class="alignment-demo d-flex jcs ais gg-1">
+          <span class="p-1 demo-panel--acid">.jcs .ais</span>
+          <span class="p-1 demo-panel--coral">.ass</span>
+        </div>
+        <div class="alignment-demo d-flex jcc aic gg-1">
+          <span class="p-1 demo-panel--acid">.jcc .aic</span>
+          <span class="p-1 demo-panel--coral asc">.asc</span>
+        </div>
+        <div class="alignment-demo d-flex jce aie gg-1">
+          <span class="p-1 demo-panel--acid">.jce .aie</span>
+          <span class="p-1 demo-panel--coral ase">.ase</span>
+        </div>
       </div>
-      <div class="alignment-copy d-grid gg-1">
-        <p class="tal">.tal — start</p>
-        <p class="tac">.tac — center</p>
-        <p class="tar">.tar — end</p>
+
+      <div class="og-grid og-grid--auto-fit align-showcase mt-2">
+        <div class="og-grid align-box acs jis"><span class="p-1 demo-panel--acid">.acs .jis</span><span class="p-1 jss demo-panel--coral">.jss</span></div>
+        <div class="og-grid align-box acc jic"><span class="p-1 demo-panel--acid">.acc .jic</span><span class="p-1 jsc demo-panel--coral">.jsc</span></div>
+        <div class="og-grid align-box ace jie"><span class="p-1 demo-panel--acid">.ace .jie</span><span class="p-1 jse demo-panel--coral">.jse</span></div>
       </div>
-      <CodeSample slot="code" code={`<div class="d-flex flex-col aic jcc">
-  <span class="tac">Centered</span>
-</div>`} />
+
+      <div class="og-grid space-dist mt-2">
+        <div class="d-flex jcsa p-1 border"><span class="p-1 demo-panel--acid">.jcsa</span><span class="p-1 demo-panel--acid">around</span></div>
+        <div class="d-flex jcsb p-1 border"><span class="p-1 demo-panel--coral">.jcsb</span><span class="p-1 demo-panel--coral">between</span></div>
+        <div class="d-flex jcse p-1 border"><span class="p-1 demo-panel--blue text-white">.jcse</span><span class="p-1 demo-panel--blue text-white">evenly</span></div>
+      </div>
+
+      <div class="alignment-copy og-grid mt-2">
+        <p class="tal">.tal — text-align: left</p>
+        <p class="tac">.tac — text-align: center</p>
+        <p class="tar">.tar — text-align: right</p>
+      </div>
+      <div class="mt-2 border p-1">
+        <div class="centered-margin w200 max-w-full p-1 tac demo-panel--acid">.centered-margin (margin: 0 auto)</div>
+      </div>
+      <CodeSample slot="code" code={`<div class="d-flex jcsb aic"><span class="asc">Center</span></div>
+<div class="og-grid acc jic"><span class="jse">End</span></div>
+<div class="centered-margin w200 tac">Centered block</div>`} />
     </ShowcaseCard>
 
     <ShowcaseCard
       id="media"
-      eyebrow="Component"
-      title="Media crops"
-      description="Keep <img> elements responsive and choose where object-fit: cover anchors (left, center, right, top, bottom, or full grid span)."
+      eyebrow="09 / Media"
+      title="All 7 image crop and span classes"
+      description="Real <img> elements using .image-cover, .image-cover-center, .image-cover-left, .image-cover-right, .image-cover-center-top, .image-cover-bottom, and .image-span."
     >
-      <div class="media-demo d-grid container-3-1 gg-2">
+      <div class="media-demo og-grid gg-2">
         <figure class="crop-frame">
-          <img class="image-cover-left" src={cropSvg} alt="Left crop anchor preview" />
-          <figcaption>.image-cover-left</figcaption>
+          <img class="image-cover" src={cropSvg} alt="Default object-fit cover crop" />
+          <figcaption>.image-cover</figcaption>
         </figure>
         <figure class="crop-frame">
-          <img class="image-cover-center" src={cropSvg} alt="Center crop anchor preview" />
+          <img class="image-cover-center" src={cropSvg} alt="Center crop anchor" />
           <figcaption>.image-cover-center</figcaption>
         </figure>
         <figure class="crop-frame">
-          <img class="image-cover-right" src={cropSvg} alt="Right crop anchor preview" />
+          <img class="image-cover-left" src={cropSvg} alt="Left crop anchor" />
+          <figcaption>.image-cover-left</figcaption>
+        </figure>
+        <figure class="crop-frame">
+          <img class="image-cover-right" src={cropSvg} alt="Right crop anchor" />
           <figcaption>.image-cover-right</figcaption>
         </figure>
+        <figure class="crop-frame">
+          <img class="image-cover-center-top" src={cropSvg} alt="Top crop anchor" />
+          <figcaption>.image-cover-center-top</figcaption>
+        </figure>
+        <figure class="crop-frame">
+          <img class="image-cover-bottom" src={cropSvg} alt="Bottom crop anchor" />
+          <figcaption>.image-cover-bottom</figcaption>
+        </figure>
         <figure class="crop-frame crop-frame--span">
-          <img class="image-span image-cover-bottom" src={cropSvg} alt="Full span bottom crop anchor preview" />
-          <figcaption>.image-span .image-cover-bottom</figcaption>
+          <img class="image-span image-cover-center" src={cropSvg} alt="Full grid span crop" />
+          <figcaption>.image-span (grid-column: 1 / -1)</figcaption>
         </figure>
       </div>
       <CodeSample slot="code" code={`<img class="image-cover-center-top" src="photo.jpg" alt="..." />
@@ -266,11 +416,24 @@ const utilityGroups = [
 
     <ShowcaseCard
       id="motion"
-      eyebrow="Integration hooks"
-      title="Motion without ownership"
-      description="Fade, lift, and reveal transitions respond to hover or data-og-motion-state and disable transform transitions for reduced-motion users."
+      eyebrow="10 / Motion Hooks"
+      title="Motion states and custom properties"
+      description="Toggle data-og-motion-state='hidden' on .og-motion--fade and .og-motion--reveal, hover .og-motion--lift, and tune --og-motion-duration, --og-motion-easing, and --og-motion-distance."
     >
-      <div class="d-grid autofit-180 gg-2">
+      <div class="motion-controls">
+        <button class="site-button site-button--secondary" type="button" data-motion-toggle>
+          Toggle hidden state
+        </button>
+        <label>
+          <span>Duration: <strong data-motion-dur-label>250ms</strong></span>
+          <input type="range" min="100" max="900" step="50" value="250" data-motion-dur />
+        </label>
+        <label>
+          <span>Distance: <strong data-motion-dist-label>1rem</strong></span>
+          <input type="range" min="0.25" max="2.5" step="0.25" value="1" data-motion-dist />
+        </label>
+      </div>
+      <div class="og-grid og-grid--auto-fit motion-grid mt-2" data-motion-stage>
         <div class="motion-tile og-motion--fade" data-motion-demo data-og-motion-state="visible">
           <span>.og-motion--fade</span>
           <small>opacity + hidden state</small>
@@ -284,23 +447,27 @@ const utilityGroups = [
           <small>opacity + translateY</small>
         </div>
       </div>
-      <button class="site-button site-button--secondary motion-demo__button" type="button" data-motion-toggle>
-        Toggle hidden state
-      </button>
-      <CodeSample slot="code" code={`<article class="og-motion--fade" data-og-motion-state="hidden">Fade</article>
-<article class="og-motion--reveal" data-og-motion-state="hidden">Reveal</article>`} />
+      <CodeSample slot="code" code={`<article
+  class="og-motion--reveal"
+  data-og-motion-state="hidden"
+  style="--og-motion-duration: 400ms; --og-motion-easing: cubic-bezier(.2,.8,.2,1); --og-motion-distance: 1.5rem;"
+>
+  Application controls state
+</article>`} />
     </ShowcaseCard>
 
-    <section class="showcase-card" id="api-index" aria-labelledby="api-index-title">
-      <header class="showcase-card__header">
-        <p class="eyebrow">Complete reference</p>
-        <h2 id="api-index-title">Every compatibility &amp; utility class</h2>
-        <p class="showcase-card__description">Complete inventory of legacy and utility classes exported by css/outgrid.css (sass/main.scss). For new layout work, prefer css/outgrid-core.min.css.</p>
+    <section class="showcase-card og-area" id="api-index" aria-labelledby="api-index-title">
+      <header class="showcase-card__header og-layout og-layout--split">
+        <div class="og-area og-area--left">
+          <p class="eyebrow">Complete inventory</p>
+          <h2 id="api-index-title">All exported classes in outgrid.css</h2>
+        </div>
+        <p class="showcase-card__description og-area og-area--right">Every class and numeric scale available in the full stylesheet (sass/main.scss).</p>
       </header>
       <div class="showcase-card__demo">
-        <div class="utility-index">
+        <div class="utility-index og-grid">
           {utilityGroups.map(([groupName, classesList]) => (
-            <article class="utility-index__group">
+            <article class="utility-index__group og-area">
               <h3>{groupName}</h3>
               <p><code>{classesList}</code></p>
             </article>
@@ -312,19 +479,21 @@ const utilityGroups = [
 </SiteLayout>
 
 <style>
-  .button-demo,
-  .utility-chips,
-  .link-demo {
+  .flex-wrap-demo {
+    flex-wrap: wrap;
+  }
+
+  .nav-controls {
+    margin-bottom: 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .nav-controls label {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.75rem;
-  }
-
-  .button-demo .btn,
-  .nav-demo a,
-  .link-demo a {
-    cursor: pointer;
   }
 
   .nav-demo {
@@ -338,9 +507,10 @@ const utilityGroups = [
   }
 
   .type-demo {
-    display: grid;
+    --og-columns: 1fr;
+    --og-gap: 0.5rem;
+
     min-width: 0;
-    gap: 0.5rem;
     overflow: hidden;
   }
 
@@ -348,42 +518,55 @@ const utilityGroups = [
     line-height: 1;
   }
 
-  .utility-chips {
-    margin-top: 2rem;
+  .utility-chips,
+  .link-demo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
   }
 
   .utility-chips span {
-    padding: 0.6rem 0.85rem;
+    padding: 0.55rem 0.8rem;
     border: 1px solid var(--line);
   }
 
+  .background-ink-chip {
+    background: var(--ink);
+  }
+
   .swatch-grid {
-    display: grid;
-    gap: 0.75rem;
-    grid-template-columns: repeat(4, 1fr);
+    --og-columns-md: repeat(2, minmax(0, 1fr));
+    --og-columns-lg: repeat(5, minmax(0, 1fr));
+    --og-gap: 0.75rem;
+  }
+
+  @media (min-width: 1200px) {
+    .swatch-grid {
+      --og-columns-md: var(--og-columns-lg);
+    }
   }
 
   .swatch {
     display: flex;
-    min-height: 10rem;
+    min-height: 9rem;
     flex-direction: column;
     justify-content: space-between;
     padding: 1rem;
     border: 1px solid var(--ink);
   }
 
+  .swatch--pattern {
+    padding: 0;
+    background: repeating-linear-gradient(45deg, var(--acid) 0 0.75rem, var(--blue) 0.75rem 1.5rem);
+  }
+
   .swatch code {
     font-size: 0.75rem;
   }
 
-  .link-demo {
-    margin-top: 2rem;
-  }
-
-  .grid-demo {
-    min-height: 22rem;
-    height: auto;
-    grid-auto-rows: minmax(4rem, 1fr);
+  .core-util-split {
+    --og-gap: 1.5rem;
   }
 
   .grid-cell {
@@ -395,24 +578,59 @@ const utilityGroups = [
     background: var(--paper);
   }
 
-  .auto-demo {
-    margin-top: 1.5rem;
+  .align-cell-demo {
+    --og-columns: repeat(3, minmax(0, 1fr));
+
+    min-height: 8rem;
+    padding: 0.5rem;
+    border: 1px solid var(--line);
+    background: var(--paper);
   }
 
-  .spacing-demo {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .subgrid-mini {
+    --og-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .spacing-demo div,
-  .dimension-demo span {
+  .subgrid-mini__card {
+    grid-row: span 2;
+    gap: 0.4rem;
+    padding: 0.75rem;
     border: 1px solid var(--ink);
-    background: var(--acid);
+    background: var(--paper);
+  }
+
+  .space-examples {
+    --og-gap: 1.5rem;
+  }
+
+  .gap-preview {
+    --og-columns: repeat(2, minmax(0, 1fr));
+
+    padding: 0.75rem;
+    border: 1px solid var(--line);
+    background: var(--paper);
+  }
+
+  .margin-track {
+    display: flex;
+    height: 3.2rem;
+    border: 1px dashed var(--line);
+    background: var(--paper);
+  }
+
+  .margin-track + .margin-track {
+    margin-top: 0.5rem;
+  }
+
+  .neg-margin-stage {
+    padding: 0.75rem;
+    border: 1px solid var(--line);
+    background: var(--paper);
   }
 
   .dimension-demo {
     display: flex;
     flex-wrap: wrap;
-    width: 100%;
     align-items: center;
     gap: 0.75rem;
   }
@@ -420,33 +638,56 @@ const utilityGroups = [
   .dimension-demo span {
     display: inline-grid;
     max-width: 100%;
+    border: 1px solid var(--ink);
     place-items: center;
-  }
-
-  .alignment-demo {
-    min-height: 13rem;
-    padding: 1rem;
-    border: 1px solid var(--ink);
-  }
-
-  .alignment-demo div {
-    padding: 1rem;
-    border: 1px solid var(--ink);
     background: var(--acid);
+    font-size: 0.78rem;
+  }
+
+  .display-grid,
+  .align-showcase {
+    --og-min-track: min(100%, 13rem);
+    --og-gap: 0.75rem;
+  }
+
+  .max-w-full {
+    max-width: 100%;
+  }
+
+  .demo-box {
+    padding: 0.9rem;
+    border: 1px solid var(--line);
+    background: var(--paper);
+  }
+
+  .alignment-demo,
+  .align-box {
+    min-height: 8rem;
+    padding: 0.75rem;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+  }
+
+  .space-dist {
+    --og-columns-md: repeat(3, minmax(0, 1fr));
+    --og-gap: 0.75rem;
   }
 
   .alignment-copy {
-    margin-top: 1rem;
+    --og-columns: 1fr;
+    --og-gap: 0.5rem;
   }
 
   .alignment-copy p {
-    padding: 0.75rem;
+    padding: 0.65rem 0.9rem;
     border: 1px solid var(--line);
+    background: var(--paper);
   }
 
   .media-demo {
-    height: auto;
-    grid-auto-rows: 11rem;
+    --og-columns-md: repeat(3, minmax(0, 1fr));
+
+    grid-auto-rows: 10rem;
   }
 
   .crop-frame {
@@ -465,16 +706,35 @@ const utilityGroups = [
     right: 0.5rem;
     bottom: 0.5rem;
     left: 0.5rem;
-    padding: 0.4rem;
+    padding: 0.35rem;
     color: var(--paper);
     background: rgb(17 19 15 / 84%);
     font-size: 0.7rem;
     text-align: center;
   }
 
+  .motion-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+
+  .motion-controls label {
+    display: grid;
+    gap: 0.2rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .motion-grid {
+    --og-min-track: min(100%, 12rem);
+    --og-gap: 1rem;
+  }
+
   .motion-tile {
     display: flex;
-    min-height: 12rem;
+    min-height: 11rem;
     flex-direction: column;
     align-items: center;
     justify-content: center;
@@ -487,18 +747,13 @@ const utilityGroups = [
     color: var(--muted);
   }
 
-  .motion-demo__button {
-    margin-top: 1rem;
-    cursor: pointer;
-  }
-
   .utility-index {
-    display: grid;
-    gap: 1rem;
-    grid-template-columns: 1fr 1fr;
+    --og-columns-md: repeat(2, minmax(0, 1fr));
+    --og-gap: 1rem;
   }
 
   .utility-index__group {
+    min-width: 0;
     padding: 1rem 1.25rem;
     border: 1px solid var(--line);
     background: var(--paper);
@@ -511,6 +766,7 @@ const utilityGroups = [
   }
 
   .utility-index__group code {
+    overflow-wrap: anywhere;
     color: var(--muted);
     font-family: "SFMono-Regular", Consolas, monospace;
     font-size: 0.78rem;
@@ -519,24 +775,48 @@ const utilityGroups = [
 
   @media (max-width: 767.98px) {
     .swatch-grid,
-    .spacing-demo,
+    .media-demo,
     .utility-index {
-      grid-template-columns: 1fr;
-    }
-
-    .media-demo {
-      grid-template-columns: 1fr;
+      --og-columns: 1fr;
     }
   }
 </style>
 
 <script>
+  const navRange = document.querySelector<HTMLInputElement>('[data-nav-range]');
+  const navPreview = document.querySelector<HTMLElement>('[data-nav-preview]');
+  const navReadout = document.querySelector<HTMLElement>('[data-nav-readout]');
+
+  navRange?.addEventListener('input', () => {
+    const count = navRange.value;
+    if (!navPreview) return;
+    navPreview.className = navPreview.className.replace(/\bnav-\d+\b/, `nav-${count}`);
+    if (navReadout) navReadout.textContent = `.nav-${count}`;
+  });
+
   const toggle = document.querySelector<HTMLButtonElement>('[data-motion-toggle]');
   const motionTargets = document.querySelectorAll<HTMLElement>('[data-motion-demo]');
+  const motionStage = document.querySelector<HTMLElement>('[data-motion-stage]');
+  const durInput = document.querySelector<HTMLInputElement>('[data-motion-dur]');
+  const distInput = document.querySelector<HTMLInputElement>('[data-motion-dist]');
+  const durLabel = document.querySelector<HTMLElement>('[data-motion-dur-label]');
+  const distLabel = document.querySelector<HTMLElement>('[data-motion-dist-label]');
 
   toggle?.addEventListener('click', () => {
     motionTargets.forEach((el) => {
       el.dataset.ogMotionState = el.dataset.ogMotionState === 'hidden' ? 'visible' : 'hidden';
     });
+  });
+
+  durInput?.addEventListener('input', () => {
+    const val = `${durInput.value}ms`;
+    motionStage?.style.setProperty('--og-motion-duration', val);
+    if (durLabel) durLabel.textContent = val;
+  });
+
+  distInput?.addEventListener('input', () => {
+    const val = `${distInput.value}rem`;
+    motionStage?.style.setProperty('--og-motion-distance', val);
+    if (distLabel) distLabel.textContent = val;
   });
 </script>

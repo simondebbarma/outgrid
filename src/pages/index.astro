@@ -40,7 +40,7 @@ const cssSample = `.documentation {
     <div class="page-shell page-hero__content home-hero og-layout og-layout--hero">
       <div class="og-area og-area--main">
         <p class="eyebrow">CSS Grid templates · responsive · no JavaScript</p>
-        <h1 class="home-hero__title"><span>Ready-made</span><span>page layouts.</span></h1>
+        <h1 class="home-hero__title"><span>Ready-made page layouts.</span></h1>
         <p class="page-hero__lede">
           Outgrid gives you responsive CSS Grid layouts for dashboards, checkouts, docs,
           galleries, and editorial pages. Name sections like <code>main</code>,{' '}
@@ -52,7 +52,7 @@ const cssSample = `.documentation {
         </div>
       </div>
       <div class="og-area og-area--media" aria-hidden="true">
-        <div class="hero-grid">
+        <div class="hero-grid og-grid">
           <div class="hero-grid__cell"></div>
           <div class="hero-grid__cell"></div>
           <div class="hero-grid__cell"></div>
@@ -65,56 +65,58 @@ const cssSample = `.documentation {
   </section>
 
   <section class="before-after page-shell" aria-labelledby="before-after-title">
-    <div class="before-after__intro">
-      <p class="eyebrow">One layout, less grid math</p>
-      <h2 id="before-after-title">Describe the page. Let the layout handle the tracks.</h2>
-      <p>Both examples create the same checkout structure. The Outgrid version explains what each section means instead of where it lands on a grid.</p>
+    <div class="before-after__intro og-layout og-layout--split">
+      <div class="og-area og-area--left">
+        <p class="eyebrow">One layout, less grid math</p>
+        <h2 id="before-after-title">Describe the page. Let the layout handle the tracks.</h2>
+      </div>
+      <p class="og-area og-area--right">Both examples create the same checkout structure. The Outgrid version explains what each section means instead of where it lands on a grid.</p>
     </div>
-    <div class="before-after__grid">
-      <article class="before-after__example">
+    <div class="before-after__grid og-layout og-layout--split">
+      <article class="before-after__example og-area og-area--left">
         <p class="demo-label">Before: coordinate-heavy grid</p>
         <pre><code>{beforeCheckout}</code></pre>
       </article>
-      <article class="before-after__example before-after__example--after">
+      <article class="before-after__example before-after__example--after og-area og-area--right">
         <p class="demo-label">With Outgrid</p>
         <pre><code>{afterCheckout}</code></pre>
       </article>
     </div>
   </section>
 
-  <div class="page-shell metric-strip" aria-label="Framework highlights">
-    <div class="metric"><strong>11</strong><span>Ready-to-use layouts</span></div>
-    <div class="metric"><strong>5</strong><span>Page categories</span></div>
-    <div class="metric"><strong>0</strong><span>Runtime dependencies</span></div>
+  <div class="page-shell metric-strip og-grid" aria-label="Framework highlights">
+    <div class="metric og-area"><strong>16</strong><span>Organized layouts</span></div>
+    <div class="metric og-area"><strong>5</strong><span>Page categories</span></div>
+    <div class="metric og-area"><strong>0</strong><span>Runtime dependencies</span></div>
   </div>
 
   <section class="section page-shell" aria-labelledby="foundation-title">
-    <div class="section-heading">
-      <div>
+    <div class="section-heading og-layout og-layout--split">
+      <div class="og-area og-area--left">
         <p class="eyebrow">What you can build</p>
         <h2 id="foundation-title">Start with a structure you already recognize.</h2>
       </div>
-      <p>
+      <p class="og-area og-area--right">
         Pick a layout that matches the page, copy its HTML, and add project-specific spacing
         or column sizes with CSS variables.
       </p>
     </div>
-    <div class="feature-grid">
-      <article class="feature-card">
+    <div class="feature-grid og-grid og-grid--auto-fit">
+      <article class="feature-card og-area">
         <span class="feature-card__number">01 / SEMANTIC</span>
         <div>
           <h3>Classes describe page sections.</h3>
           <p>Read <code>media</code>, <code>details</code>, and <code>purchase</code> instead of decoding columns.</p>
         </div>
       </article>
-      <article class="feature-card">
+      <article class="feature-card og-area">
         <span class="feature-card__number">02 / RESPONSIVE</span>
         <div>
           <h3>Layouts work from mobile to desktop.</h3>
           <p>Each pattern stacks in useful source order, then adds tracks at larger widths.</p>
         </div>
       </article>
-      <article class="feature-card">
+      <article class="feature-card og-area">
         <span class="feature-card__number">03 / CUSTOMIZABLE</span>
         <div>
           <h3>Adjust CSS variables, not every grid line.</h3>
@@ -125,38 +127,42 @@ const cssSample = `.documentation {
   </section>
 
   <section class="code-band" aria-labelledby="quick-start-title">
-    <div class="page-shell code-band__inner">
-      <div>
+    <div class="page-shell code-band__inner og-layout og-layout--split">
+      <div class="og-area og-area--left">
         <p class="eyebrow">Make it yours</p>
         <h2 id="quick-start-title">Keep the semantic markup. Choose the proportions.</h2>
       </div>
-      <CodeSample code={dashboardSample} />
+      <div class="og-area og-area--right">
+        <CodeSample code={dashboardSample} />
+      </div>
     </div>
   </section>
 
   <section class="install-section page-shell" id="install" aria-labelledby="install-title">
-    <div class="install-section__intro">
-      <p class="eyebrow">Get started</p>
-      <h2 id="install-title">Use the stylesheet or build it from Sass.</h2>
-      <p>Outgrid is a CSS framework you can add directly to a project. It is not an npm package or JavaScript runtime.</p>
+    <div class="install-section__intro og-layout og-layout--split">
+      <div class="og-area og-area--left">
+        <p class="eyebrow">Get started</p>
+        <h2 id="install-title">Use the stylesheet or build it from Sass.</h2>
+      </div>
+      <p class="og-area og-area--right">Outgrid is a CSS framework you can add directly to a project. It is not an npm package or JavaScript runtime.</p>
     </div>
-    <div class="install-steps">
-      <article>
+    <div class="install-steps og-grid">
+      <article class="og-area">
         <span>01</span>
         <h3>Add the CSS</h3>
         <pre><code>{linkSample}</code></pre>
         <p>
           <a href={coreStylesheetUrl} download="outgrid-core.min.css">Download outgrid-core.min.css</a> (layouts only, no reset),{' '}
-          <a href={fullStylesheetUrl} download="outgrid.css">outgrid.css</a> (full compatibility), or run{' '}
+          <a href={fullStylesheetUrl} download="outgrid.css">outgrid.css</a> (with utilities), or run{' '}
           <code>npm run build:css</code> from Sass.
         </p>
       </article>
-      <article>
+      <article class="og-area">
         <span>02</span>
         <h3>Copy a layout</h3>
         <p>Choose one recipe and keep its region classes on direct children.</p>
       </article>
-      <article>
+      <article class="og-area">
         <span>03</span>
         <h3>Tweak locally</h3>
         <pre><code>{cssSample}</code></pre>
@@ -165,16 +171,16 @@ const cssSample = `.documentation {
   </section>
 
   <section class="section page-shell" aria-labelledby="browse-title">
-    <div class="section-heading">
-      <div>
+    <div class="section-heading og-layout og-layout--split">
+      <div class="og-area og-area--left">
         <p class="eyebrow">Start with a real page</p>
         <h2 id="browse-title">Start with the pages you build every day.</h2>
       </div>
-      <p>Explore eleven responsive recipes for editorial, commerce, dashboards, media, and application pages.</p>
+      <p class="og-area og-area--right">Explore sixteen organized recipes for editorial, commerce, dashboards, media, and application pages.</p>
     </div>
     <div class="button-row">
       <a class="site-button site-button--primary" href={`${base}layouts/`}>Browse layouts</a>
-      <a class="site-button site-button--secondary" href={`${base}migration/`}>Migrate an existing grid</a>
+      <a class="site-button site-button--secondary" href={`${base}contract/`}>How it works</a>
     </div>
   </section>
 </SiteLayout>

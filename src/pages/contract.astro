@@ -11,7 +11,7 @@ const properties = [
   ['--og-rows-md', 'Rows from 768px', 'Base rows or auto'],
   ['--og-template', 'Base named areas', 'none'],
   ['--og-template-md', 'Medium named areas', 'Recipe-specific'],
-  ['--og-template-lg', 'Wide named areas (master-detail)', 'Recipe-specific'],
+  ['--og-template-lg', 'Wide named areas (holy-grail, bento, pricing, feed, settings, master-detail)', 'Recipe-specific'],
   ['--og-gap', 'Row and column gap', '1rem'],
   ['--og-auto-flow', 'Automatic item placement', 'row'],
   ['--og-min-track', 'Auto-grid minimum', '15rem or 16rem'],
@@ -24,15 +24,15 @@ const properties = [
 
 <SiteLayout
   title="How Outgrid layouts work"
-  description="Outgrid layout anatomy, responsive behavior, CSS variable customization, source order, and compatibility."
+  description="Outgrid layout anatomy, responsive behavior, CSS variable customization, source order, and switching from coordinate grids."
   active="how-it-works"
 >
-  <header class="page-shell page-intro">
-    <div>
+  <header class="page-shell page-intro og-layout og-layout--split">
+    <div class="og-area og-area--left">
       <p class="eyebrow">How it works</p>
       <h1>Small API.<br />Clear rules.</h1>
     </div>
-    <p class="page-intro__aside">
+    <p class="page-intro__aside og-area og-area--right">
       A recipe names its regions, preserves meaningful source order, defines how tracks enter
       at responsive breakpoints, and exposes only the customization decisions a project owns.
     </p>
@@ -56,20 +56,22 @@ const properties = [
     </section>
 
     <section class="contract-section" aria-labelledby="stable-title">
-      <div class="contract-section__intro">
-        <p class="eyebrow">01 / Stability</p>
-        <h2 id="stable-title">Know what is public.</h2>
+      <div class="contract-section__intro og-layout og-layout--split">
+        <div class="og-area og-area--left">
+          <p class="eyebrow">01 / Stability</p>
+          <h2 id="stable-title">Know what is public.</h2>
+        </div>
       </div>
-      <div class="stability-grid">
-        <article>
+      <div class="stability-grid og-grid">
+        <article class="og-area">
           <strong>Stable recipes &amp; primitives</strong>
-          <p>The eleven <code>.og-layout--*</code> recipes, <code>.og-grid--auto-fit</code> / <code>--auto-fill</code> / <code>--dense</code>, <code>.og-subgrid</code>, and <code>.og-area--start</code> / <code>--center</code> / <code>--end</code> alignment helpers form the core contract (<code>.og-area--content</code> aliases <code>--main</code>).</p>
+          <p>The sixteen <code>.og-layout--*</code> recipes, <code>.og-grid--auto-fit</code> / <code>--auto-fill</code> / <code>--dense</code>, <code>.og-subgrid</code>, and <code>.og-area--start</code> / <code>--center</code> / <code>--end</code> alignment helpers form the core contract (<code>.og-area--content</code> aliases <code>--main</code>).</p>
         </article>
-        <article>
-          <strong>Compatibility layer</strong>
-          <p>Coordinate utilities and `.blog` aliases remain available for existing projects. Start new pages with a named recipe when the structure has a recognizable purpose.</p>
+        <article class="og-area">
+          <strong>Utility bundle</strong>
+          <p>Alignment, spacing, display, media crop, link, color, and navbar utilities live in <code>outgrid.css</code> alongside the layouts. Use <code>outgrid-core.min.css</code> when you only want semantic grid layouts without a reset.</p>
         </article>
-        <article>
+        <article class="og-area">
           <strong>Library-neutral hooks</strong>
           <p>Motion classes expose transitions and state attributes. Your canvas, animation, or component code continues to own behavior.</p>
         </article>
@@ -77,18 +79,20 @@ const properties = [
     </section>
 
     <section class="contract-section" aria-labelledby="properties-title">
-      <div class="contract-section__intro">
-        <p class="eyebrow">02 / Customization boundary</p>
-        <h2 id="properties-title">Change the recipe, not its intent.</h2>
+      <div class="contract-section__intro og-layout og-layout--split">
+        <div class="og-area og-area--left">
+          <p class="eyebrow">02 / Customization boundary</p>
+          <h2 id="properties-title">Change the recipe, not its intent.</h2>
+        </div>
       </div>
       <div class="property-table" role="table" aria-label="Public custom properties">
-        <div class="property-table__row property-table__head" role="row">
+        <div class="property-table__row property-table__head og-grid" role="row">
           <span role="columnheader">Property</span>
           <span role="columnheader">Purpose</span>
           <span role="columnheader">Default</span>
         </div>
         {properties.map(([property, purpose, fallback]) => (
-          <div class="property-table__row" role="row">
+          <div class="property-table__row og-grid" role="row">
             <code role="cell">{property}</code>
             <span role="cell">{purpose}</span>
             <span role="cell">{fallback}</span>
@@ -98,17 +102,19 @@ const properties = [
     </section>
 
     <section class="contract-section" aria-labelledby="order-title">
-      <div class="contract-section__intro">
-        <p class="eyebrow">03 / Source order</p>
-        <h2 id="order-title">Visual position never owns meaning.</h2>
+      <div class="contract-section__intro og-layout og-layout--split">
+        <div class="og-area og-area--left">
+          <p class="eyebrow">03 / Source order</p>
+          <h2 id="order-title">Visual position never owns meaning.</h2>
+        </div>
       </div>
-      <div class="source-order-demo">
-        <ol>
+      <div class="source-order-demo og-layout og-layout--split">
+        <ol class="og-area og-area--left og-grid">
           <li><span>01</span><strong>Main task</strong></li>
           <li><span>02</span><strong>Supporting context</strong></li>
           <li><span>03</span><strong>Final action</strong></li>
         </ol>
-        <div class="source-order-demo__note">
+        <div class="source-order-demo__note og-area og-area--right">
           <p>Recipes stack this source order below 768px. Desktop named tracks may reposition regions visually, but Outgrid never changes tab order or hides meaningful content.</p>
           <p>Use dense placement for galleries and other non-sequential collections, not forms, navigation, or ordered tasks.</p>
         </div>
@@ -116,43 +122,80 @@ const properties = [
     </section>
 
     <section class="contract-section" aria-labelledby="responsive-title">
-      <div class="contract-section__intro">
-        <p class="eyebrow">04 / Responsive guarantees</p>
-        <h2 id="responsive-title">A recipe remains useful between the breakpoints.</h2>
+      <div class="contract-section__intro og-layout og-layout--split">
+        <div class="og-area og-area--left">
+          <p class="eyebrow">04 / Responsive guarantees</p>
+          <h2 id="responsive-title">A recipe remains useful between the breakpoints.</h2>
+        </div>
       </div>
-      <div class="breakpoint-ladder">
-        <article><span>&lt; 768px</span><strong>Stacked</strong><p>Meaningful regions follow source order in one column.</p></article>
-        <article><span>768px</span><strong>Medium template</strong><p>The first named multi-track layout enters.</p></article>
-        <article><span>1200px</span><strong>Wide refinement</strong><p>Tracks widen or reveal an additional region.</p></article>
+      <div class="breakpoint-ladder og-grid">
+        <article class="og-area"><span>&lt; 768px</span><strong>Stacked</strong><p>Meaningful regions follow source order in one column.</p></article>
+        <article class="og-area"><span>768px</span><strong>Medium template</strong><p>The first named multi-track layout enters.</p></article>
+        <article class="og-area"><span>1200px</span><strong>Wide refinement</strong><p>Tracks widen or switch to a three-track template while preserving <code>--og-columns-md</code> overrides.</p></article>
       </div>
       <p class="contract-footnote">If a constrained container needs different behavior than the viewport, use local CSS. Container-query support is an application concern until it can join the public contract consistently.</p>
     </section>
 
-    <section class="contract-section contract-section--dark" aria-labelledby="integration-title">
-      <div>
-        <p class="eyebrow">05 / Integration</p>
+    <section class="contract-section" aria-labelledby="switching-title">
+      <div class="contract-section__intro og-layout og-layout--split">
+        <div class="og-area og-area--left">
+          <p class="eyebrow">05 / Switching from raw CSS Grid</p>
+          <h2 id="switching-title">Three steps to replace coordinate grids.</h2>
+        </div>
+        <p class="og-area og-area--right">Replace manual column/row line math one section at a time: pick the matching recipe, name its direct children with <code>.og-area--*</code>, and move custom proportions into <code>--og-*</code> variables.</p>
+      </div>
+      <div class="og-layout og-layout--split switch-compare">
+        <div class="og-area og-area--left">
+          <CodeSample label="Before (manual coordinates)" code={`<section style="display:grid; gap:1rem; grid-template-columns:12rem 1fr 12rem">
+  <aside style="grid-column:1">Nav</aside>
+  <article style="grid-column:2">Article</article>
+  <aside style="grid-column:3">Outline</aside>
+</section>`} />
+        </div>
+        <div class="og-area og-area--right">
+          <CodeSample label="After (Outgrid recipe)" code={`<section class="og-layout og-layout--docs custom-docs">
+  <aside class="og-area og-area--navigation">Nav</aside>
+  <article class="og-area og-area--main">Article</article>
+  <aside class="og-area og-area--sidebar">Outline</aside>
+</section>
+
+<style>
+  .custom-docs { --og-columns-lg: 12rem minmax(0, 1fr) 12rem; }
+</style>`} />
+        </div>
+      </div>
+    </section>
+
+    <section class="contract-section contract-section--dark og-layout og-layout--split" aria-labelledby="integration-title">
+      <div class="og-area og-area--left">
+        <p class="eyebrow">06 / Integration</p>
         <h2 id="integration-title">Outgrid owns layout, not JavaScript state.</h2>
         <p>Applications may initialize motion, canvas, data, or framework components inside stable area hooks. The page remains readable if those integrations do not initialize.</p>
       </div>
-      <CodeSample code={`<section class="og-layout og-layout--hero scene">
+      <div class="og-area og-area--right">
+        <CodeSample code={`<section class="og-layout og-layout--hero scene">
   <div class="og-area og-area--main og-motion--reveal"
        data-og-motion-state="hidden">Accessible copy</div>
   <canvas class="og-area og-area--media"
           aria-label="Interactive scene"></canvas>
   <p class="og-area og-area--overlay">Scene controls</p>
 </section>`} />
+      </div>
     </section>
 
     <div class="contract-actions">
-      <p>Ready to apply the contract to an existing project?</p>
-      <a class="site-button site-button--primary" href={`${base}migration/`}>Open the migration guide</a>
+      <p>Ready to apply a layout to your project?</p>
+      <div class="button-row">
+        <a class="site-button site-button--primary" href={`${base}layouts/`}>Browse all 16 layouts</a>
+        <a class="site-button site-button--secondary" href={`${base}components/`}>Explore utilities</a>
+      </div>
     </div>
   </div>
 </SiteLayout>
 
 <style>
   .contract-page {
-    padding-block: 4rem 7rem;
+    padding-block: clamp(2.5rem, 5vw, 4rem) clamp(3.5rem, 7vw, 5.5rem);
   }
 
   .contract-lead {
@@ -161,7 +204,7 @@ const properties = [
 
   .contract-rule {
     display: flex;
-    min-height: 20rem;
+    min-height: 18rem;
     flex-direction: column;
     justify-content: space-between;
     padding: clamp(1.5rem, 4vw, 3rem);
@@ -175,10 +218,11 @@ const properties = [
   .contract-rule h2,
   .contract-section h2 {
     max-width: 17ch;
-    font-size: clamp(2rem, 5vw, 4.5rem);
+    margin-top: 0.55rem;
+    font-size: clamp(1.9rem, 4.4vw, 3.8rem);
     font-weight: 800;
-    letter-spacing: -0.055em;
-    line-height: 0.95;
+    letter-spacing: -0.045em;
+    line-height: 1.02;
   }
 
   .contract-lead .code-sample {
@@ -186,27 +230,31 @@ const properties = [
   }
 
   .contract-section {
-    padding-block: 5rem;
+    padding-block: clamp(2.75rem, 6vw, 4.25rem);
     border-bottom: 1px solid var(--line);
   }
 
   .contract-section__intro {
-    display: grid;
-    margin-bottom: 2.5rem;
-    gap: 1rem;
-    grid-template-columns: minmax(10rem, 0.4fr) minmax(0, 1fr);
+    --og-columns-md: minmax(10rem, 0.45fr) minmax(0, 1fr);
+    --og-gap: 1rem 2rem;
+
+    margin-bottom: 2rem;
+    align-items: end;
+  }
+
+  .contract-section__intro p:not(.eyebrow) {
+    color: var(--muted);
   }
 
   .stability-grid,
   .breakpoint-ladder {
-    display: grid;
-    gap: 1rem;
-    grid-template-columns: repeat(3, 1fr);
+    --og-columns-md: repeat(3, minmax(0, 1fr));
+    --og-gap: 1rem;
   }
 
   .stability-grid article,
   .breakpoint-ladder article {
-    min-height: 14rem;
+    min-height: 13rem;
     padding: 1.5rem;
     border: 1px solid var(--ink);
     background: var(--panel);
@@ -215,7 +263,7 @@ const properties = [
   .stability-grid strong,
   .breakpoint-ladder strong {
     display: block;
-    margin-bottom: 2rem;
+    margin-bottom: 0.75rem;
     font-size: 1.35rem;
   }
 
@@ -232,11 +280,11 @@ const properties = [
   }
 
   .property-table__row {
-    display: grid;
+    --og-columns-md: 1fr 1fr 0.75fr;
+    --og-gap: 1rem;
+
     padding: 1rem;
     border-bottom: 1px solid var(--line);
-    gap: 1rem;
-    grid-template-columns: 1fr 1fr 0.7fr;
     background: var(--panel);
   }
 
@@ -254,20 +302,18 @@ const properties = [
   }
 
   .property-table code {
+    overflow-wrap: anywhere;
     font-family: "SFMono-Regular", Consolas, monospace;
     font-size: 0.8rem;
     font-weight: 700;
   }
 
   .source-order-demo {
-    display: grid;
-    gap: 1rem;
-    grid-template-columns: 1fr 1fr;
+    --og-gap: 1rem;
   }
 
   .source-order-demo ol {
-    display: grid;
-    gap: 0.75rem;
+    --og-gap: 0.75rem;
   }
 
   .source-order-demo li {
@@ -317,13 +363,17 @@ const properties = [
     color: var(--muted);
   }
 
+  .switch-compare {
+    --og-gap: 1rem;
+  }
+
   .contract-section--dark {
-    display: grid;
+    --og-columns-md: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    --og-gap: 2rem;
+
     padding: clamp(1.5rem, 4vw, 3rem);
     color: var(--paper);
     background: var(--ink);
-    gap: 2rem;
-    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
     align-items: center;
   }
 
@@ -339,25 +389,18 @@ const properties = [
 
   .contract-actions {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
     padding-top: 2rem;
   }
 
+  .contract-actions .button-row {
+    margin-top: 0;
+  }
+
   @media (max-width: 767.98px) {
-    .contract-section__intro,
-    .stability-grid,
-    .breakpoint-ladder,
-    .source-order-demo,
-    .contract-section--dark {
-      grid-template-columns: 1fr;
-    }
-
-    .property-table__row {
-      grid-template-columns: 1fr;
-    }
-
     .property-table__head {
       display: none;
     }

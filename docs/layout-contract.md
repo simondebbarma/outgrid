@@ -4,21 +4,24 @@ Outgrid's primary API is a small set of semantic layout contracts. A contract de
 
 ## Public stability
 
-### Stable
+### Stable core (`sass/core.scss` / `css/outgrid-core.css`)
 
 The following are supported public APIs:
 
 - `.og-layout`, `.og-grid`, and `.og-subgrid` (inside `@supports (grid-template-columns: subgrid)`)
-- `.og-layout--blog`, `--split`, `--dashboard`, `--hero`, `--product`, `--gallery`, and `--shell`
-- `.og-layout--comparison`, `--master-detail`, `--docs`, and `--checkout`
+- Editorial & Content: `.og-layout--blog`, `--split`, `--comparison`, `--feed`
+- Commerce & Conversion: `.og-layout--product`, `--checkout`, `--pricing`
+- Dashboards & Workspaces: `.og-layout--dashboard`, `--master-detail`
+- Media & Showcase: `.og-layout--hero`, `--gallery`, `--bento`
+- Applications & Docs: `.og-layout--shell`, `--docs`, `--holy-grail`, `--settings`
 - `.og-area`, the named `.og-area--*` region classes, and `.og-area--start`, `.og-area--center`, `.og-area--end`
 - The documented `--og-*` custom properties
 - `.og-grid--auto-fit`, `.og-grid--auto-fill`, and `.og-grid--dense`
 - `.og-motion--fade`, `.og-motion--lift`, and `.og-motion--reveal`
 
-### Compatibility
+### Optional utilities (`sass/main.scss` / `css/outgrid.css`)
 
-The unnamespaced utility API and `.blog` aliases remain available for existing projects in `css/outgrid.css` (`sass/main.scss`). New projects that only need semantic recipes and motion hooks should use `css/outgrid-core.css` (`sass/core.scss`), which ships without the global reset or legacy coordinate utilities. Examples that need `-md-*` or `-lg-*` coordinate utilities should be migrated to a named recipe when the structure becomes meaningful.
+Spacing, alignment, display, typography, color, link, navbar, button, and media crop helpers remain available in `css/outgrid.css` (`sass/main.scss`). New projects that only need semantic recipes and motion hooks should use `css/outgrid-core.min.css`, which ships without the global reset or utility classes.
 
 ## Anatomy
 
@@ -56,7 +59,7 @@ The default contract is:
 
 - Below 768px: one column or a one-dimensional auto-fit grid
 - At 768px: the recipe's first named multi-track template
-- At 1200px: wider columns and, where useful, an additional three-track template
+- At 1200px: wider columns and, where useful, an expanded three-track or asymmetric template
 
 Use `--og-columns-md` and `--og-columns-lg` to replace recipe tracks. `--og-columns-lg` falls back to `--og-columns-md` and then `--og-columns`, so a medium-breakpoint column override stays active at wide viewports unless overridden at 1200px. Use `--og-template-md`, `--og-template-lg`, or `--og-rows-md` only when the project intentionally replaces the documented template or row tracks.
 
@@ -73,7 +76,7 @@ Container queries are an application concern today. A parent with constrained wi
 | `--og-rows-md` | Medium-breakpoint rows | `--og-rows` or `auto` |
 | `--og-template` | Base named areas | `none` |
 | `--og-template-md` | Medium-breakpoint named areas | Recipe-specific |
-| `--og-template-lg` | Wide-breakpoint named areas (`master-detail`) | Recipe-specific |
+| `--og-template-lg` | Wide-breakpoint named areas (`holy-grail`, `bento`, `pricing`, `feed`, `settings`, `master-detail`) | Recipe-specific |
 | `--og-gap` | Row and column gap | `1rem` |
 | `--og-auto-flow` | Automatic item placement | `row` |
 | `--og-min-track` | Minimum gallery or auto-grid track | `15rem` or `16rem` |
@@ -91,7 +94,7 @@ Outgrid intentionally reuses a bounded vocabulary:
 - `left`, `right`: balanced or supporting content
 - `main`, `content`: primary reading or application surface
 - `media`, `details`, `purchase`: commerce and media journeys
-- `header`, `sidebar`, `footer`: dashboard structures
+- `header`, `sidebar`, `footer`: dashboard and page-frame structures
 - `navigation`, `toolbar`, `status`: application and documentation structures
 - `overlay`: optional scene caption or control surface
 

@@ -2,54 +2,52 @@
 import CodeSample from '../components/CodeSample.astro';
 import ShowcaseCard from '../components/ShowcaseCard.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
-import '../../sass/layouts/_blog.scss';
 
 const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
 const matrixRows = [
-  ['.og-layout--blog', 'main, left, right', 'main → left → right', 'left main right', 'Widened 3-track'],
-  ['.og-layout--split', 'left, right', 'left → right', 'left right (1:1)', '1.25fr : 1fr'],
-  ['.og-layout--dashboard', 'header, sidebar, main, footer', 'header → sidebar → main → footer', 'header / sidebar main / footer', 'Widened sidebar + main'],
-  ['.og-layout--hero', 'main, media, overlay', 'main → media → overlay', 'main+overlay | media', 'Supports --og-columns-lg'],
-  ['.og-layout--product', 'media, details, purchase', 'media → details → purchase', 'media | details+purchase', 'Widened 2-track'],
-  ['.og-layout--gallery', '.og-area children', 'auto-fit 15rem+ tracks', 'auto-fit 15rem+ tracks', 'Controlled via --og-min-track'],
-  ['.og-layout--shell', 'navigation, toolbar, main, status', 'navigation → toolbar → main → status', 'nav / toolbar main / status', 'Widened 2-track'],
-  ['.og-layout--comparison', 'left, right, footer', 'left → right → footer', 'left right / footer', 'Supports --og-columns-lg'],
-  ['.og-layout--master-detail', 'sidebar, main, toolbar', 'sidebar → main → toolbar', 'sidebar main / toolbar', '3-track: sidebar main toolbar'],
-  ['.og-layout--docs', 'navigation, main, sidebar', 'navigation → main → sidebar', 'navigation main sidebar', 'Widened 3-track'],
-  ['.og-layout--checkout', 'main, sidebar, purchase', 'main → sidebar → purchase', 'main | sidebar+purchase', 'Widened 2-track'],
+  ['Editorial', '.og-layout--blog', 'main, left, right', 'main → left → right', 'left main right', 'Widened 3-track'],
+  ['Editorial', '.og-layout--split', 'left, right', 'left → right', 'left right (1:1)', '1.25fr : 1fr'],
+  ['Editorial', '.og-layout--comparison', 'left, right, footer', 'left → right → footer', 'left right / footer', 'Supports --og-columns-lg'],
+  ['Editorial', '.og-layout--feed', 'header, main, navigation, sidebar', 'header → main → nav → sidebar', 'header / nav main / nav sidebar', '3-track: nav main sidebar'],
+  ['Commerce', '.og-layout--product', 'media, details, purchase', 'media → details → purchase', 'media | details+purchase', 'Widened 2-track'],
+  ['Commerce', '.og-layout--checkout', 'main, sidebar, purchase', 'main → sidebar → purchase', 'main | sidebar+purchase', 'Widened 2-track'],
+  ['Commerce', '.og-layout--pricing', 'header, left, main, right, footer', 'header → left → main → right → footer', 'header / main / left right / footer', '3-track tiers: left main right'],
+  ['Dashboard', '.og-layout--dashboard', 'header, sidebar, main, footer', 'header → sidebar → main → footer', 'header / sidebar main / footer', 'Widened sidebar + main'],
+  ['Dashboard', '.og-layout--master-detail', 'sidebar, main, toolbar', 'sidebar → main → toolbar', 'sidebar main / toolbar', '3-track: sidebar main toolbar'],
+  ['Media', '.og-layout--hero', 'main, media, overlay', 'main → media → overlay', 'main+overlay | media', 'Supports --og-columns-lg'],
+  ['Media', '.og-layout--gallery', '.og-area children', 'auto-fit 15rem+ tracks', 'auto-fit 15rem+ tracks', 'Controlled via --og-min-track'],
+  ['Media', '.og-layout--bento', 'main, media, details, overlay', 'main → media → details → overlay', 'main media / details overlay', '3-track: main spans left, details right'],
+  ['Application', '.og-layout--shell', 'navigation, toolbar, main, status', 'navigation → toolbar → main → status', 'nav / toolbar main / status', 'Widened 2-track'],
+  ['Application', '.og-layout--docs', 'navigation, main, sidebar', 'navigation → main → sidebar', 'navigation main sidebar', 'Widened 3-track'],
+  ['Application', '.og-layout--holy-grail', 'header, main, navigation, sidebar, footer', 'header → main → nav → sidebar → footer', 'header / nav main / sidebar / footer', '3-track: nav main sidebar'],
+  ['Application', '.og-layout--settings', 'header, navigation, main, footer', 'header → navigation → main → footer', 'header / nav main / footer', 'Nav spans beside main + footer'],
 ];
 ---
 
 <SiteLayout
   title="Layouts"
-  description="Live Outgrid layout contracts for editorial, comparison, commerce, dashboards, media, documentation, and application interfaces."
+  description="Sixteen organized Outgrid layout contracts for editorial, commerce, dashboards, media, and applications."
   active="layouts"
 >
-  <header class="page-shell page-intro">
-    <div>
-      <p class="eyebrow">Layout recipes</p>
-      <h1>Eleven layouts.<br />Built for real pages.</h1>
+  <header class="page-shell page-intro og-layout og-layout--split">
+    <div class="og-area og-area--left">
+      <p class="eyebrow">Layout catalog · 16 recipes</p>
+      <h1>Sixteen layouts.<br />Five categories.</h1>
     </div>
-    <p class="page-intro__aside">
-      Recipes stack in source order on small screens and introduce named tracks at 768px.
-      At 1200px, wide layouts gain another refinement. Preview any breakpoint inline or in the live viewport lab below without resizing your browser.
+    <p class="page-intro__aside og-area og-area--right">
+      Every recipe stacks in source order below 768px, introduces named tracks at 768px,
+      and refines wide tracks or multi-column templates at 1200px. Test any breakpoint below without resizing your browser.
     </p>
   </header>
 
-  <nav class="page-nav" aria-label="Layout sections">
+  <nav class="page-nav" aria-label="Layout categories">
     <div class="page-nav__inner">
       <a href="#viewport-lab">Viewport lab</a>
-      <a href="#blog">Blog</a>
-      <a href="#split">Split</a>
-      <a href="#dashboard">Dashboard</a>
-      <a href="#hero">Hero</a>
-      <a href="#product">Product</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#shell">Shell</a>
-      <a href="#comparison">Compare</a>
-      <a href="#master-detail">Master/detail</a>
-      <a href="#docs">Docs</a>
-      <a href="#checkout">Checkout</a>
+      <a href="#cat-editorial">Editorial (4)</a>
+      <a href="#cat-commerce">Commerce (3)</a>
+      <a href="#cat-dashboard">Dashboards (2)</a>
+      <a href="#cat-media">Media (3)</a>
+      <a href="#cat-application">Applications (4)</a>
       <a href="#primitives">Primitives</a>
       <a href="#customization">Nesting &amp; tokens</a>
       <a href="#matrix">Region matrix</a>
@@ -77,18 +75,33 @@ const matrixRows = [
       <label class="viewport-lab__field">
         <span>Recipe</span>
         <select data-lab-recipe>
-          <option value="blog">Blog (.og-layout--blog)</option>
-          <option value="split">Split (.og-layout--split)</option>
-          <option value="dashboard" selected>Dashboard (.og-layout--dashboard)</option>
-          <option value="hero">Hero (.og-layout--hero)</option>
-          <option value="product">Product (.og-layout--product)</option>
-          <option value="gallery">Gallery (.og-layout--gallery)</option>
-          <option value="shell">Shell (.og-layout--shell)</option>
-          <option value="comparison">Comparison (.og-layout--comparison)</option>
-          <option value="master-detail">Master/detail (.og-layout--master-detail)</option>
-          <option value="docs">Documentation (.og-layout--docs)</option>
-          <option value="checkout">Checkout (.og-layout--checkout)</option>
-          <option value="nested">Nested Shell + Gallery</option>
+          <optgroup label="Editorial & Content">
+            <option value="blog">Blog (.og-layout--blog)</option>
+            <option value="split">Split (.og-layout--split)</option>
+            <option value="comparison">Comparison (.og-layout--comparison)</option>
+            <option value="feed">Feed (.og-layout--feed)</option>
+          </optgroup>
+          <optgroup label="Commerce & Conversion">
+            <option value="product">Product (.og-layout--product)</option>
+            <option value="checkout">Checkout (.og-layout--checkout)</option>
+            <option value="pricing">Pricing (.og-layout--pricing)</option>
+          </optgroup>
+          <optgroup label="Dashboards & Workspaces">
+            <option value="dashboard" selected>Dashboard (.og-layout--dashboard)</option>
+            <option value="master-detail">Master/detail (.og-layout--master-detail)</option>
+          </optgroup>
+          <optgroup label="Media & Showcase">
+            <option value="hero">Hero (.og-layout--hero)</option>
+            <option value="gallery">Gallery (.og-layout--gallery)</option>
+            <option value="bento">Bento (.og-layout--bento)</option>
+          </optgroup>
+          <optgroup label="Applications & Docs">
+            <option value="shell">Shell (.og-layout--shell)</option>
+            <option value="docs">Documentation (.og-layout--docs)</option>
+            <option value="holy-grail">Holy grail (.og-layout--holy-grail)</option>
+            <option value="settings">Settings (.og-layout--settings)</option>
+            <option value="nested">Nested Shell + Gallery</option>
+          </optgroup>
         </select>
       </label>
 
@@ -115,165 +128,384 @@ const matrixRows = [
     </div>
   </section>
 
-  <div class="page-shell showcase-stack">
-    <ShowcaseCard
-      id="blog"
-      eyebrow="01 / Composition"
-      title="Blog"
-      description="A readable primary article with optional left and right rails. The content remains first in the document."
-      preview
-    >
-      <div class="layout-demo og-layout og-layout--blog">
-        <article class="og-area og-area--main demo-region demo-region--feature">
-          <p class="demo-label">.og-area--main</p>
-          <h3>Editorial content</h3>
-          <p>Long-form reading stays centered and spacious as sidebars enter at the medium breakpoint.</p>
-        </article>
-        <aside class="og-area og-area--left demo-region">
-          <p class="demo-label">.og-area--left</p>
-          <h3>Related</h3>
-        </aside>
-        <aside class="og-area og-area--right demo-region">
-          <p class="demo-label">.og-area--right</p>
-          <h3>Topics</h3>
-        </aside>
+  <div class="page-shell showcase-stack og-grid">
+    <!-- Category 1: Editorial & Content -->
+    <section class="category-band og-area" id="cat-editorial" aria-labelledby="cat-editorial-title">
+      <div class="category-band__header og-layout og-layout--split">
+        <div class="og-area og-area--left">
+          <p class="eyebrow">Category 01 / Editorial &amp; Content</p>
+          <h2 id="cat-editorial-title">Reading, comparison, and activity streams.</h2>
+        </div>
+        <p class="og-area og-area--right">Keep primary content first in DOM order while rails, comparison columns, and stream sidebars step in at 768px and 1200px.</p>
       </div>
-      <CodeSample slot="code" code={`<main class="og-layout og-layout--blog">
+      <div class="category-band__list og-grid">
+        <ShowcaseCard
+          id="blog"
+          eyebrow="01 / Editorial"
+          title="Blog"
+          description="A readable primary article with optional left and right rails. The content remains first in the document."
+          preview
+        >
+          <div class="layout-demo og-layout og-layout--blog">
+            <article class="og-area og-area--main demo-region demo-region--feature">
+              <p class="demo-label">.og-area--main</p>
+              <h3>Editorial content</h3>
+              <p>Long-form reading stays centered and spacious as sidebars enter at the medium breakpoint.</p>
+            </article>
+            <aside class="og-area og-area--left demo-region">
+              <p class="demo-label">.og-area--left</p>
+              <h3>Related</h3>
+            </aside>
+            <aside class="og-area og-area--right demo-region">
+              <p class="demo-label">.og-area--right</p>
+              <h3>Topics</h3>
+            </aside>
+          </div>
+          <CodeSample slot="code" code={`<main class="og-layout og-layout--blog">
   <article class="og-area og-area--main">Story</article>
   <aside class="og-area og-area--left">Related</aside>
   <aside class="og-area og-area--right">Topics</aside>
 </main>`} />
-    </ShowcaseCard>
+        </ShowcaseCard>
 
-    <ShowcaseCard
-      id="split"
-      eyebrow="02 / Composition"
-      title="Split"
-      description="Equal columns by default, with weighted tracks available through responsive custom properties."
-      preview
-    >
-      <div class="layout-demo split-demo og-layout og-layout--split">
-        <div class="og-area og-area--left demo-region demo-region--acid">
-          <p class="demo-label">.og-area--left</p>
-          <h3>Make the point.</h3>
-        </div>
-        <div class="og-area og-area--right demo-region split-art" aria-label="Abstract split layout illustration">
-          <div></div><div></div><div></div>
-        </div>
-      </div>
-      <CodeSample slot="code" code={`<section class="og-layout og-layout--split feature">
+        <ShowcaseCard
+          id="split"
+          eyebrow="02 / Editorial"
+          title="Split"
+          description="Equal columns at 768px, weighted 1.25fr / 1fr at 1200px, or tuned via --og-columns-lg."
+          preview
+        >
+          <div class="layout-demo split-demo og-layout og-layout--split">
+            <div class="og-area og-area--left demo-region demo-region--acid">
+              <p class="demo-label">.og-area--left</p>
+              <h3>Make the point.</h3>
+            </div>
+            <div class="og-area og-area--right demo-region split-art og-grid" aria-label="Abstract split layout illustration">
+              <div></div><div></div><div></div>
+            </div>
+          </div>
+          <CodeSample slot="code" code={`<section class="og-layout og-layout--split feature">
   <div class="og-area og-area--left">Story</div>
   <div class="og-area og-area--right">Illustration</div>
 </section>
 
 .feature { --og-columns-lg: 1.5fr 1fr; }`} />
-    </ShowcaseCard>
+        </ShowcaseCard>
 
-    <ShowcaseCard
-      id="dashboard"
-      eyebrow="03 / Composition"
-      title="Dashboard"
-      description="A header, persistent navigation, flexible workspace, and footer share one named template."
-      preview
-    >
-      <div class="layout-demo dashboard-demo og-layout og-layout--dashboard" aria-label="Dashboard layout example">
-        <header class="og-area og-area--header dashboard-bar">
-          <strong>Northstar</strong>
-          <span>Last 30 days</span>
-        </header>
-        <nav class="og-area og-area--sidebar dashboard-side" aria-label="Dashboard navigation">
-          <p class="demo-label">Workspace</p>
-          <span>Overview</span><span>Reports</span><span>Team</span>
-        </nav>
-        <div class="og-area og-area--main metrics-grid">
-          <div><small>Revenue</small><strong>$42.8k</strong></div>
-          <div><small>Sessions</small><strong>18,240</strong></div>
-          <div class="chart" aria-label="Rising activity chart">
-            <span></span><span></span><span></span><span></span><span></span><span></span>
-          </div>
-        </div>
-        <footer class="og-area og-area--footer dashboard-footer">Synced just now</footer>
+        <ShowcaseCard
+          id="comparison"
+          eyebrow="03 / Editorial"
+          title="Comparison"
+          description="Evaluate two alternatives with a shared conclusion while retaining a useful stacked reading order."
+          preview
+        >
+          <section class="layout-demo comparison-demo og-layout og-layout--comparison">
+            <article class="og-area og-area--left comparison-option">
+              <p class="demo-label">Option A</p>
+              <h3>Build the tracks.</h3>
+              <p>Maximum control, but every project owns the responsive coordinates.</p>
+            </article>
+            <article class="og-area og-area--right comparison-option">
+              <p class="demo-label">Option B</p>
+              <h3>Use a contract.</h3>
+              <p>The page names its relationships and only overrides what differs.</p>
+            </article>
+            <footer class="og-area og-area--footer comparison-result">
+              <strong>Decision:</strong> choose a semantic recipe when the layout pattern has meaning beyond its current page.
+            </footer>
+          </section>
+          <CodeSample slot="code" code={`<section class="og-layout og-layout--comparison">
+  <article class="og-area og-area--left">Option A</article>
+  <article class="og-area og-area--right">Option B</article>
+  <footer class="og-area og-area--footer">Conclusion</footer>
+</section>`} />
+        </ShowcaseCard>
+
+        <ShowcaseCard
+          id="feed"
+          eyebrow="04 / Editorial"
+          title="Feed & stream"
+          description="Keep the main timeline right after the header on mobile, share a rail at 768px, and expand to three tracks at 1200px."
+          preview
+        >
+          <section class="layout-demo feed-demo og-layout og-layout--feed">
+            <header class="og-area og-area--header dashboard-bar">
+              <strong>Dispatch</strong>
+              <span>Following · Latest</span>
+            </header>
+            <div class="og-area og-area--main feed-stream og-grid">
+              <article class="demo-region demo-region--feature">
+                <p class="demo-label">.og-area--main</p>
+                <h3>Release notes v1.2</h3>
+                <p>Primary stream stays first after header on narrow screens.</p>
+              </article>
+              <article class="demo-region">
+                <p class="demo-label">Post 02</p>
+                <p>Subgrid card alignment ships in core CSS.</p>
+              </article>
+            </div>
+            <nav class="og-area og-area--navigation feed-nav" aria-label="Feed channels">
+              <p class="demo-label">.og-area--navigation</p>
+              <span>Home</span><span>Explore</span><span>Saved</span>
+            </nav>
+            <aside class="og-area og-area--sidebar feed-aside">
+              <p class="demo-label">.og-area--sidebar</p>
+              <strong>Trending topics</strong>
+              <p>CSS Grid · Subgrid · Tokens</p>
+            </aside>
+          </section>
+          <CodeSample slot="code" code={`<div class="og-layout og-layout--feed">
+  <header class="og-area og-area--header">Header</header>
+  <main class="og-area og-area--main">Timeline</main>
+  <nav class="og-area og-area--navigation">Channels</nav>
+  <aside class="og-area og-area--sidebar">Trends</aside>
+</div>`} />
+        </ShowcaseCard>
       </div>
-      <CodeSample slot="code" code={`<div class="og-layout og-layout--dashboard">
+    </section>
+
+    <!-- Category 2: Commerce & Conversion -->
+    <section class="category-band og-area" id="cat-commerce" aria-labelledby="cat-commerce-title">
+      <div class="category-band__header og-layout og-layout--split">
+        <div class="og-area og-area--left">
+          <p class="eyebrow">Category 02 / Commerce &amp; Conversion</p>
+          <h2 id="cat-commerce-title">Product pages, checkouts, and pricing tiers.</h2>
+        </div>
+        <p class="og-area og-area--right">Keep details, forms, and purchase actions clear across every screen size without hiding CTAs.</p>
+      </div>
+      <div class="category-band__list og-grid">
+        <ShowcaseCard
+          id="product"
+          eyebrow="05 / Commerce"
+          title="Product"
+          description="Media, details, and purchase decisions become distinct regions that adapt from compact card to full page."
+          preview
+        >
+          <section class="layout-demo product-demo og-layout og-layout--product">
+            <div class="og-area og-area--media product-demo__media og-grid" role="img" aria-label="Geometric lime backpack placeholder">
+              <div class="pack"><span></span></div>
+            </div>
+            <div class="og-area og-area--details product-demo__details">
+              <p class="demo-label">Field collection 06</p>
+              <h3>Traverse daypack</h3>
+              <p>Weatherproof shell, 18-liter capacity, and a responsive structure that works from card to checkout.</p>
+            </div>
+            <div class="og-area og-area--purchase product-demo__purchase">
+              <strong>$89</strong>
+              <button class="site-button site-button--primary" type="button">Add to pack</button>
+            </div>
+          </section>
+          <CodeSample slot="code" code={`<section class="og-layout og-layout--product">
+  <img class="og-area og-area--media" alt="" />
+  <div class="og-area og-area--details">Details</div>
+  <div class="og-area og-area--purchase">Purchase</div>
+</section>`} />
+        </ShowcaseCard>
+
+        <ShowcaseCard
+          id="checkout"
+          eyebrow="06 / Commerce"
+          title="Checkout"
+          description="Keep the form first in source order, then summarize the order and place the final purchase action beside it."
+          preview
+        >
+          <section class="layout-demo checkout-demo og-layout og-layout--checkout">
+            <form class="og-area og-area--main checkout-form">
+              <p class="demo-label">Contact and delivery</p>
+              <h3>Where should it go?</h3>
+              <label>Email<input type="email" value="you@example.com" /></label>
+              <label>Address<input type="text" value="24 Grid Avenue" /></label>
+            </form>
+            <aside class="og-area og-area--sidebar checkout-summary">
+              <p class="demo-label">Order summary</p>
+              <div><span>Traverse daypack</span><strong>$89</strong></div>
+              <div><span>Delivery</span><strong>Free</strong></div>
+              <div class="checkout-total"><span>Total</span><strong>$89</strong></div>
+            </aside>
+            <div class="og-area og-area--purchase checkout-action">
+              <button class="site-button site-button--primary" type="button">Place order</button>
+              <small>Secure checkout</small>
+            </div>
+          </section>
+          <CodeSample slot="code" code={`<section class="og-layout og-layout--checkout">
+  <form class="og-area og-area--main">Checkout details</form>
+  <aside class="og-area og-area--sidebar">Order summary</aside>
+  <div class="og-area og-area--purchase">Place order</div>
+</section>`} />
+        </ShowcaseCard>
+
+        <ShowcaseCard
+          id="pricing"
+          eyebrow="07 / Commerce"
+          title="Pricing tiers"
+          description="Highlight the recommended tier full-width at 768px above two secondary plans, then align all three side-by-side at 1200px."
+          preview
+        >
+          <section class="layout-demo pricing-demo og-layout og-layout--pricing">
+            <header class="og-area og-area--header dashboard-bar">
+              <strong>Simple plans</strong>
+              <span>Monthly · Annual</span>
+            </header>
+            <article class="og-area og-area--left demo-region">
+              <p class="demo-label">.og-area--left</p>
+              <h3>Starter</h3>
+              <p>$0 · Solo projects</p>
+            </article>
+            <article class="og-area og-area--main demo-region demo-region--acid">
+              <p class="demo-label">.og-area--main (Recommended)</p>
+              <h3>Pro · $24</h3>
+              <p>Shared recipes, team tokens, priority support.</p>
+            </article>
+            <article class="og-area og-area--right demo-region">
+              <p class="demo-label">.og-area--right</p>
+              <h3>Scale</h3>
+              <p>$79 · Multi-brand</p>
+            </article>
+            <footer class="og-area og-area--footer comparison-result">
+              <strong>Enterprise:</strong> custom SLA and private Sass registry.
+            </footer>
+          </section>
+          <CodeSample slot="code" code={`<section class="og-layout og-layout--pricing">
+  <header class="og-area og-area--header">Plans</header>
+  <article class="og-area og-area--left">Starter</article>
+  <article class="og-area og-area--main">Pro (Featured)</article>
+  <article class="og-area og-area--right">Scale</article>
+  <footer class="og-area og-area--footer">Enterprise CTA</footer>
+</section>`} />
+        </ShowcaseCard>
+      </div>
+    </section>
+
+    <!-- Category 3: Dashboards & Workspaces -->
+    <section class="category-band og-area" id="cat-dashboard" aria-labelledby="cat-dashboard-title">
+      <div class="category-band__header og-layout og-layout--split">
+        <div class="og-area og-area--left">
+          <p class="eyebrow">Category 03 / Dashboards &amp; Workspaces</p>
+          <h2 id="cat-dashboard-title">Metrics, lists, and inspector panels.</h2>
+        </div>
+        <p class="og-area og-area--right">Structured multi-panel work surfaces that expand cleanly from two columns at 768px to three at 1200px.</p>
+      </div>
+      <div class="category-band__list og-grid">
+        <ShowcaseCard
+          id="dashboard"
+          eyebrow="08 / Dashboard"
+          title="Dashboard"
+          description="A header, persistent navigation, flexible workspace, and footer share one named template."
+          preview
+        >
+          <div class="layout-demo dashboard-demo og-layout og-layout--dashboard" aria-label="Dashboard layout example">
+            <header class="og-area og-area--header dashboard-bar">
+              <strong>Northstar</strong>
+              <span>Last 30 days</span>
+            </header>
+            <nav class="og-area og-area--sidebar dashboard-side" aria-label="Dashboard navigation">
+              <p class="demo-label">Workspace</p>
+              <span>Overview</span><span>Reports</span><span>Team</span>
+            </nav>
+            <div class="og-area og-area--main metrics-grid og-grid">
+              <div><small>Revenue</small><strong>$42.8k</strong></div>
+              <div><small>Sessions</small><strong>18,240</strong></div>
+              <div class="chart" aria-label="Rising activity chart">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <footer class="og-area og-area--footer dashboard-footer">Synced just now</footer>
+          </div>
+          <CodeSample slot="code" code={`<div class="og-layout og-layout--dashboard">
   <header class="og-area og-area--header">Header</header>
   <nav class="og-area og-area--sidebar">Navigation</nav>
   <main class="og-area og-area--main">Metrics</main>
   <footer class="og-area og-area--footer">Status</footer>
 </div>`} />
-    </ShowcaseCard>
+        </ShowcaseCard>
 
-    <ShowcaseCard
-      id="hero"
-      eyebrow="04 / Composition"
-      title="Hero and canvas"
-      description="Keep accessible copy beside independent visual media, with an optional overlay area for scene controls or captions."
-      preview
-    >
-      <section class="layout-demo hero-demo og-layout og-layout--hero">
-        <div class="og-area og-area--main hero-demo__copy">
-          <p class="demo-label">.og-area--main</p>
-          <h3>A canvas-ready stage.</h3>
-          <p>HTML stays readable while a canvas, video, or Three.js scene fills the neighboring track.</p>
+        <ShowcaseCard
+          id="master-detail"
+          eyebrow="09 / Dashboard"
+          title="Master/detail"
+          description="Keep a list, selected workspace, and inspector distinct. At 1200px the inspector promotes into a third track."
+          preview
+        >
+          <section class="layout-demo master-demo og-layout og-layout--master-detail">
+            <nav class="og-area og-area--sidebar master-list" aria-label="Project list">
+              <span>Projects</span>
+              <a href="#master-detail" aria-current="page">Atlas</a>
+              <a href="#master-detail">Beacon</a>
+              <a href="#master-detail">Cascade</a>
+            </nav>
+            <section class="og-area og-area--main master-workspace" aria-label="Selected project">
+              <p class="demo-label">Selected project</p>
+              <h3>Atlas release</h3>
+              <div class="master-rows og-grid"><span></span><span></span><span></span></div>
+            </section>
+            <aside class="og-area og-area--toolbar master-inspector">
+              <p class="demo-label">Inspector</p>
+              <dl><div><dt>Status</dt><dd>On track</dd></div><div><dt>Owner</dt><dd>Team 04</dd></div></dl>
+            </aside>
+          </section>
+          <CodeSample slot="code" code={`<section class="og-layout og-layout--master-detail">
+  <nav class="og-area og-area--sidebar">Items</nav>
+  <main class="og-area og-area--main">Selection</main>
+  <aside class="og-area og-area--toolbar">Inspector</aside>
+</section>`} />
+        </ShowcaseCard>
+      </div>
+    </section>
+
+    <!-- Category 4: Media & Showcase -->
+    <section class="category-band og-area" id="cat-media" aria-labelledby="cat-media-title">
+      <div class="category-band__header og-layout og-layout--split">
+        <div class="og-area og-area--left">
+          <p class="eyebrow">Category 04 / Media &amp; Showcase</p>
+          <h2 id="cat-media-title">Canvas stages, auto-fit galleries, and bento grids.</h2>
         </div>
-        <canvas
-          class="og-area og-area--media hero-demo__canvas"
-          width="900"
-          height="500"
-          aria-label="Abstract orbital scene drawn on canvas"
-        ></canvas>
-        <p class="og-area og-area--overlay hero-demo__overlay">Stable semantic hooks. No JavaScript dependency.</p>
-      </section>
-      <CodeSample slot="code" code={`<section class="og-layout og-layout--hero">
+        <p class="og-area og-area--right">Pair accessible HTML with canvas, video, imagery, and asymmetric showcase cards.</p>
+      </div>
+      <div class="category-band__list og-grid">
+        <ShowcaseCard
+          id="hero"
+          eyebrow="10 / Media"
+          title="Hero and canvas"
+          description="Keep accessible copy beside independent visual media, with an optional overlay area for scene controls or captions."
+          preview
+        >
+          <section class="layout-demo hero-demo og-layout og-layout--hero">
+            <div class="og-area og-area--main hero-demo__copy">
+              <p class="demo-label">.og-area--main</p>
+              <h3>A canvas-ready stage.</h3>
+              <p>HTML stays readable while a canvas, video, or Three.js scene fills the neighboring track.</p>
+            </div>
+            <canvas
+              class="og-area og-area--media hero-demo__canvas"
+              width="900"
+              height="500"
+              aria-label="Abstract orbital scene drawn on canvas"
+            ></canvas>
+            <p class="og-area og-area--overlay hero-demo__overlay">Stable semantic hooks. No JavaScript dependency.</p>
+          </section>
+          <CodeSample slot="code" code={`<section class="og-layout og-layout--hero">
   <div class="og-area og-area--main">Copy</div>
   <canvas class="og-area og-area--media"></canvas>
   <p class="og-area og-area--overlay">Caption</p>
 </section>`} />
-    </ShowcaseCard>
+        </ShowcaseCard>
 
-    <ShowcaseCard
-      id="product"
-      eyebrow="05 / Composition"
-      title="Product"
-      description="Media, details, and purchase decisions become distinct regions that can become a full page or a compact card."
-      preview
-    >
-      <section class="layout-demo product-demo og-layout og-layout--product">
-        <div class="og-area og-area--media product-demo__media" role="img" aria-label="Geometric lime backpack placeholder">
-          <div class="pack"><span></span></div>
-        </div>
-        <div class="og-area og-area--details product-demo__details">
-          <p class="demo-label">Field collection 06</p>
-          <h3>Traverse daypack</h3>
-          <p>Weatherproof shell, 18-liter capacity, and a responsive structure that works from card to checkout.</p>
-        </div>
-        <div class="og-area og-area--purchase product-demo__purchase">
-          <strong>$89</strong>
-          <button class="site-button site-button--primary" type="button">Add to pack</button>
-        </div>
-      </section>
-      <CodeSample slot="code" code={`<section class="og-layout og-layout--product">
-  <img class="og-area og-area--media" alt="" />
-  <div class="og-area og-area--details">Details</div>
-  <div class="og-area og-area--purchase">Purchase</div>
-</section>`} />
-    </ShowcaseCard>
-
-    <ShowcaseCard
-      id="gallery"
-      eyebrow="06 / Composition"
-      title="Responsive gallery"
-      description="Auto-fit tracks choose their own count. Minimum track size and dense placement are available as custom properties."
-      preview
-    >
-      <div class="layout-demo gallery-demo og-layout og-layout--gallery" aria-label="Responsive gallery example">
-        <figure class="og-area"><span>01</span></figure>
-        <figure class="og-area"><span>02</span></figure>
-        <figure class="og-area"><span>03</span></figure>
-        <figure class="og-area"><span>04</span></figure>
-        <figure class="og-area"><span>05</span></figure>
-        <figure class="og-area"><span>06</span></figure>
-      </div>
-      <CodeSample slot="code" code={`<div class="og-layout og-layout--gallery gallery">
+        <ShowcaseCard
+          id="gallery"
+          eyebrow="11 / Media"
+          title="Responsive gallery"
+          description="Auto-fit tracks choose their own count. Minimum track size and dense placement are available as custom properties."
+          preview
+        >
+          <div class="layout-demo gallery-demo og-layout og-layout--gallery" aria-label="Responsive gallery example">
+            <figure class="og-area"><span>01</span></figure>
+            <figure class="og-area"><span>02</span></figure>
+            <figure class="og-area"><span>03</span></figure>
+            <figure class="og-area"><span>04</span></figure>
+            <figure class="og-area"><span>05</span></figure>
+            <figure class="og-area"><span>06</span></figure>
+          </div>
+          <CodeSample slot="code" code={`<div class="og-layout og-layout--gallery gallery">
   <figure class="og-area">One</figure>
   <figure class="og-area">Two</figure>
 </div>
@@ -282,172 +514,201 @@ const matrixRows = [
   --og-min-track: 10rem;
   --og-density: dense;
 }`} />
-    </ShowcaseCard>
+        </ShowcaseCard>
 
-    <ShowcaseCard
-      id="shell"
-      eyebrow="07 / Composition"
-      title="Application shell"
-      description="Brand navigation, toolbar, main workspace, and status form a full-height responsive application frame."
-      preview
-    >
-      <div class="layout-demo shell-demo og-layout og-layout--shell" aria-label="Application shell layout example">
-        <nav class="og-area og-area--navigation shell-nav" aria-label="Application navigation">
-          <strong>Orbit</strong>
-          <span>Project / Atlas</span>
-        </nav>
-        <div class="og-area og-area--toolbar shell-toolbar">
-          <span>Files</span><span>Activity</span><span>Settings</span>
-        </div>
-        <section class="og-area og-area--main shell-main" aria-label="Application workspace">
-          <p class="demo-label">Application workspace</p>
-          <div class="shell-cards"><div></div><div></div><div></div></div>
-        </section>
-        <footer class="og-area og-area--status shell-status">Connected · 3 collaborators</footer>
+        <ShowcaseCard
+          id="bento"
+          eyebrow="12 / Media"
+          title="Bento showcase"
+          description="A 2×2 showcase at 768px that expands into an asymmetric 3-column bento composition at 1200px."
+          preview
+        >
+          <section class="layout-demo bento-demo og-layout og-layout--bento">
+            <article class="og-area og-area--main demo-region demo-region--acid">
+              <p class="demo-label">.og-area--main</p>
+              <h3>Headline story</h3>
+              <p>Spans both rows on the left at 1200px+.</p>
+            </article>
+            <div class="og-area og-area--media demo-region bento-media">
+              <p class="demo-label">.og-area--media</p>
+              <strong>Visual</strong>
+            </div>
+            <div class="og-area og-area--details demo-region">
+              <p class="demo-label">.og-area--details</p>
+              <h3>Specs</h3>
+              <p>Spans the right column at 1200px+.</p>
+            </div>
+            <div class="og-area og-area--overlay demo-region demo-region--coral">
+              <p class="demo-label">.og-area--overlay</p>
+              <strong>Metric +94%</strong>
+            </div>
+          </section>
+          <CodeSample slot="code" code={`<section class="og-layout og-layout--bento">
+  <article class="og-area og-area--main">Featured</article>
+  <div class="og-area og-area--media">Media</div>
+  <div class="og-area og-area--details">Details</div>
+  <div class="og-area og-area--overlay">Highlight</div>
+</section>`} />
+        </ShowcaseCard>
       </div>
-      <CodeSample slot="code" code={`<div class="og-layout og-layout--shell">
+    </section>
+
+    <!-- Category 5: Applications & Documentation -->
+    <section class="category-band og-area" id="cat-application" aria-labelledby="cat-application-title">
+      <div class="category-band__header og-layout og-layout--split">
+        <div class="og-area og-area--left">
+          <p class="eyebrow">Category 05 / Applications &amp; Documentation</p>
+          <h2 id="cat-application-title">App frames, docs, holy grail, and settings.</h2>
+        </div>
+        <p class="og-area og-area--right">Persistent navigation, toolbars, outlines, and settings panels with predictable landmark order.</p>
+      </div>
+      <div class="category-band__list og-grid">
+        <ShowcaseCard
+          id="shell"
+          eyebrow="13 / Application"
+          title="Application shell"
+          description="Brand navigation, toolbar, main workspace, and status form a full-height responsive application frame."
+          preview
+        >
+          <div class="layout-demo shell-demo og-layout og-layout--shell" aria-label="Application shell layout example">
+            <nav class="og-area og-area--navigation shell-nav" aria-label="Application navigation">
+              <strong>Orbit</strong>
+              <span>Project / Atlas</span>
+            </nav>
+            <div class="og-area og-area--toolbar shell-toolbar">
+              <span>Files</span><span>Activity</span><span>Settings</span>
+            </div>
+            <section class="og-area og-area--main shell-main" aria-label="Application workspace">
+              <p class="demo-label">Application workspace</p>
+              <div class="shell-cards og-grid"><div></div><div></div><div></div></div>
+            </section>
+            <footer class="og-area og-area--status shell-status">Connected · 3 collaborators</footer>
+          </div>
+          <CodeSample slot="code" code={`<div class="og-layout og-layout--shell">
   <nav class="og-area og-area--navigation">Brand</nav>
   <div class="og-area og-area--toolbar">Tools</div>
   <main class="og-area og-area--main">Workspace</main>
   <div class="og-area og-area--status">Status</div>
 </div>`} />
-    </ShowcaseCard>
+        </ShowcaseCard>
 
-    <ShowcaseCard
-      id="comparison"
-      eyebrow="08 / Composition"
-      title="Comparison"
-      description="Evaluate two alternatives with a shared conclusion while retaining a useful stacked reading order."
-      preview
-    >
-      <section class="layout-demo comparison-demo og-layout og-layout--comparison">
-        <article class="og-area og-area--left comparison-option">
-          <p class="demo-label">Option A</p>
-          <h3>Build the tracks.</h3>
-          <p>Maximum control, but every project owns the responsive coordinates.</p>
-        </article>
-        <article class="og-area og-area--right comparison-option">
-          <p class="demo-label">Option B</p>
-          <h3>Use a contract.</h3>
-          <p>The page names its relationships and only projects the differences.</p>
-        </article>
-        <footer class="og-area og-area--footer comparison-result">
-          <strong>Decision:</strong> choose a semantic recipe when the layout pattern has meaning beyond its current page.
-        </footer>
-      </section>
-      <CodeSample slot="code" code={`<section class="og-layout og-layout--comparison">
-  <article class="og-area og-area--left">Option A</article>
-  <article class="og-area og-area--right">Option B</article>
-  <footer class="og-area og-area--footer">Conclusion</footer>
-</section>`} />
-    </ShowcaseCard>
-
-    <ShowcaseCard
-      id="master-detail"
-      eyebrow="09 / Composition"
-      title="Master/detail"
-      description="Keep a list, selected workspace, and inspector distinct. At wide widths the inspector becomes a third track."
-      preview
-    >
-      <section class="layout-demo master-demo og-layout og-layout--master-detail">
-        <nav class="og-area og-area--sidebar master-list" aria-label="Project list">
-          <span>Projects</span>
-          <a href="#master-detail" aria-current="page">Atlas</a>
-          <a href="#master-detail">Beacon</a>
-          <a href="#master-detail">Cascade</a>
-        </nav>
-        <section class="og-area og-area--main master-workspace" aria-label="Selected project">
-          <p class="demo-label">Selected project</p>
-          <h3>Atlas release</h3>
-          <div class="master-rows"><span></span><span></span><span></span></div>
-        </section>
-        <aside class="og-area og-area--toolbar master-inspector">
-          <p class="demo-label">Inspector</p>
-          <dl><div><dt>Status</dt><dd>On track</dd></div><div><dt>Owner</dt><dd>Team 04</dd></div></dl>
-        </aside>
-      </section>
-      <CodeSample slot="code" code={`<section class="og-layout og-layout--master-detail">
-  <nav class="og-area og-area--sidebar">Items</nav>
-  <main class="og-area og-area--main">Selection</main>
-  <aside class="og-area og-area--toolbar">Inspector</aside>
-</section>`} />
-    </ShowcaseCard>
-
-    <ShowcaseCard
-      id="docs"
-      eyebrow="10 / Composition"
-      title="Documentation"
-      description="A local table of contents, readable article, and on-page outline remain separate landmarks at every width."
-      preview
-    >
-      <section class="layout-demo docs-demo og-layout og-layout--docs">
-        <nav class="og-area og-area--navigation docs-nav" aria-label="Documentation sections">
-          <span>Guide</span>
-          <a href="#docs" aria-current="page">Layout contract</a>
-          <a href="#docs">Custom properties</a>
-          <a href="#docs">Migration</a>
-        </nav>
-        <article class="og-area og-area--main docs-article">
-          <p class="demo-label">Reference</p>
-          <h3>Use the bounded API.</h3>
-          <p>Recipes own relationships. A project owns content, semantics, tracks, and application behavior.</p>
-          <p>The same source order remains useful when sidebars disappear into a stacked mobile view.</p>
-        </article>
-        <aside class="og-area og-area--sidebar docs-outline">
-          <strong>On this page</strong>
-          <a href="#docs">Anatomy</a>
-          <a href="#docs">Breakpoints</a>
-          <a href="#docs">Nesting</a>
-        </aside>
-      </section>
-      <CodeSample slot="code" code={`<main class="og-layout og-layout--docs">
+        <ShowcaseCard
+          id="docs"
+          eyebrow="14 / Application"
+          title="Documentation"
+          description="A local table of contents, readable article, and on-page outline remain separate landmarks at every width."
+          preview
+        >
+          <section class="layout-demo docs-demo og-layout og-layout--docs">
+            <nav class="og-area og-area--navigation docs-nav" aria-label="Documentation sections">
+              <span>Guide</span>
+              <a href="#docs" aria-current="page">Layout contract</a>
+              <a href="#docs">Custom properties</a>
+              <a href="#docs">Primitives</a>
+            </nav>
+            <article class="og-area og-area--main docs-article">
+              <p class="demo-label">Reference</p>
+              <h3>Use the bounded API.</h3>
+              <p>Recipes own relationships. A project owns content, semantics, tracks, and application behavior.</p>
+              <p>The same source order remains useful when sidebars disappear into a stacked mobile view.</p>
+            </article>
+            <aside class="og-area og-area--sidebar docs-outline">
+              <strong>On this page</strong>
+              <a href="#docs">Anatomy</a>
+              <a href="#docs">Breakpoints</a>
+              <a href="#docs">Nesting</a>
+            </aside>
+          </section>
+          <CodeSample slot="code" code={`<main class="og-layout og-layout--docs">
   <nav class="og-area og-area--navigation">Sections</nav>
   <article class="og-area og-area--main">Document</article>
   <aside class="og-area og-area--sidebar">On this page</aside>
 </main>`} />
-    </ShowcaseCard>
+        </ShowcaseCard>
 
-    <ShowcaseCard
-      id="checkout"
-      eyebrow="11 / Composition"
-      title="Checkout"
-      description="Keep the form first in source order, then summarize the order and place the final purchase action beside it."
-      preview
-    >
-      <section class="layout-demo checkout-demo og-layout og-layout--checkout">
-        <form class="og-area og-area--main checkout-form">
-          <p class="demo-label">Contact and delivery</p>
-          <h3>Where should it go?</h3>
-          <label>Email<input type="email" value="you@example.com" /></label>
-          <label>Address<input type="text" value="24 Grid Avenue" /></label>
-        </form>
-        <aside class="og-area og-area--sidebar checkout-summary">
-          <p class="demo-label">Order summary</p>
-          <div><span>Traverse daypack</span><strong>$89</strong></div>
-          <div><span>Delivery</span><strong>Free</strong></div>
-          <div class="checkout-total"><span>Total</span><strong>$89</strong></div>
-        </aside>
-        <div class="og-area og-area--purchase checkout-action">
-          <button class="site-button site-button--primary" type="button">Place order</button>
-          <small>Secure checkout</small>
-        </div>
-      </section>
-      <CodeSample slot="code" code={`<section class="og-layout og-layout--checkout">
-  <form class="og-area og-area--main">Checkout details</form>
-  <aside class="og-area og-area--sidebar">Order summary</aside>
-  <div class="og-area og-area--purchase">Place order</div>
+        <ShowcaseCard
+          id="holy-grail"
+          eyebrow="15 / Application"
+          title="Holy grail"
+          description="Classic 5-region page shell where main follows header in source order, shifts beside nav at 768px, and opens 3 columns at 1200px."
+          preview
+        >
+          <section class="layout-demo holy-demo og-layout og-layout--holy-grail">
+            <header class="og-area og-area--header dashboard-bar">
+              <strong>.og-area--header</strong>
+              <span>Top bar</span>
+            </header>
+            <section class="og-area og-area--main demo-region demo-region--feature" aria-label="Primary content">
+              <p class="demo-label">.og-area--main (first after header in DOM)</p>
+              <h3>Main workspace</h3>
+            </section>
+            <nav class="og-area og-area--navigation demo-region demo-region--acid" aria-label="Holy grail navigation">
+              <p class="demo-label">.og-area--navigation</p>
+              <span>Left rail</span>
+            </nav>
+            <aside class="og-area og-area--sidebar demo-region demo-region--coral">
+              <p class="demo-label">.og-area--sidebar</p>
+              <span>Right rail</span>
+            </aside>
+            <footer class="og-area og-area--footer dashboard-footer">.og-area--footer</footer>
+          </section>
+          <CodeSample slot="code" code={`<div class="og-layout og-layout--holy-grail">
+  <header class="og-area og-area--header">Header</header>
+  <main class="og-area og-area--main">Main content</main>
+  <nav class="og-area og-area--navigation">Nav</nav>
+  <aside class="og-area og-area--sidebar">Sidebar</aside>
+  <footer class="og-area og-area--footer">Footer</footer>
+</div>`} />
+        </ShowcaseCard>
+
+        <ShowcaseCard
+          id="settings"
+          eyebrow="16 / Application"
+          title="Settings"
+          description="Header, vertical section navigation, preferences body, and a sticky-ready save footer aligned beneath main at 1200px."
+          preview
+        >
+          <section class="layout-demo settings-demo og-layout og-layout--settings">
+            <header class="og-area og-area--header dashboard-bar">
+              <strong>Account settings</strong>
+              <span>Profile · Security</span>
+            </header>
+            <nav class="og-area og-area--navigation master-list" aria-label="Settings sections">
+              <span>Sections</span>
+              <a href="#settings" aria-current="page">General</a>
+              <a href="#settings">Notifications</a>
+              <a href="#settings">API keys</a>
+            </nav>
+            <div class="og-area og-area--main checkout-form">
+              <p class="demo-label">.og-area--main</p>
+              <h3>Workspace identity</h3>
+              <label>Workspace name<input type="text" value="Outgrid Studio" /></label>
+            </div>
+            <footer class="og-area og-area--footer settings-footer">
+              <span>Unsaved changes</span>
+              <button class="site-button site-button--primary" type="button">Save settings</button>
+            </footer>
+          </section>
+          <CodeSample slot="code" code={`<section class="og-layout og-layout--settings">
+  <header class="og-area og-area--header">Settings</header>
+  <nav class="og-area og-area--navigation">Sections</nav>
+  <div class="og-area og-area--main">Form fields</div>
+  <footer class="og-area og-area--footer">Save action</footer>
 </section>`} />
-    </ShowcaseCard>
+        </ShowcaseCard>
+      </div>
+    </section>
 
+    <!-- Core Primitives -->
     <ShowcaseCard
       id="primitives"
       eyebrow="Core primitives"
-      title="Auto grids, subgrid, area alignment, and legacy blog"
-      description="Generic grids (.og-grid, --auto-fit, --auto-fill, --dense), .og-subgrid, self-alignment helpers (.og-area--start, --center, --end), the .og-area--content alias, and legacy .blog compatibility."
+      title="Auto grids, subgrid, and area alignment"
+      description="Generic grids (.og-grid, --auto-fit, --auto-fill, --dense), .og-subgrid, self-alignment helpers (.og-area--start, --center, --end), and the .og-area--content alias."
       preview
     >
-      <div class="primitive-split">
-        <div class="primitive-card">
+      <div class="primitive-split og-layout og-layout--split">
+        <div class="primitive-card og-area og-area--left">
           <p class="demo-label">.og-grid--auto-fit vs .og-grid--auto-fill</p>
           <div class="og-grid og-grid--auto-fit og-grid--dense primitive-grid">
             <div class="og-area demo-region demo-region--acid">auto-fit A</div>
@@ -458,18 +719,7 @@ const matrixRows = [
             <div class="og-area demo-region">auto-fill B (keeps empty tracks)</div>
           </div>
         </div>
-        <div class="primitive-card">
-          <p class="demo-label">Compatibility .blog aliases</p>
-          <div class="blog legacy-blog">
-            <article class="blog-content demo-region">.blog-content</article>
-            <aside class="blog-aside-left demo-region">.blog-aside-left</aside>
-            <aside class="blog-aside-right demo-region">.blog-aside-right</aside>
-          </div>
-        </div>
-      </div>
-
-      <div class="primitive-split primitive-split--spaced">
-        <div class="primitive-card">
+        <div class="primitive-card og-area og-area--right">
           <p class="demo-label">.og-subgrid row alignment</p>
           <div class="og-grid subgrid-demo">
             <article class="og-subgrid subgrid-card">
@@ -484,13 +734,19 @@ const matrixRows = [
             </article>
           </div>
         </div>
-        <div class="primitive-card">
-          <p class="demo-label">.og-area--start / --center / --end &amp; --content</p>
+      </div>
+
+      <div class="primitive-split primitive-split--spaced og-layout og-layout--split">
+        <div class="primitive-card og-area og-area--left">
+          <p class="demo-label">.og-area--start / --center / --end</p>
           <div class="og-grid align-demo">
             <div class="og-area og-area--start demo-region demo-region--acid">.og-area--start</div>
             <div class="og-area og-area--center demo-region demo-region--coral">.og-area--center</div>
             <div class="og-area og-area--end demo-region">.og-area--end</div>
           </div>
+        </div>
+        <div class="primitive-card og-area og-area--right">
+          <p class="demo-label">.og-area--content alias</p>
           <div class="og-layout og-layout--split content-alias-demo">
             <div class="og-area og-area--content demo-region demo-region--acid">.og-area--content (aliases --main)</div>
             <div class="og-area og-area--right demo-region">.og-area--right</div>
@@ -500,14 +756,12 @@ const matrixRows = [
       <CodeSample slot="code" code={`<div class="og-grid og-grid--auto-fill">...</div>
 <div class="og-grid og-grid--auto-fit og-grid--dense">...</div>
 
-<!-- Subgrid card tracks -->
 <section class="og-grid" style="--og-columns: repeat(2, minmax(0, 1fr))">
   <article class="og-subgrid" style="grid-row: span 3">
     <h3>Title</h3><p>Body</p><footer>Action</footer>
   </article>
 </section>
 
-<!-- Area self-alignment & --content alias -->
 <div class="og-area og-area--start">Top</div>
 <div class="og-area og-area--center">Middle</div>
 <div class="og-area og-area--end">Bottom</div>
@@ -557,17 +811,20 @@ const matrixRows = [
 </style>`} />
     </ShowcaseCard>
 
-    <section class="showcase-card" id="matrix" aria-labelledby="matrix-title">
-      <header class="showcase-card__header">
-        <p class="eyebrow">Reference matrix</p>
-        <h2 id="matrix-title">Recipes &amp; accepted regions</h2>
-        <p class="showcase-card__description">Every stable recipe, the .og-area--* regions it arranges, and how it adapts across breakpoints.</p>
+    <section class="showcase-card og-area" id="matrix" aria-labelledby="matrix-title">
+      <header class="showcase-card__header og-layout og-layout--split">
+        <div class="og-area og-area--left">
+          <p class="eyebrow">Reference matrix</p>
+          <h2 id="matrix-title">All 16 recipes &amp; accepted regions</h2>
+        </div>
+        <p class="showcase-card__description og-area og-area--right">Organized by category: the regions each recipe arranges and how it adapts across breakpoints.</p>
       </header>
       <div class="showcase-card__demo">
         <div class="matrix-scroll">
           <table class="api-matrix">
             <thead>
               <tr>
+                <th>Category</th>
                 <th>Recipe</th>
                 <th>Regions (<code>.og-area--*</code>)</th>
                 <th>&lt; 768px</th>
@@ -576,8 +833,9 @@ const matrixRows = [
               </tr>
             </thead>
             <tbody>
-              {matrixRows.map(([recipe, regionsList, sm, md, lg]) => (
+              {matrixRows.map(([cat, recipe, regionsList, sm, md, lg]) => (
                 <tr>
+                  <td><strong>{cat}</strong></td>
                   <td><code>{recipe}</code></td>
                   <td>{regionsList}</td>
                   <td>{sm}</td>
@@ -594,6 +852,41 @@ const matrixRows = [
 </SiteLayout>
 
 <style>
+  .category-band {
+    padding-top: 1.5rem;
+  }
+
+  .category-band + .category-band {
+    margin-top: 1.5rem;
+  }
+
+  .category-band__header {
+    --og-columns-md: minmax(0, 1fr) minmax(16rem, 0.75fr);
+    --og-gap: 1rem 2rem;
+
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--ink);
+    align-items: end;
+  }
+
+  .category-band__header h2 {
+    margin-top: 0.5rem;
+    font-size: clamp(1.5rem, 3.2vw, 2.35rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.06;
+  }
+
+  .category-band__header p:not(.eyebrow) {
+    color: var(--muted);
+  }
+
+  .category-band__list {
+    --og-columns: minmax(0, 1fr);
+    --og-gap: 1.5rem;
+  }
+
   .layout-demo {
     --og-gap: 0.75rem;
 
@@ -617,12 +910,12 @@ const matrixRows = [
   }
 
   .demo-region p:last-child {
-    margin-top: 1rem;
+    margin-top: 0.8rem;
     color: var(--muted);
   }
 
   .demo-region--feature {
-    min-height: 15rem;
+    min-height: 12rem;
     background: var(--panel);
   }
 
@@ -639,9 +932,11 @@ const matrixRows = [
   }
 
   .split-art {
-    display: grid;
+    --og-columns: repeat(3, 1fr);
+    --og-gap: 0;
+
     min-height: 16rem;
-    grid-template-columns: repeat(3, 1fr);
+    padding: 0;
     background: var(--blue);
   }
 
@@ -691,10 +986,10 @@ const matrixRows = [
   }
 
   .metrics-grid {
-    display: grid;
+    --og-columns: repeat(2, minmax(0, 1fr));
+    --og-gap: 0.75rem;
+
     align-items: stretch;
-    gap: 0.75rem;
-    grid-template-columns: 1fr 1fr;
   }
 
   .metrics-grid > div {
@@ -733,9 +1028,65 @@ const matrixRows = [
   .chart span:nth-child(6) { height: 92%; background: var(--coral); }
 
   .dashboard-footer {
+    padding: 0.85rem 1rem;
     color: var(--muted);
     background: var(--panel);
     font-size: 0.75rem;
+  }
+
+  .feed-demo,
+  .pricing-demo,
+  .bento-demo,
+  .holy-demo,
+  .settings-demo {
+    overflow: hidden;
+    padding: 0.75rem;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+  }
+
+  .feed-demo > header,
+  .pricing-demo > header,
+  .holy-demo > header,
+  .settings-demo > header {
+    padding: 1rem;
+  }
+
+  .feed-stream {
+    --og-columns: 1fr;
+    --og-gap: 0.75rem;
+  }
+
+  .feed-nav,
+  .feed-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.15rem;
+    border: 1px solid var(--ink);
+    background: var(--acid);
+  }
+
+  .feed-aside {
+    background: var(--panel);
+  }
+
+  .bento-media {
+    display: flex;
+    min-height: 11rem;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--blue);
+  }
+
+  .settings-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--ink);
+    background: var(--paper);
   }
 
   .hero-demo {
@@ -788,7 +1139,6 @@ const matrixRows = [
   }
 
   .product-demo__media {
-    display: grid;
     min-height: 22rem;
     place-items: center;
     background:
@@ -908,11 +1258,11 @@ const matrixRows = [
   }
 
   .shell-cards {
-    display: grid;
+    --og-columns: repeat(3, minmax(0, 1fr));
+    --og-gap: 0.75rem;
+
     height: 9rem;
     margin-top: 2rem;
-    gap: 0.75rem;
-    grid-template-columns: repeat(3, 1fr);
   }
 
   .shell-cards div {
@@ -1029,9 +1379,10 @@ const matrixRows = [
   }
 
   .master-rows {
-    display: grid;
+    --og-columns: 1fr;
+    --og-gap: 0.75rem;
+
     margin-top: 2.5rem;
-    gap: 0.75rem;
   }
 
   .master-rows span {
@@ -1160,9 +1511,7 @@ const matrixRows = [
   }
 
   .primitive-split {
-    display: grid;
-    gap: 1rem;
-    grid-template-columns: 1fr 1fr;
+    --og-gap: 1rem;
   }
 
   .primitive-card {
@@ -1170,20 +1519,15 @@ const matrixRows = [
     border: 1px solid var(--line);
   }
 
-  .primitive-grid,
-  .legacy-blog {
-    min-height: 12rem;
+  .primitive-grid {
+    min-height: 7rem;
     margin-top: 1rem;
   }
 
-  .legacy-blog .demo-region {
-    font-family: "SFMono-Regular", Consolas, monospace;
-    font-size: 0.72rem;
-  }
-
   .viewport-lab {
-    margin-top: 2.5rem;
-    padding: clamp(1.25rem, 3vw, 2rem);
+    min-width: 0;
+    margin-top: 2rem;
+    padding: clamp(1rem, 3vw, 2rem);
     border: 1px solid var(--ink);
     background: var(--panel);
     box-shadow: 0.35rem 0.35rem 0 var(--ink);
@@ -1374,7 +1718,18 @@ const matrixRows = [
   }
 
   @media (max-width: 767.98px) {
-    .product-demo__purchase {
+    .viewport-lab__field,
+    .viewport-lab__field select {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .viewport-lab__stage {
+      padding: 0.5rem;
+    }
+
+    .product-demo__purchase,
+    .settings-footer {
       align-items: flex-start;
       flex-direction: column;
       gap: 1rem;
@@ -1392,10 +1747,9 @@ const matrixRows = [
       border-left: 0;
     }
 
-    .primitive-split,
     .subgrid-demo,
     .align-demo {
-      grid-template-columns: 1fr;
+      --og-columns: 1fr;
     }
   }
 </style>
@@ -1461,51 +1815,83 @@ const matrixRows = [
       <div class="og-area og-area--left box acid"><strong>.og-area--left</strong><p>1:1 at 768px, 1.25:1 at 1200px.</p></div>
       <div class="og-area og-area--right box blue"><strong>.og-area--right</strong><p>Visual track</p></div>
     </section>`,
+    comparison: `<section class="og-layout og-layout--comparison">
+      <article class="og-area og-area--left box panel"><strong>Option A</strong></article>
+      <article class="og-area og-area--right box acid"><strong>Option B</strong></article>
+      <footer class="og-area og-area--footer box ink"><strong>.og-area--footer (Conclusion)</strong></footer>
+    </section>`,
+    feed: `<div class="og-layout og-layout--feed">
+      <header class="og-area og-area--header box ink"><strong>.og-area--header</strong></header>
+      <main class="og-area og-area--main box panel"><strong>.og-area--main</strong><p>Stream first after header on mobile.</p></main>
+      <nav class="og-area og-area--navigation box acid"><strong>.og-area--navigation</strong><p>Channels</p></nav>
+      <aside class="og-area og-area--sidebar box coral"><strong>.og-area--sidebar</strong><p>Trends</p></aside>
+    </div>`,
+    product: `<section class="og-layout og-layout--product">
+      <div class="og-area og-area--media box blue"><strong>.og-area--media</strong><p>Gallery / Photo</p></div>
+      <div class="og-area og-area--details box panel"><strong>.og-area--details</strong><p>Specs &amp; summary</p></div>
+      <div class="og-area og-area--purchase box acid"><strong>.og-area--purchase</strong><p>$89 · Add to pack</p></div>
+    </section>`,
+    checkout: `<section class="og-layout og-layout--checkout">
+      <form class="og-area og-area--main box panel"><strong>.og-area--main</strong><p>Contact &amp; address</p></form>
+      <aside class="og-area og-area--sidebar box acid"><strong>.og-area--sidebar</strong><p>Order summary</p></aside>
+      <div class="og-area og-area--purchase box ink"><strong>.og-area--purchase</strong></div>
+    </section>`,
+    pricing: `<section class="og-layout og-layout--pricing">
+      <header class="og-area og-area--header box ink"><strong>.og-area--header</strong></header>
+      <article class="og-area og-area--left box panel"><strong>Starter</strong></article>
+      <article class="og-area og-area--main box acid"><strong>Pro (Featured)</strong></article>
+      <article class="og-area og-area--right box coral"><strong>Scale</strong></article>
+      <footer class="og-area og-area--footer box"><strong>Enterprise footer</strong></footer>
+    </section>`,
     dashboard: `<div class="og-layout og-layout--dashboard">
       <header class="og-area og-area--header box ink"><strong>.og-area--header</strong></header>
       <nav class="og-area og-area--sidebar box acid"><strong>.og-area--sidebar</strong><p>Overview · Reports · Team</p></nav>
       <main class="og-area og-area--main box panel"><strong>.og-area--main</strong><p>Primary dashboard workspace</p></main>
       <footer class="og-area og-area--footer box"><strong>.og-area--footer</strong></footer>
     </div>`,
+    'master-detail': `<section class="og-layout og-layout--master-detail">
+      <nav class="og-area og-area--sidebar box acid"><strong>.og-area--sidebar</strong><p>Items list</p></nav>
+      <main class="og-area og-area--main box panel"><strong>.og-area--main</strong><p>Selection</p></main>
+      <aside class="og-area og-area--toolbar box coral"><strong>.og-area--toolbar</strong><p>Moves to 3rd track at 1200px</p></aside>
+    </section>`,
     hero: `<section class="og-layout og-layout--hero">
       <div class="og-area og-area--main box ink"><strong>.og-area--main</strong><p>Accessible hero copy</p></div>
       <div class="og-area og-area--media box blue"><strong>.og-area--media</strong><p>Canvas / Media</p></div>
       <div class="og-area og-area--overlay box acid"><strong>.og-area--overlay</strong></div>
     </section>`,
-    product: `<section class="og-layout og-layout--product">
-      <div class="og-area og-area--media box blue"><strong>.og-area--media</strong><p>Gallery / Photo</p></div>
-      <div class="og-area og-area--details box panel"><strong>.og-area--details</strong><p>Specs &amp; summary</p></div>
-      <div class="og-area og-area--purchase box acid"><strong>.og-area--purchase</strong><p>$89 · Add to pack</p></div>
-    </section>`,
     gallery: `<div class="og-layout og-layout--gallery" style="--og-min-track: 11rem">
       <div class="og-area box acid">01</div><div class="og-area box coral">02</div>
       <div class="og-area box blue">03</div><div class="og-area box panel">04</div>
     </div>`,
+    bento: `<section class="og-layout og-layout--bento">
+      <article class="og-area og-area--main box acid"><strong>.og-area--main</strong><p>Spans left column at 1200px</p></article>
+      <div class="og-area og-area--media box blue"><strong>.og-area--media</strong></div>
+      <div class="og-area og-area--details box panel"><strong>.og-area--details</strong><p>Spans right column at 1200px</p></div>
+      <div class="og-area og-area--overlay box coral"><strong>.og-area--overlay</strong></div>
+    </section>`,
     shell: `<div class="og-layout og-layout--shell" style="min-height: 22rem">
       <nav class="og-area og-area--navigation box acid"><strong>.og-area--navigation</strong></nav>
       <div class="og-area og-area--toolbar box panel"><strong>.og-area--toolbar</strong></div>
       <main class="og-area og-area--main box blue"><strong>.og-area--main</strong></main>
       <footer class="og-area og-area--status box ink"><strong>.og-area--status</strong></footer>
     </div>`,
-    comparison: `<section class="og-layout og-layout--comparison">
-      <article class="og-area og-area--left box panel"><strong>Option A</strong></article>
-      <article class="og-area og-area--right box acid"><strong>Option B</strong></article>
-      <footer class="og-area og-area--footer box ink"><strong>.og-area--footer (Conclusion)</strong></footer>
-    </section>`,
-    'master-detail': `<section class="og-layout og-layout--master-detail">
-      <nav class="og-area og-area--sidebar box acid"><strong>.og-area--sidebar</strong><p>Items list</p></nav>
-      <main class="og-area og-area--main box panel"><strong>.og-area--main</strong><p>Selection</p></main>
-      <aside class="og-area og-area--toolbar box coral"><strong>.og-area--toolbar</strong><p>Moves to 3rd track at 1200px</p></aside>
-    </section>`,
     docs: `<main class="og-layout og-layout--docs">
       <nav class="og-area og-area--navigation box"><strong>.og-area--navigation</strong></nav>
       <article class="og-area og-area--main box panel"><strong>.og-area--main</strong><p>Documentation body</p></article>
       <aside class="og-area og-area--sidebar box acid"><strong>.og-area--sidebar</strong><p>Outline</p></aside>
     </main>`,
-    checkout: `<section class="og-layout og-layout--checkout">
-      <form class="og-area og-area--main box panel"><strong>.og-area--main</strong><p>Contact &amp; address</p></form>
-      <aside class="og-area og-area--sidebar box acid"><strong>.og-area--sidebar</strong><p>Order summary</p></aside>
-      <div class="og-area og-area--purchase box ink"><strong>.og-area--purchase</strong></div>
+    'holy-grail': `<div class="og-layout og-layout--holy-grail">
+      <header class="og-area og-area--header box ink"><strong>.og-area--header</strong></header>
+      <main class="og-area og-area--main box panel"><strong>.og-area--main</strong><p>Main comes right after header in DOM</p></main>
+      <nav class="og-area og-area--navigation box acid"><strong>.og-area--navigation</strong></nav>
+      <aside class="og-area og-area--sidebar box coral"><strong>.og-area--sidebar</strong></aside>
+      <footer class="og-area og-area--footer box"><strong>.og-area--footer</strong></footer>
+    </div>`,
+    settings: `<section class="og-layout og-layout--settings">
+      <header class="og-area og-area--header box ink"><strong>.og-area--header</strong></header>
+      <nav class="og-area og-area--navigation box acid"><strong>.og-area--navigation</strong></nav>
+      <main class="og-area og-area--main box panel"><strong>.og-area--main</strong><p>Preferences form</p></main>
+      <footer class="og-area og-area--footer box coral"><strong>.og-area--footer (Save)</strong></footer>
     </section>`,
     nested: `<div class="og-layout og-layout--shell" style="min-height: 22rem">
       <nav class="og-area og-area--navigation box acid"><strong>Shell Nav</strong></nav>
@@ -1552,7 +1938,7 @@ const matrixRows = [
     const updateFrameScale = () => {
       const available = Math.max(240, stage.clientWidth - 32);
       const scale = Math.min(1, available / currentWidth);
-      const rawHeight = 360;
+      const rawHeight = 380;
       iframe.style.width = `${currentWidth}px`;
       iframe.style.height = `${rawHeight}px`;
       iframe.style.transform = `scale(${scale})`;

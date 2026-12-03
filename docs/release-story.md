@@ -38,7 +38,7 @@ The framework sells stable relationships:
 - Responsive behavior owned by the recipe
 - Custom properties as the extension boundary
 - No JavaScript runtime or component-library lock-in
-- A compatibility path for existing grids
+- Optional utility layer without legacy 12-column bloat
 
 The moat is the accumulated quality of those recipes and their examples, not the novelty of `display: grid`.
 
@@ -62,7 +62,7 @@ Secondary:
 2. Show one copyable semantic recipe.
 3. Reveal the responsive and source-order contract.
 4. Show the one custom-property change that adapts it.
-5. Offer the migration path to existing Outgrid and coordinate-heavy markup.
+5. Offer a simple raw-grid replacement path on the contract page.
 
 ## Evidence
 

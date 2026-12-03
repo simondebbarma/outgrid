@@ -7,7 +7,7 @@ import '../styles/preview-breakpoints.css';
 interface Props {
   title: string;
   description?: string;
-  active?: 'home' | 'components' | 'layouts' | 'how-it-works' | 'migration';
+  active?: 'home' | 'components' | 'layouts' | 'how-it-works';
 }
 
 const {
@@ -21,7 +21,6 @@ const links = [
   { href: `${base}layouts/`, label: 'Layouts', key: 'layouts' },
   { href: `${base}#install`, label: 'Install' },
   { href: `${base}contract/`, label: 'How it works', key: 'how-it-works' },
-  { href: `${base}migration/`, label: 'Migration', key: 'migration' },
   { href: `${base}components/`, label: 'Utilities', key: 'components' },
 ];
 ---
@@ -59,10 +58,10 @@ const links = [
       <slot />
     </main>
     <footer class="site-footer">
-      <div class="site-footer__inner">
-        <Brand compact />
-        <p>Responsive CSS layouts for pages and interfaces.</p>
-        <p>MIT licensed · Built with Astro</p>
+      <div class="site-footer__inner og-grid">
+        <div class="og-area"><Brand compact /></div>
+        <p class="og-area">Responsive CSS layouts for pages and interfaces.</p>
+        <p class="og-area">MIT licensed · Built with Astro &amp; Outgrid</p>
       </div>
     </footer>
   </body>

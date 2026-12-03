@@ -17,10 +17,12 @@ const breakpoints = [
 ---
 
 <article class="showcase-card" id={id}>
-  <header class="showcase-card__header">
-    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-    <h2>{title}</h2>
-    {description && <p class="showcase-card__description">{description}</p>}
+  <header class="showcase-card__header og-layout og-layout--split">
+    <div class="og-area og-area--left">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h2>{title}</h2>
+    </div>
+    {description && <p class="showcase-card__description og-area og-area--right">{description}</p>}
   </header>
   {preview && (
     <div class="showcase-card__toolbar" data-preview-toolbar>
