@@ -115,12 +115,16 @@ const properties = [
   '--og-columns-md',
   '--og-columns-lg',
   '--og-rows',
+  '--og-rows-md',
+  '--og-rows-lg',
   '--og-template',
   '--og-template-md',
   '--og-template-lg',
   '--og-gap',
+  '--og-auto-flow',
   '--og-min-track',
-  '--og-density',
+  '--og-sticky-top',
+  '--og-ratio',
 ];
 
 test('exports all 50 layout recipes in core and full CSS', () => {
@@ -195,6 +199,8 @@ test('keeps the customization contract', () => {
 
   assert.match(engineScss, /--og-columns-lg[\s\S]*?--og-columns-md[\s\S]*?--_og-cols-lg/);
   assert.ok(engineScss.includes('32rem') && engineScss.includes('48rem'), 'Container breakpoints should use 32rem and 48rem');
+  assert.match(coreCss, /@property --og-columns[\s\S]*?inherits:\s*false/);
+  assert.doesNotMatch(coreCss, /--og-density/, 'core CSS should unify on --og-auto-flow instead of --og-density');
   assert.match(coreCss, /--_og-tpl:\s*"main"\s*"left"\s*"right"/);
   assert.match(coreCss, /--_og-tpl-md:\s*"left main right"/);
 });

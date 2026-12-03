@@ -5,6 +5,19 @@ $og-lg: variables.$break-large !default;
 $og-cq-md: 32rem !default;
 $og-cq-lg: 48rem !default;
 
+@property --og-columns { syntax: "*"; inherits: false; }
+@property --og-columns-md { syntax: "*"; inherits: false; }
+@property --og-columns-lg { syntax: "*"; inherits: false; }
+@property --og-rows { syntax: "*"; inherits: false; }
+@property --og-rows-md { syntax: "*"; inherits: false; }
+@property --og-rows-lg { syntax: "*"; inherits: false; }
+@property --og-template { syntax: "*"; inherits: false; }
+@property --og-template-md { syntax: "*"; inherits: false; }
+@property --og-template-lg { syntax: "*"; inherits: false; }
+@property --og-gap { syntax: "*"; inherits: false; }
+@property --og-auto-flow { syntax: "*"; inherits: false; }
+@property --og-min-track { syntax: "*"; inherits: false; }
+
 @mixin _og-tier-base {
   grid-template-columns: var(--og-columns, var(--_og-cols, 1fr));
   grid-template-rows: var(--og-rows, var(--_og-rows, auto));

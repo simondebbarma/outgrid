@@ -11,9 +11,7 @@
 @include og-recipe(
   gallery,
   $cols: repeat(auto-fit, minmax(min(100%, var(--og-min-track, 15rem)), 1fr))
-) {
-  --og-auto-flow: var(--og-density, row);
-}
+);
 
 @include og-recipe(
   bento,
