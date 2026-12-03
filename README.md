@@ -52,7 +52,7 @@ With Outgrid:
 - **Applications & Documentation:** `.og-layout--shell`, `.og-layout--docs`, `.og-layout--holy-grail`, `.og-layout--settings`
 - **Structural & Composition:** `.og-layout--bar`, `.og-layout--band`, `.og-layout--cards`, `.og-layout--stack`
 
-Every recipe stacks in source order below `768px`, enters its named template at `768px`, and refines wide tracks or three-column templates at `1200px`. Wrap nested widgets in `.og-layout--container` (`container-type: inline-size`) to switch breakpoints by container width instead of viewport width.
+Every recipe stacks in source order below `768px`, enters its named template at `768px`, and refines wide tracks or three-column templates at `1200px`. Wrap nested widgets in `.og-container` (`container-type: inline-size`; also aliased as `.og-layout--container`) to switch breakpoints by container width instead of viewport width.
 
 For full customization rules, see [How Outgrid layouts work](docs/layout-contract.md).
 

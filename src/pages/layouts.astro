@@ -881,7 +881,7 @@ const matrixRows = [
       id="customization"
       eyebrow="Composition & tokens"
       title="Nesting recipes, container queries, & custom properties"
-      description="Every recipe is an ordinary .og-layout, so recipes nest cleanly, tune tracks with --og-* variables, and can opt into container queries with .og-layout--container."
+      description="Every recipe is an ordinary .og-layout, so recipes nest cleanly, tune tracks with --og-* variables, and can opt into container queries with .og-container."
       preview
     >
       <div class="og-layout og-layout--shell og-layout--tight nested-demo">
@@ -903,8 +903,8 @@ const matrixRows = [
       <div class="cq-demo mt-3" id="container-queries">
         <div class="d-flex flex-wrap aic jcsb gg-2 mb-2">
           <div>
-            <p class="demo-label">Opt-in container queries (.og-layout--container)</p>
-            <p class="cq-note">Resize the wrapper below—even on a wide desktop screen, the nested <code>.og-layout--product</code> switches tracks based on its container width.</p>
+            <p class="demo-label">Opt-in container queries (.og-container)</p>
+            <p class="cq-note">Wrap a nested layout in <code>.og-container</code> (also aliased as <code>.og-layout--container</code>) and resize the wrapper below—even on a wide desktop screen, <code>.og-layout--product</code> switches tracks based on its container width.</p>
           </div>
           <div class="d-flex flex-wrap aic gg-1">
             <button class="bp-toggle" type="button" data-cq-width="420" aria-pressed="true">Narrow (420px)</button>
@@ -913,7 +913,7 @@ const matrixRows = [
           </div>
         </div>
         <div class="cq-stage overflow-x-auto">
-          <div class="cq-box og-layout--container" data-cq-box style="width: 420px">
+          <div class="cq-box og-container" data-cq-box style="width: 420px">
             <section class="og-layout og-layout--product og-layout--tight">
               <div class="og-area og-area--media demo-region demo-region--acid">
                 <p class="demo-label">.og-area--media</p>
@@ -921,7 +921,7 @@ const matrixRows = [
               </div>
               <div class="og-area og-area--details demo-region">
                 <p class="demo-label">.og-area--details</p>
-                <p>Responds to parent <code>.og-layout--container</code> width at 768px and 1200px.</p>
+                <p>Responds to parent <code>.og-container</code> width at 768px and 1200px.</p>
               </div>
               <div class="og-area og-area--purchase demo-region demo-region--coral">
                 <p class="demo-label">.og-area--purchase</p>
@@ -933,7 +933,7 @@ const matrixRows = [
       </div>
 
       <CodeSample slot="code" label="HTML + CSS" code={`<!-- Opt-in container queries for sidebars or embedded widgets -->
-<aside class="og-layout--container">
+<aside class="og-container">
   <section class="og-layout og-layout--product">
     <div class="og-area og-area--media">Media</div>
     <div class="og-area og-area--details">Details</div>

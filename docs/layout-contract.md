@@ -8,7 +8,7 @@ Outgrid's primary API is a small set of semantic layout contracts. A contract de
 
 The following are supported public APIs:
 
-- `.og-layout`, `.og-layout--container` (opt-in `container-type: inline-size`), `.og-grid`, and `.og-subgrid` (inside `@supports (grid-template-columns: subgrid)`)
+- `.og-layout`, `.og-container` (opt-in `container-type: inline-size`; also aliased as `.og-layout--container`), `.og-grid`, and `.og-subgrid` (inside `@supports (grid-template-columns: subgrid)`)
 - Editorial & Content: `.og-layout--blog`, `--split`, `--comparison`, `--feed`
 - Commerce & Conversion: `.og-layout--product`, `--checkout`, `--pricing`
 - Dashboards & Workspaces: `.og-layout--dashboard`, `--master-detail`
@@ -64,7 +64,7 @@ The default contract is:
 
 Use `--og-columns-md` and `--og-columns-lg` to replace recipe tracks. `--og-columns-lg` falls back to `--og-columns-md` and then `--og-columns`, so a medium-breakpoint column override stays active at wide viewports unless overridden at 1200px. Use `--og-template-md`, `--og-template-lg`, or `--og-rows-md` only when the project intentionally replaces the documented template or row tracks.
 
-To make nested cards, sidebars, or embedded widgets respond to their parent container width instead of the viewport, wrap them in `.og-layout--container` (`@container og-layout` at `768px` and `1200px`). Existing viewport `@media` rules remain the untouched default.
+To make nested cards, sidebars, or embedded widgets respond to their parent container width instead of the viewport, wrap them in `.og-container` (also aliased as `.og-layout--container`, running `@container og-layout` at `768px` and `1200px`). Existing viewport `@media` rules remain the untouched default.
 
 ## Custom-property boundary
 

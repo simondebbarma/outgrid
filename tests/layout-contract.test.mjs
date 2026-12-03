@@ -156,8 +156,8 @@ test('keeps core and full CSS lean without global reset bloat in core', () => {
   assert.ok(Buffer.byteLength(css) < 75_000, `full CSS grew to ${Buffer.byteLength(css)} bytes`);
   assert.ok(Buffer.byteLength(coreMinCss) > 0 && Buffer.byteLength(coreMinCss) < Buffer.byteLength(coreCss));
   assert.ok(Buffer.byteLength(fullMinCss) > 0 && Buffer.byteLength(fullMinCss) < Buffer.byteLength(css));
-  assert.ok(coreCss.includes('.og-layout--container') && coreCss.includes('@container og-layout'));
-  assert.ok(css.includes('.og-layout--container') && css.includes('@container og-layout'));
+  assert.ok(coreCss.includes('.og-container') && coreCss.includes('.og-layout--container') && coreCss.includes('@container og-layout'));
+  assert.ok(css.includes('.og-container') && css.includes('.og-layout--container') && css.includes('@container og-layout'));
 });
 
 test('compiled stylesheets match Sass sources without drift', () => {
@@ -219,6 +219,7 @@ test('entire showcase site uses Outgrid layouts and grids without custom grid/fl
   const layouts = readFileSync(join(root, 'dist/layouts/index.html'), 'utf8');
   assert.match(layouts, /id="viewport-lab"/);
   assert.match(layouts, /id="container-queries"/);
+  assert.match(layouts, /og-container/);
   assert.match(layouts, /data-preview-toolbar/);
   assert.match(layouts, /data-copy-code/);
 

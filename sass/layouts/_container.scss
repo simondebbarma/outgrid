@@ -1,37 +1,40 @@
 @use "../variables";
 
+$container: ":is(.og-container, .og-layout--container)";
+
 @supports (container-type: inline-size) {
+  .og-container,
   .og-layout--container {
     container-name: og-layout;
     container-type: inline-size;
   }
 
-  .og-layout--container .og-layout {
+  #{$container} .og-layout {
     grid-template-columns: var(--og-columns, 1fr);
     grid-template-rows: var(--og-rows, auto);
     grid-template-areas: var(--og-template, none);
   }
 
-  .og-layout--container .og-grid--cols-2,
-  .og-layout--container .og-grid--cols-3,
-  .og-layout--container .og-grid--cols-4 {
+  #{$container} .og-grid--cols-2,
+  #{$container} .og-grid--cols-3,
+  #{$container} .og-grid--cols-4 {
     grid-template-columns: var(--og-columns, 1fr);
   }
 
   @container og-layout (min-width: #{variables.$break-medium}) {
-    .og-layout--container .og-grid--cols-2 {
+    #{$container} .og-grid--cols-2 {
       grid-template-columns: var(--og-columns-md, repeat(2, minmax(0, 1fr)));
     }
 
-    .og-layout--container .og-grid--cols-3 {
+    #{$container} .og-grid--cols-3 {
       grid-template-columns: var(--og-columns-md, repeat(3, minmax(0, 1fr)));
     }
 
-    .og-layout--container .og-grid--cols-4 {
+    #{$container} .og-grid--cols-4 {
       grid-template-columns: var(--og-columns-md, repeat(4, minmax(0, 1fr)));
     }
 
-    .og-layout--container .og-layout--blog {
+    #{$container} .og-layout--blog {
       grid-template-areas: var(--og-template-md, "left main right");
       grid-template-columns: var(
         --og-columns-md,
@@ -43,7 +46,7 @@
       grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
     }
 
-    .og-layout--container .og-layout--split {
+    #{$container} .og-layout--split {
       grid-template-areas: var(--og-template-md, "left right");
       grid-template-columns: var(
         --og-columns-md,
@@ -52,7 +55,7 @@
       grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
     }
 
-    .og-layout--container .og-layout--dashboard {
+    #{$container} .og-layout--dashboard {
       grid-template-areas: var(--og-template-md, "header header" "sidebar main" "footer footer");
       grid-template-columns: var(
         --og-columns-md,
@@ -61,7 +64,7 @@
       grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
     }
 
-    .og-layout--container .og-layout--hero {
+    #{$container} .og-layout--hero {
       grid-template-areas: var(--og-template-md, "main media" "overlay media");
       grid-template-columns: var(
         --og-columns-md,
@@ -70,7 +73,7 @@
       grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
     }
 
-    .og-layout--container .og-layout--product {
+    #{$container} .og-layout--product {
       grid-template-areas: var(--og-template-md, "media details" "media purchase");
       grid-template-columns: var(
         --og-columns-md,
@@ -79,7 +82,7 @@
       grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
     }
 
-    .og-layout--container .og-layout--shell {
+    #{$container} .og-layout--shell {
       grid-template-areas: var(--og-template-md, "navigation navigation" "toolbar main" "status status");
       grid-template-columns: var(
         --og-columns-md,
@@ -88,7 +91,7 @@
       grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
     }
 
-    .og-layout--container .og-layout--comparison {
+    #{$container} .og-layout--comparison {
       grid-template-areas: var(--og-template-md, "left right" "footer footer");
       grid-template-columns: var(
         --og-columns-md,
@@ -97,7 +100,7 @@
       grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
     }
 
-    .og-layout--container .og-layout--master-detail {
+    #{$container} .og-layout--master-detail {
       grid-template-areas: var(--og-template-md, "sidebar main" "toolbar toolbar");
       grid-template-columns: var(
         --og-columns-md,
@@ -106,7 +109,7 @@
       grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
     }
 
-    .og-layout--container .og-layout--docs {
+    #{$container} .og-layout--docs {
       grid-template-areas: var(--og-template-md, "navigation main sidebar");
       grid-template-columns: var(
         --og-columns-md,
@@ -118,7 +121,7 @@
       grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
     }
 
-    .og-layout--container .og-layout--checkout {
+    #{$container} .og-layout--checkout {
       grid-template-areas: var(--og-template-md, "main sidebar" "main purchase");
       grid-template-columns: var(
         --og-columns-md,
@@ -127,7 +130,7 @@
       grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
     }
 
-    .og-layout--container .og-layout--holy-grail {
+    #{$container} .og-layout--holy-grail {
       grid-template-areas: var(--og-template-md, "header header" "navigation main" "sidebar sidebar" "footer footer");
       grid-template-columns: var(
         --og-columns-md,
@@ -136,7 +139,7 @@
       grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
     }
 
-    .og-layout--container .og-layout--bento {
+    #{$container} .og-layout--bento {
       grid-template-areas: var(--og-template-md, "main media" "details overlay");
       grid-template-columns: var(
         --og-columns-md,
@@ -145,7 +148,7 @@
       grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
     }
 
-    .og-layout--container .og-layout--pricing {
+    #{$container} .og-layout--pricing {
       grid-template-areas: var(--og-template-md, "header header" "main main" "left right" "footer footer");
       grid-template-columns: var(
         --og-columns-md,
@@ -154,7 +157,7 @@
       grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
     }
 
-    .og-layout--container .og-layout--feed {
+    #{$container} .og-layout--feed {
       grid-template-areas: var(--og-template-md, "header header" "navigation main" "navigation sidebar");
       grid-template-columns: var(
         --og-columns-md,
@@ -163,7 +166,7 @@
       grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
     }
 
-    .og-layout--container .og-layout--settings {
+    #{$container} .og-layout--settings {
       grid-template-areas: var(--og-template-md, "header header" "navigation main" "footer footer");
       grid-template-columns: var(
         --og-columns-md,
@@ -172,7 +175,7 @@
       grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
     }
 
-    .og-layout--container .og-layout--bar {
+    #{$container} .og-layout--bar {
       grid-template-areas: var(--og-template-md, "left main right");
       grid-template-columns: var(
         --og-columns-md,
@@ -182,7 +185,7 @@
       align-items: center;
     }
 
-    .og-layout--container .og-layout--band {
+    #{$container} .og-layout--band {
       grid-template-areas: var(--og-template-md, "left right");
       grid-template-columns: var(
         --og-columns-md,
@@ -194,7 +197,7 @@
   }
 
   @container og-layout (min-width: #{variables.$break-large}) {
-    .og-layout--container .og-layout--blog {
+    #{$container} .og-layout--blog {
       grid-template-columns: var(
         --og-columns-lg,
         var(
@@ -204,28 +207,28 @@
       );
     }
 
-    .og-layout--container .og-layout--split {
+    #{$container} .og-layout--split {
       grid-template-columns: var(
         --og-columns-lg,
         var(--og-columns-md, var(--og-columns, minmax(0, 1.25fr) minmax(0, 1fr)))
       );
     }
 
-    .og-layout--container .og-layout--dashboard {
+    #{$container} .og-layout--dashboard {
       grid-template-columns: var(
         --og-columns-lg,
         var(--og-columns-md, var(--og-columns, minmax(14rem, 1fr) minmax(0, 5fr)))
       );
     }
 
-    .og-layout--container .og-layout--hero {
+    #{$container} .og-layout--hero {
       grid-template-columns: var(
         --og-columns-lg,
         var(--og-columns-md, var(--og-columns, minmax(0, 1fr) minmax(0, 1fr)))
       );
     }
 
-    .og-layout--container .og-layout--product {
+    #{$container} .og-layout--product {
       grid-template-columns: var(
         --og-columns-lg,
         var(
@@ -235,21 +238,21 @@
       );
     }
 
-    .og-layout--container .og-layout--shell {
+    #{$container} .og-layout--shell {
       grid-template-columns: var(
         --og-columns-lg,
         var(--og-columns-md, var(--og-columns, minmax(12rem, 1fr) minmax(0, 6fr)))
       );
     }
 
-    .og-layout--container .og-layout--comparison {
+    #{$container} .og-layout--comparison {
       grid-template-columns: var(
         --og-columns-lg,
         var(--og-columns-md, var(--og-columns, minmax(0, 1fr) minmax(0, 1fr)))
       );
     }
 
-    .og-layout--container .og-layout--master-detail {
+    #{$container} .og-layout--master-detail {
       grid-template-areas: var(--og-template-lg, "sidebar main toolbar");
       grid-template-columns: var(
         --og-columns-lg,
@@ -263,7 +266,7 @@
       );
     }
 
-    .og-layout--container .og-layout--docs {
+    #{$container} .og-layout--docs {
       grid-template-columns: var(
         --og-columns-lg,
         var(
@@ -276,7 +279,7 @@
       );
     }
 
-    .og-layout--container .og-layout--checkout {
+    #{$container} .og-layout--checkout {
       grid-template-columns: var(
         --og-columns-lg,
         var(
@@ -286,7 +289,7 @@
       );
     }
 
-    .og-layout--container .og-layout--holy-grail {
+    #{$container} .og-layout--holy-grail {
       grid-template-areas: var(
         --og-template-lg,
         "header header header" "navigation main sidebar" "footer footer footer"
@@ -300,7 +303,7 @@
       );
     }
 
-    .og-layout--container .og-layout--bento {
+    #{$container} .og-layout--bento {
       grid-template-areas: var(
         --og-template-lg,
         "main media details" "main overlay details"
@@ -314,7 +317,7 @@
       );
     }
 
-    .og-layout--container .og-layout--pricing {
+    #{$container} .og-layout--pricing {
       grid-template-areas: var(
         --og-template-lg,
         "header header header" "left main right" "footer footer footer"
@@ -328,7 +331,7 @@
       );
     }
 
-    .og-layout--container .og-layout--feed {
+    #{$container} .og-layout--feed {
       grid-template-areas: var(
         --og-template-lg,
         "header header header" "navigation main sidebar"
@@ -342,7 +345,7 @@
       );
     }
 
-    .og-layout--container .og-layout--settings {
+    #{$container} .og-layout--settings {
       grid-template-areas: var(
         --og-template-lg,
         "header header" "navigation main" "navigation footer"
@@ -353,14 +356,14 @@
       );
     }
 
-    .og-layout--container .og-layout--bar {
+    #{$container} .og-layout--bar {
       grid-template-columns: var(
         --og-columns-lg,
         var(--og-columns-md, var(--og-columns, auto minmax(0, 1fr) auto))
       );
     }
 
-    .og-layout--container .og-layout--band {
+    #{$container} .og-layout--band {
       grid-template-columns: var(
         --og-columns-lg,
         var(
