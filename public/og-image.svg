@@ -4,8 +4,8 @@
 
   <!-- Brand -->
   <g transform="translate(76 78)">
-    <path d="M0 0h18v18H0zM24 0h18v18H24zM0 24h18v18H0zM24 24h18v18H24z" fill="#11130f" />
-    <text x="60" y="32" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="30" font-weight="800" letter-spacing="-0.8" fill="#11130f">Outgrid</text>
+    <path d="M0 9h14v14H0zM0 25h14v14H0zM16 25h14v14H16zM21 0h15v15H21z" fill="#11130f" />
+    <text x="54" y="31" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="30" font-weight="800" letter-spacing="-0.8" fill="#11130f">Outgrid</text>
   </g>
 
   <!-- Left Copy -->
