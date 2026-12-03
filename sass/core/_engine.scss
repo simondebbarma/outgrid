@@ -2,6 +2,8 @@
 
 $og-md: variables.$break-medium !default;
 $og-lg: variables.$break-large !default;
+$og-cq-md: 32rem !default;
+$og-cq-lg: 48rem !default;
 
 @mixin _og-tier-base {
   grid-template-columns: var(--og-columns, var(--_og-cols, 1fr));
@@ -98,7 +100,7 @@ $og-lg: variables.$break-large !default;
     }
   }
 
-  @container og-layout (min-width: #{$og-md}) {
+  @container og-layout (min-width: #{$og-cq-md}) {
     :is(.og-container, .og-layout--container) .og-layout {
       @include _og-tier-md;
     }
@@ -116,7 +118,7 @@ $og-lg: variables.$break-large !default;
     }
   }
 
-  @container og-layout (min-width: #{$og-lg}) {
+  @container og-layout (min-width: #{$og-cq-lg}) {
     :is(.og-container, .og-layout--container) .og-layout {
       @include _og-tier-lg;
     }

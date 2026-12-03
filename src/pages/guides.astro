@@ -213,8 +213,8 @@ const classicMockupSnippet = `<!-- outgrid.css (8.6 KB gzipped) includes Meyer r
             <h3>Sidebar &amp; modal widgets with <code>.og-container</code></h3>
             <p class="guide-copy">
               Viewport media queries break down when a product or split card sits inside a <code>360px</code> sidebar or
-              modal on a <code>1440px</code> monitor. Wrap the parent slot in <code>.og-container</code> and the nested
-              recipe responds to that parent’s inline width instead.
+              <code>560px</code> modal on a wide desktop monitor. Wrap the parent slot in <code>.og-container</code> and the nested
+              recipe switches at <code>32rem</code> (512px) and <code>48rem</code> (768px) container widths instead.
             </p>
             <p class="guide-hint mt-1">
               <a class="underline" href={`${base}layouts/#container-queries`}>Test the live .og-container switcher →</a>

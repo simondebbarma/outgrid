@@ -1041,13 +1041,14 @@ const extraLabSnippets = Object.fromEntries(
             <p class="cq-note">Wrap a nested layout in <code>.og-container</code> (also aliased as <code>.og-layout--container</code>) and resize the wrapper below—even on a wide desktop screen, <code>.og-layout--product</code> switches tracks based on its container width.</p>
           </div>
           <div class="d-flex flex-wrap aic gg-1">
-            <button class="bp-toggle" type="button" data-cq-width="420" aria-pressed="true">Narrow (420px)</button>
-            <button class="bp-toggle" type="button" data-cq-width="820" aria-pressed="false">Wide (820px)</button>
-            <span class="bp-status" data-cq-readout>420px · Stacked (&lt;768px)</span>
+            <button class="bp-toggle" type="button" data-cq-width="360" aria-pressed="true">Sidebar (360px)</button>
+            <button class="bp-toggle" type="button" data-cq-width="560" aria-pressed="false">Modal (560px)</button>
+            <button class="bp-toggle" type="button" data-cq-width="780" aria-pressed="false">Panel (780px)</button>
+            <span class="bp-status" data-cq-readout>360px · Stacked (&lt;32rem)</span>
           </div>
         </div>
         <div class="cq-stage overflow-x-auto">
-          <div class="cq-box og-container" data-cq-box style="width: 420px">
+          <div class="cq-box og-container" data-cq-box style="width: 360px">
             <section class="og-layout og-layout--product og-layout--tight">
               <div class="og-area og-area--media demo-region demo-region--acid">
                 <p class="demo-label">.og-area--media</p>
@@ -1055,7 +1056,7 @@ const extraLabSnippets = Object.fromEntries(
               </div>
               <div class="og-area og-area--details demo-region">
                 <p class="demo-label">.og-area--details</p>
-                <p>Responds to parent <code>.og-container</code> width at 768px and 1200px.</p>
+                <p>Responds to parent <code>.og-container</code> width at <code>32rem</code> (512px) and <code>48rem</code> (768px).</p>
               </div>
               <div class="og-area og-area--purchase demo-region demo-region--coral">
                 <p class="demo-label">.og-area--purchase</p>
@@ -2303,9 +2304,16 @@ const extraLabSnippets = Object.fromEntries(
 
   cqButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const w = Number(btn.dataset.cqWidth ?? 420);
+      const w = Number(btn.dataset.cqWidth ?? 360);
       if (cqBox) cqBox.style.width = `${w}px`;
-      if (cqReadout) cqReadout.textContent = w >= 768 ? `${w}px · Container ≥768px` : `${w}px · Stacked (<768px)`;
+      if (cqReadout) {
+        cqReadout.textContent =
+          w >= 768
+            ? `${w}px · Wide (≥48rem / 768px)`
+            : w >= 512
+              ? `${w}px · Medium (≥32rem / 512px)`
+              : `${w}px · Stacked (<32rem)`;
+      }
       cqButtons.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
     });
   });

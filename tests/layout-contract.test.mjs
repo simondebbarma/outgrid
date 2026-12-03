@@ -194,6 +194,7 @@ test('keeps the customization contract', () => {
   }
 
   assert.match(engineScss, /--og-columns-lg[\s\S]*?--og-columns-md[\s\S]*?--_og-cols-lg/);
+  assert.ok(engineScss.includes('32rem') && engineScss.includes('48rem'), 'Container breakpoints should use 32rem and 48rem');
   assert.match(coreCss, /--_og-tpl:\s*"main"\s*"left"\s*"right"/);
   assert.match(coreCss, /--_og-tpl-md:\s*"left main right"/);
 });

@@ -370,7 +370,7 @@ a {
   :is(.og-container, .og-layout--container) .og-grid--cols-4 {
     grid-template-columns: var(--og-columns, 1fr);
   }
-  @container og-layout (min-width: 768px) {
+  @container og-layout (min-width: 32rem) {
     :is(.og-container, .og-layout--container) .og-layout {
       grid-template-columns: var(--og-columns-md, var(--_og-cols-md, var(--og-columns, var(--_og-cols, 1fr))));
       grid-template-rows: var(--og-rows-md, var(--_og-rows-md, var(--og-rows, var(--_og-rows, auto))));
@@ -386,7 +386,7 @@ a {
       grid-template-columns: var(--og-columns-md, repeat(4, minmax(0, 1fr)));
     }
   }
-  @container og-layout (min-width: 1200px) {
+  @container og-layout (min-width: 48rem) {
     :is(.og-container, .og-layout--container) .og-layout {
       grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--_og-cols-lg, var(--_og-cols-md, var(--og-columns, var(--_og-cols, 1fr))))));
       grid-template-rows: var(--og-rows-lg, var(--og-rows-md, var(--_og-rows-lg, var(--_og-rows-md, var(--og-rows, var(--_og-rows, auto))))));

@@ -65,7 +65,7 @@ The default contract is:
 
 Use `--og-columns-md` and `--og-columns-lg` to replace recipe tracks. `--og-columns-lg` falls back to `--og-columns-md` and then `--og-columns`, so a medium-breakpoint column override stays active at wide viewports unless overridden at 1200px. Use `--og-template-md`, `--og-template-lg`, or `--og-rows-md` only when the project intentionally replaces the documented template or row tracks.
 
-To make nested cards, sidebars, or embedded widgets respond to their parent container width instead of the viewport, wrap them in `.og-container` (also aliased as `.og-layout--container`, running `@container og-layout` at `768px` and `1200px`). Existing viewport `@media` rules remain the untouched default.
+To make nested cards, sidebars, or embedded widgets respond to their parent container width instead of the viewport, wrap them in `.og-container` (also aliased as `.og-layout--container`, running `@container og-layout` at `32rem` / `512px` and `48rem` / `768px`). Existing viewport `@media` rules (`768px` and `1200px`) remain the untouched default.
 
 ## Custom-property boundary
 
