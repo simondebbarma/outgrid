@@ -8,25 +8,35 @@ interface Props {
   title: string;
   description?: string;
   active?: 'home' | 'archive' | 'layouts' | 'guides' | 'how-it-works';
+  redirectTo?: string;
 }
 
 const {
   title,
   description = 'Responsive CSS Grid page layouts you can copy into a website.',
   active = 'home',
+  redirectTo,
 } = Astro.props;
 const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
 const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://simondebbarma.github.io';
-const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
+const canonicalPath = redirectTo ?? Astro.url.pathname;
+const canonicalUrl = new URL(canonicalPath, siteOrigin).toString();
 const ogImageUrl = new URL(`${base}og-image.png`, siteOrigin).toString();
 const fullTitle = `${title} | Outgrid`;
 const links = [
   { href: base, label: 'Overview', key: 'home' },
   { href: `${base}layouts/`, label: 'Layouts', key: 'layouts' },
+  { href: `${base}how-it-works/`, label: 'How it works', key: 'how-it-works' },
   { href: `${base}guides/`, label: 'Guides', key: 'guides' },
   { href: `${base}#install`, label: 'Install' },
-  { href: `${base}contract/`, label: 'How it works', key: 'how-it-works' },
-  { href: `${base}components/`, label: '2020 Archive', key: 'archive' },
+  { href: `${base}archive/`, label: '2020 Archive', key: 'archive' },
+];
+const footerLinks = [
+  { href: `${base}layouts/`, label: 'Layouts' },
+  { href: `${base}how-it-works/`, label: 'How it works' },
+  { href: `${base}guides/`, label: 'Guides' },
+  { href: `${base}#install`, label: 'Install' },
+  { href: `${base}archive/`, label: '2020 Archive' },
 ];
 ---
 
@@ -38,6 +48,8 @@ const links = [
     <meta name="description" content={description} />
     <meta name="theme-color" content="#11130f" />
     <link rel="canonical" href={canonicalUrl} />
+    {redirectTo && <meta http-equiv="refresh" content={`0; url=${redirectTo}`} />}
+    {redirectTo && <meta name="robots" content="noindex" />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Outgrid" />
     <meta property="og:title" content={fullTitle} />
@@ -52,6 +64,7 @@ const links = [
     <meta name="twitter:image" content={ogImageUrl} />
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
     <title>{fullTitle}</title>
+    {redirectTo && <script is:inline define:vars={{ redirectTo }}>window.location.replace(redirectTo);</script>}
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -78,7 +91,12 @@ const links = [
     <footer class="site-footer">
       <div class="site-footer__inner og-layout og-layout--bar">
         <div class="og-area og-area--left"><Brand compact /></div>
-        <p class="og-area og-area--main">Started in 2020 as a Sass grid experiment; refined into a semantic CSS Grid contract.</p>
+        <div class="og-area og-area--main d-flex flex-col gg-1">
+          <p>Started in 2020 as a Sass grid experiment; refined into a semantic CSS Grid contract.</p>
+          <nav class="footer-nav d-flex flex-wrap aic gg-2" aria-label="Footer navigation">
+            {footerLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+          </nav>
+        </div>
         <p class="og-area og-area--right">MIT licensed · Built with Astro &amp; Outgrid</p>
       </div>
     </footer>

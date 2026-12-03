@@ -119,7 +119,7 @@
   max-width: none;
 }
 
-/* Responsive auto-margin preview support on /components/ */
+/* Responsive auto-margin preview support on /archive/ */
 [data-preview-bp="mobile"] .spacing-responsive-demo .m-md-auto,
 [data-preview-bp="mobile"] .spacing-responsive-demo .mx-md-auto,
 [data-preview-bp="mobile"] .spacing-responsive-demo .my-md-auto,

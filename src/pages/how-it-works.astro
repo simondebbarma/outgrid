@@ -1,0 +1,351 @@
+---
+import CodeSample from '../components/CodeSample.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+const properties = [
+  ['--og-columns', 'Base grid tracks', '1fr'],
+  ['--og-columns-md', 'Tracks from 768px', 'Recipe-specific'],
+  ['--og-columns-lg', 'Tracks from 1200px', '--og-columns-md or recipe-specific'],
+  ['--og-rows', 'Base rows', 'auto'],
+  ['--og-rows-md', 'Rows from 768px', 'Base rows or auto'],
+  ['--og-template', 'Base named areas', 'none'],
+  ['--og-template-md', 'Medium named areas', 'Recipe-specific'],
+  ['--og-template-lg', 'Wide named areas (holy-grail, bento, pricing, feed, settings, master-detail)', 'Recipe-specific'],
+  ['--og-gap', 'Row and column gap', '1rem'],
+  ['--og-auto-flow', 'Automatic item placement', 'row'],
+  ['--og-min-track', 'Auto-grid minimum', '15rem, 16rem, or 17rem'],
+  ['--og-density', 'Gallery auto-flow', 'row'],
+];
+---
+
+<SiteLayout
+  title="How it works"
+  description="How Outgrid works: recipe anatomy, responsive breakpoints, CSS variable customization, source order, and switching from coordinate grids."
+  active="how-it-works"
+>
+  <header class="page-shell page-intro og-layout og-layout--split og-layout--items-end">
+    <div class="og-area og-area--left">
+      <p class="eyebrow">How it works</p>
+      <h1>How Outgrid<br />works.</h1>
+    </div>
+    <p class="page-intro__aside og-area og-area--right">
+      A recipe names its regions, preserves meaningful source order, defines how tracks enter
+      at responsive breakpoints, and exposes only the customization decisions a project owns.
+    </p>
+  </header>
+
+  <div class="page-shell contract-page">
+    <section class="og-layout og-layout--split">
+      <div class="og-area og-area--left contract-rule contract-rule--acid d-flex flex-col jcsb">
+        <p class="eyebrow">Anatomy</p>
+        <h2>One container. One recipe. Named direct children.</h2>
+      </div>
+      <div class="og-area og-area--right">
+        <CodeSample
+          code={`<main class="og-layout og-layout--docs documentation">
+  <nav class="og-area og-area--navigation">Sections</nav>
+  <article class="og-area og-area--main">Document</article>
+  <aside class="og-area og-area--sidebar">On this page</aside>
+</main>`}
+        />
+      </div>
+    </section>
+
+    <section class="contract-section" aria-labelledby="stable-title">
+      <div class="contract-section__intro og-layout og-layout--split og-layout--items-end">
+        <div class="og-area og-area--left">
+          <p class="eyebrow">01 / Stability</p>
+          <h2 id="stable-title">Know what is public.</h2>
+        </div>
+      </div>
+      <div class="stability-grid og-grid og-grid--cols-3">
+        <article class="og-area">
+          <strong>50 layout recipes &amp; 5 primitives</strong>
+          <p>All fifty <code>.og-layout--*</code> recipes, opt-in <code>.og-container</code> container queries (aliased as <code>.og-layout--container</code>), structural primitives (<code>.og-frame</code>, <code>.og-sticky</code>, <code>.og-scroll</code>, <code>.og-ratio</code> / <code>--16x9</code> / <code>--4x3</code> / <code>--1x1</code>, <code>.og-cluster</code>), <code>.og-grid</code> helpers, <code>.og-subgrid</code>, and <code>.og-area--*</code> helpers live in core.</p>
+        </article>
+        <article class="og-area">
+          <strong>Utility bundle</strong>
+          <p>Alignment, spacing, display, typography, color, link, navbar, button, and media crop utilities live in <code>outgrid.css</code> alongside the layouts. Use <code>outgrid-core.min.css</code> for layouts without a reset.</p>
+        </article>
+        <article class="og-area">
+          <strong>Zero JavaScript</strong>
+          <p>Outgrid owns CSS Grid relationships only. Canvas, 3D, interactive controls, and animation libraries plug into stable semantic regions without framework lock-in.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="contract-section" aria-labelledby="properties-title">
+      <div class="contract-section__intro og-layout og-layout--split og-layout--items-end">
+        <div class="og-area og-area--left">
+          <p class="eyebrow">02 / Customization boundary</p>
+          <h2 id="properties-title">Change the recipe, not its intent.</h2>
+        </div>
+      </div>
+      <div class="property-table" role="table" aria-label="Public custom properties">
+        <div class="property-table__row property-table__head og-grid" role="row">
+          <span role="columnheader">Property</span>
+          <span role="columnheader">Purpose</span>
+          <span role="columnheader">Default</span>
+        </div>
+        {properties.map(([property, purpose, fallback]) => (
+          <div class="property-table__row og-grid" role="row">
+            <code class="overflow-wrap-anywhere" role="cell">{property}</code>
+            <span role="cell">{purpose}</span>
+            <span role="cell">{fallback}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="contract-section" aria-labelledby="order-title">
+      <div class="contract-section__intro og-layout og-layout--split og-layout--items-end">
+        <div class="og-area og-area--left">
+          <p class="eyebrow">03 / Source order</p>
+          <h2 id="order-title">Visual position never owns meaning.</h2>
+        </div>
+      </div>
+      <div class="og-layout og-layout--split">
+        <ol class="source-order-list og-area og-area--left og-layout og-layout--stack og-layout--tight">
+          <li class="d-flex aic gg-2"><span>01</span><strong>Main task</strong></li>
+          <li class="d-flex aic gg-2"><span>02</span><strong>Supporting context</strong></li>
+          <li class="d-flex aic gg-2"><span>03</span><strong>Final action</strong></li>
+        </ol>
+        <div class="source-order-demo__note og-area og-area--right">
+          <p>Keep interactive regions aligned between DOM order (<code>&lt;header&gt;</code> → <code>&lt;nav&gt;</code> → <code>&lt;main&gt;</code>) and visual layout, paired with a Skip to content link so sighted keyboard focus never jumps backwards (WCAG 2.4.3).</p>
+          <p>Avoid visually reordering interactive navigation or forms across rails, and reserve <code>.og-grid--dense</code> for non-sequential galleries only.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contract-section" aria-labelledby="responsive-title">
+      <div class="contract-section__intro og-layout og-layout--split og-layout--items-end">
+        <div class="og-area og-area--left">
+          <p class="eyebrow">04 / Responsive guarantees</p>
+          <h2 id="responsive-title">A recipe remains useful between the breakpoints.</h2>
+        </div>
+      </div>
+      <div class="breakpoint-ladder og-grid og-grid--cols-3">
+        <article class="og-area d-flex flex-col"><span>&lt; 768px</span><strong>Stacked</strong><p>Meaningful regions follow source order in one column.</p></article>
+        <article class="og-area d-flex flex-col"><span>768px</span><strong>Medium template</strong><p>The first named multi-track layout enters.</p></article>
+        <article class="og-area d-flex flex-col"><span>1200px</span><strong>Wide refinement</strong><p>Tracks widen or switch to a three-track template while preserving <code>--og-columns-md</code> overrides.</p></article>
+      </div>
+      <p class="contract-footnote">Need a nested card or sidebar widget to respond to its own parent width instead of the viewport? Wrap it in <code>.og-container</code> (<code>container-type: inline-size</code>; also aliased as <code>.og-layout--container</code>) so recipes switch at <code>32rem</code> (512px) and <code>48rem</code> (768px) container widths. <a class="underline" href={`${base}layouts/#container-queries`}>See the live container-query example</a>.</p>
+    </section>
+
+    <section class="contract-section" aria-labelledby="switching-title">
+      <div class="contract-section__intro og-layout og-layout--split og-layout--items-end">
+        <div class="og-area og-area--left">
+          <p class="eyebrow">05 / Switching from raw CSS Grid</p>
+          <h2 id="switching-title">Three steps to replace coordinate grids.</h2>
+        </div>
+        <p class="og-area og-area--right">Replace manual column/row line math one section at a time: pick the matching recipe, name its direct children with <code>.og-area--*</code>, and move custom proportions into <code>--og-*</code> variables.</p>
+      </div>
+      <div class="og-layout og-layout--split">
+        <div class="og-area og-area--left">
+          <CodeSample label="Before (manual coordinates)" code={`<section style="display:grid; gap:1rem; grid-template-columns:12rem 1fr 12rem">
+  <aside style="grid-column:1">Nav</aside>
+  <article style="grid-column:2">Article</article>
+  <aside style="grid-column:3">Outline</aside>
+</section>`} />
+        </div>
+        <div class="og-area og-area--right">
+          <CodeSample label="After (Outgrid recipe)" code={`<section class="og-layout og-layout--docs custom-docs">
+  <aside class="og-area og-area--navigation">Nav</aside>
+  <article class="og-area og-area--main">Article</article>
+  <aside class="og-area og-area--sidebar">Outline</aside>
+</section>
+
+<style>
+  .custom-docs { --og-columns-lg: 12rem minmax(0, 1fr) 12rem; }
+</style>`} />
+        </div>
+      </div>
+    </section>
+
+    <section class="contract-section contract-section--dark og-layout og-layout--band" aria-labelledby="integration-title">
+      <div class="og-area og-area--left">
+        <p class="eyebrow">06 / Integration</p>
+        <h2 id="integration-title">Outgrid owns layout, not JavaScript state.</h2>
+        <p>Applications may initialize canvas, 3D scenes, charts, or framework components inside stable area hooks. The page remains readable if scripts do not initialize.</p>
+      </div>
+      <div class="og-area og-area--right">
+        <CodeSample code={`<section class="og-layout og-layout--hero">
+  <div class="og-area og-area--main">Accessible copy</div>
+  <canvas class="og-area og-area--media"
+          aria-label="Interactive scene"></canvas>
+  <p class="og-area og-area--overlay">Scene controls</p>
+</section>`} />
+      </div>
+    </section>
+
+    <div class="contract-actions d-flex flex-wrap aic jcsb gg-2">
+      <p>Ready to apply a layout to your project?</p>
+      <div class="d-flex flex-wrap aic gg-2">
+        <a class="site-button site-button--primary d-inflex aic jcc" href={`${base}layouts/`}>Browse all 50 layouts</a>
+        <a class="site-button site-button--secondary d-inflex aic jcc" href={`${base}archive/`}>Explore 2020 Archive</a>
+      </div>
+    </div>
+  </div>
+</SiteLayout>
+
+<style>
+  .contract-page {
+    padding-block: clamp(2.5rem, 5vw, 4rem) clamp(3.5rem, 7vw, 5.5rem);
+  }
+
+  .contract-rule {
+    min-height: 18rem;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border: 1px solid var(--ink);
+  }
+
+  .contract-rule--acid {
+    background: var(--acid);
+  }
+
+  .contract-rule h2,
+  .contract-section h2 {
+    max-width: 17ch;
+    margin-top: 0.55rem;
+    font-size: clamp(1.9rem, 4.4vw, 3.8rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.02;
+  }
+
+  .contract-section {
+    padding-block: clamp(2.75rem, 6vw, 4.25rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .contract-section__intro {
+    --og-columns-md: minmax(10rem, 0.45fr) minmax(0, 1fr);
+    --og-gap: 1rem 2rem;
+
+    margin-bottom: 2rem;
+  }
+
+  .contract-section__intro p:not(.eyebrow) {
+    color: var(--muted);
+  }
+
+  .stability-grid article,
+  .breakpoint-ladder article {
+    min-height: 13rem;
+    padding: 1.5rem;
+    border: 1px solid var(--ink);
+    background: var(--panel);
+  }
+
+  .stability-grid strong,
+  .breakpoint-ladder strong {
+    display: block;
+    margin-bottom: 0.75rem;
+    font-size: 1.35rem;
+  }
+
+  .stability-grid article:nth-child(2) {
+    background: var(--coral);
+  }
+
+  .stability-grid article:nth-child(3) {
+    background: var(--blue);
+  }
+
+  .property-table {
+    border: 1px solid var(--ink);
+  }
+
+  .property-table__row {
+    --og-columns-md: 1fr 1fr 0.75fr;
+
+    padding: 1rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--panel);
+  }
+
+  .property-table__row:last-child {
+    border-bottom: 0;
+  }
+
+  .property-table__head {
+    color: var(--paper);
+    background: var(--ink);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .property-table code {
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .source-order-list li {
+    padding: 1.1rem;
+    border: 1px solid var(--ink);
+    background: var(--panel);
+  }
+
+  .source-order-list li span {
+    color: var(--muted);
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 0.75rem;
+  }
+
+  .source-order-demo__note {
+    padding: 1.5rem;
+    color: var(--paper);
+    background: var(--ink);
+  }
+
+  .source-order-demo__note p + p {
+    margin-top: 1rem;
+    color: var(--acid);
+  }
+
+  .breakpoint-ladder span {
+    color: var(--muted);
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 0.75rem;
+  }
+
+  .breakpoint-ladder strong {
+    margin-top: auto;
+  }
+
+  .contract-footnote {
+    max-width: 52rem;
+    margin-top: 1.25rem;
+    color: var(--muted);
+  }
+
+  .contract-section--dark {
+    padding: clamp(1.5rem, 4vw, 3rem);
+    color: var(--paper);
+    background: var(--ink);
+  }
+
+  .contract-section--dark .eyebrow {
+    color: var(--acid);
+  }
+
+  .contract-section--dark p {
+    max-width: 32rem;
+    margin-top: 1.5rem;
+    color: #b9bcb1;
+  }
+
+  .contract-actions {
+    padding-top: 2rem;
+  }
+
+  @media (max-width: 767.98px) {
+    .property-table__head {
+      display: none;
+    }
+  }
+</style>

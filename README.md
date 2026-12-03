@@ -5,9 +5,9 @@
 Started in 2020 as an indie Sass grid experiment and modernized into a clean CSS Grid contract, Outgrid gives dashboards, checkouts, docs, galleries, and editorial pages named regions (`main`, `sidebar`, `purchase`) instead of brittle column math.
 
 - **Live layout catalog (50 recipes + 5 primitives):** [simondebbarma.github.io/outgrid/layouts/](https://simondebbarma.github.io/outgrid/layouts/)
-- **Practical guides & recipes:** [simondebbarma.github.io/outgrid/guides/](https://simondebbarma.github.io/outgrid/guides/)
-- **Layout contract & custom properties:** [simondebbarma.github.io/outgrid/contract/](https://simondebbarma.github.io/outgrid/contract/)
-- **Classic 2020 utilities:** [simondebbarma.github.io/outgrid/components/](https://simondebbarma.github.io/outgrid/components/)
+- **How it works (contract & custom properties):** [simondebbarma.github.io/outgrid/how-it-works/](https://simondebbarma.github.io/outgrid/how-it-works/)
+- **Guides & real-world patterns:** [simondebbarma.github.io/outgrid/guides/](https://simondebbarma.github.io/outgrid/guides/)
+- **2020 Archive (time capsule utilities):** [simondebbarma.github.io/outgrid/archive/](https://simondebbarma.github.io/outgrid/archive/)
 
 ## Quick start
 

@@ -273,9 +273,17 @@ test('entire showcase site uses Outgrid layouts and grids without custom grid/fl
   assert.match(layouts, /data-preview-toolbar/);
   assert.match(layouts, /data-copy-code/);
 
-  const components = readFileSync(join(root, 'dist/components/index.html'), 'utf8');
-  assert.match(components, /2020 Archive/);
-  assert.match(components, /classic-callout/);
+  const archive = readFileSync(join(root, 'dist/archive/index.html'), 'utf8');
+  assert.match(archive, /2020 Archive/);
+  assert.match(archive, /classic-callout/);
+
+  for (const [legacy, target] of [
+    ['contract', 'how-it-works'],
+    ['components', 'archive'],
+  ]) {
+    const html = readFileSync(join(root, 'dist', legacy, 'index.html'), 'utf8');
+    assert.match(html, new RegExp(`http-equiv="refresh"[^>]*\\/${target}\\/`), `Legacy /${legacy}/ should redirect to /${target}/`);
+  }
 
   const guides = readFileSync(join(root, 'dist/guides/index.html'), 'utf8');
   for (const sectionId of ['zero-build', 'drop-in', 'qol-patterns', 'classic-vs-core', 'when-not']) {
@@ -298,7 +306,7 @@ test('documents every stable recipe in the showcase', () => {
 });
 
 test('built routes have a single main landmark, labeled navs, and one primary heading', () => {
-  for (const route of ['', 'layouts', 'guides', 'contract', 'components']) {
+  for (const route of ['', 'layouts', 'how-it-works', 'guides', 'archive', 'contract', 'components']) {
     const file = join(root, 'dist', route, 'index.html');
     assert.ok(existsSync(file), `Missing route: ${route || '/'}`);
 
@@ -324,7 +332,7 @@ test('internal showcase links and static downloads resolve in the static output'
   }
   assert.ok(existsSync(join(root, 'dist/og-image.png')), 'Missing dist/og-image.png');
 
-  for (const route of ['', 'layouts', 'guides', 'contract', 'components']) {
+  for (const route of ['', 'layouts', 'how-it-works', 'guides', 'archive', 'contract', 'components']) {
     const html = readFileSync(join(root, 'dist', route, 'index.html'), 'utf8');
     const links = [...html.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
 
