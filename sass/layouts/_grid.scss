@@ -1,5 +1,5 @@
-@import "../variables";
-
+@use "sass:math";
+@use "../variables";
 
 /* ----------  Container  ---------- */
 
@@ -31,8 +31,8 @@
 .container-percentage {
   @include container-basics();
 
-  grid-template-columns: repeat(12, round(percentage(1/12)));
-  grid-template-rows: repeat(12, round(percentage(1/12)));
+  grid-template-columns: repeat(12, math.round(math.percentage(math.div(1, 12))));
+  grid-template-rows: repeat(12, math.round(math.percentage(math.div(1, 12))));
 }
 
 .container-auto-rows {
@@ -91,8 +91,14 @@
     .container-percentage-#{$i}-#{$j} {
       @include container-basics();
 
-      grid-template-columns: repeat(#{$i}, round(percentage(1/$i)));
-      grid-template-rows: repeat(#{$j}, round(percentage(1/$j)));
+      grid-template-columns: repeat(
+        #{$i},
+        math.round(math.percentage(math.div(1, $i)))
+      );
+      grid-template-rows: repeat(
+        #{$j},
+        math.round(math.percentage(math.div(1, $j)))
+      );
     }
 
     .area-#{$i}-#{$j} {
@@ -186,7 +192,7 @@
 // #endregion columns/rows-{start} | columns/rows-{end}
 
 // #region Media Queries
-@media screen and (min-width: $break-medium) {
+@media screen and (min-width: variables.$break-medium) {
   .d-md-grid {
     @include grid();
   }
@@ -243,7 +249,7 @@
       .container-md-#{$i}-#{$j} {
         @include container-basics();
 
-        max-width: $max-width-medium;
+        max-width: variables.$max-width-medium;
         grid-template-columns: repeat(#{$i}, 1fr);
         grid-template-rows: repeat(#{$j}, 1fr);
       }
@@ -261,7 +267,7 @@
   }
 }
 
-@media screen and (min-width: $break-large) {
+@media screen and (min-width: variables.$break-large) {
   .d-lg-grid {
     @include grid();
   }
@@ -318,7 +324,7 @@
       .container-lg-#{$i}-#{$j} {
         @include container-basics();
 
-        max-width: $max-width-large;
+        max-width: variables.$max-width-large;
         grid-template-columns: repeat(#{$i}, 1fr);
         grid-template-rows: repeat(#{$j}, 1fr);
       }

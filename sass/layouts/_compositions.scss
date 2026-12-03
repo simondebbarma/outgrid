@@ -1,4 +1,4 @@
-@import "../variables";
+@use "../variables";
 
 @mixin og-template($template, $columns, $rows: auto) {
   grid-template-areas: var(--og-template-md, $template);
@@ -58,7 +58,7 @@
   min-height: 100vh;
 }
 
-@media screen and (min-width: $break-medium) {
+@media screen and (min-width: variables.$break-medium) {
   .og-layout--blog {
     @include og-template(
       "left main right",
@@ -114,7 +114,7 @@
   }
 }
 
-@media screen and (min-width: $break-large) {
+@media screen and (min-width: variables.$break-large) {
   .og-layout--blog {
     grid-template-columns: var(
       --og-columns-lg,

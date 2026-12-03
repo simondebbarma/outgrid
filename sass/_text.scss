@@ -1,4 +1,4 @@
-@import "variables";
+@use "variables";
 
 .heading1 {
   font-size: 5.25vw;
@@ -43,21 +43,21 @@
 }
 
 .text-white {
-  color: $og-white;
+  color: variables.$og-white;
 }
 
 .text-green {
-  color: $og-green;
+  color: variables.$og-green;
 }
 
 .text-red {
-  color: $og-red;
+  color: variables.$og-red;
 }
 
 .text-blue {
-  color: $og-blue;
+  color: variables.$og-blue;
 }
 
 .text-black {
-  color: $og-black;
+  color: variables.$og-black;
 }

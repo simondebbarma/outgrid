@@ -1,13 +1,20 @@
-@import "variables";
-
-.og-layout,
-.og-grid {
+@mixin layout {
   display: grid;
   grid-template-columns: var(--og-columns, 1fr);
   grid-template-rows: var(--og-rows, auto);
   grid-template-areas: var(--og-template, none);
   grid-auto-flow: var(--og-auto-flow, row);
   gap: var(--og-gap, 1rem);
+}
+
+@mixin area {
+  min-width: 0;
+  min-height: 0;
+}
+
+.og-layout,
+.og-grid {
+  @include layout();
 }
 
 .og-grid--auto-fit,
@@ -32,8 +39,7 @@
 }
 
 .og-area {
-  min-width: 0;
-  min-height: 0;
+  @include area();
 }
 
 .og-area--left {

@@ -1,21 +1,32 @@
+@use "../areas";
+@use "../variables";
+@use "compositions";
+
 .blog {
-  @extend .og-layout;
-  @extend .og-layout--blog;
+  @include areas.layout();
+
+  --og-template:
+    "main"
+    "left"
+    "right";
 }
 
 .blog-content {
-  @extend .og-area;
-  @extend .og-area--content;
+  @include areas.area();
+
+  grid-area: main;
 }
 
 .blog-aside-left {
-  @extend .og-area;
-  @extend .og-area--left;
+  @include areas.area();
+
+  grid-area: left;
 }
 
 .blog-aside-right {
-  @extend .og-area;
-  @extend .og-area--right;
+  @include areas.area();
+
+  grid-area: right;
 }
 
 .blog-header {
@@ -25,4 +36,28 @@
 
 .blog-column {
   grid-column: 1;
+}
+
+@media screen and (min-width: variables.$break-medium) {
+  .blog {
+    @include compositions.og-template(
+      "left main right",
+      var(
+        --og-columns-md,
+        var(
+          --og-columns,
+          minmax(10rem, 1fr) minmax(0, 3fr) minmax(10rem, 1fr)
+        )
+      )
+    );
+  }
+}
+
+@media screen and (min-width: variables.$break-large) {
+  .blog {
+    grid-template-columns: var(
+      --og-columns-lg,
+      var(--og-columns, minmax(12rem, 1fr) minmax(0, 4fr) minmax(12rem, 1fr))
+    );
+  }
 }

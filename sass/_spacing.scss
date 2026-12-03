@@ -1,4 +1,4 @@
-@import "variables";
+@use "variables";
 
 $spacing: 0.5;
 
@@ -130,7 +130,7 @@ $spacing: 0.5;
   }
 }
 
-@media screen and (min-width: $break-medium) {
+@media screen and (min-width: variables.$break-medium) {
   .m-md-auto {
     margin: auto;
   }
@@ -146,7 +146,7 @@ $spacing: 0.5;
   }
 }
 
-@media screen and (min-width: $break-large) {
+@media screen and (min-width: variables.$break-large) {
   .m-lg-auto {
     margin: auto;
   }
