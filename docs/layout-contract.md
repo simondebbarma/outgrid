@@ -9,12 +9,13 @@ Outgrid's primary API is a small set of semantic layout contracts. A contract de
 The following are supported public APIs:
 
 - `.og-layout`, `.og-container` (opt-in `container-type: inline-size`; also aliased as `.og-layout--container`), `.og-grid`, and `.og-subgrid` (inside `@supports (grid-template-columns: subgrid)`)
-- Editorial & Content: `.og-layout--blog`, `--split`, `--comparison`, `--feed`
-- Commerce & Conversion: `.og-layout--product`, `--checkout`, `--pricing`
-- Dashboards & Workspaces: `.og-layout--dashboard`, `--master-detail`
-- Media & Showcase: `.og-layout--hero`, `--gallery`, `--bento`
-- Applications & Docs: `.og-layout--shell`, `--docs`, `--holy-grail`, `--settings`
-- Structural & Composition: `.og-layout--bar`, `--band`, `--cards`, `--stack`
+- **5 structural primitives:** `.og-frame`, `.og-sticky`, `.og-scroll`, `.og-ratio` (`--16x9`, `--4x3`, `--1x1`), `.og-cluster`
+- **Editorial & Content (9):** `.og-layout--blog`, `--split`, `--comparison`, `--feed`, `--changelog`, `--magazine`, `--newsletter`, `--glossary`, `--case-study`
+- **Commerce & Conversion (8):** `.og-layout--product`, `--checkout`, `--pricing`, `--catalog`, `--cart`, `--order-status`, `--upsell`, `--storefront`
+- **Dashboards & Workspaces (8):** `.og-layout--dashboard`, `--master-detail`, `--analytics`, `--kanban`, `--monitor`, `--calendar`, `--table-view`, `--overview`
+- **Media & Showcase (8):** `.og-layout--hero`, `--gallery`, `--bento`, `--video`, `--profile`, `--portfolio`, `--audio`, `--lightbox`
+- **Applications & Docs (9):** `.og-layout--shell`, `--docs`, `--holy-grail`, `--settings`, `--auth`, `--inbox`, `--wizard`, `--ide`, `--chat`
+- **Structural & Composition (8):** `.og-layout--bar`, `--band`, `--cards`, `--stack`, `--center`, `--footer`, `--sidebar-right`, `--mosaic`
 - `.og-grid--auto-fit`, `.og-grid--auto-fill`, `.og-grid--dense`, `.og-grid--cols-2/3/4`, `.og-grid--fixed-2/3/4`
 - `.og-layout--flush`, `--tight`, `--relaxed`, `--items-start`, `--items-center`, `--items-end`, `--center`
 - `.og-area`, the named `.og-area--*` region classes, `.og-area--start/--center/--end/--stretch`, `.og-area--justify-start/--justify-center/--justify-end`, and `.og-area--span-2/--span-full/--row-span-2/--row-span-3`

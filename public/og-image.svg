@@ -17,10 +17,10 @@
   <!-- Bottom Badges -->
   <g transform="translate(76 486)">
     <rect width="176" height="50" fill="#dfff4f" stroke="#11130f" stroke-width="2" />
-    <text x="88" y="32" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" font-weight="800" fill="#11130f">20 Layouts</text>
+    <text x="88" y="32" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" font-weight="800" fill="#11130f">50 Layouts</text>
 
     <rect x="192" width="196" height="50" fill="#f5f4ee" stroke="#11130f" stroke-width="2" />
-    <text x="290" y="32" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" font-weight="800" fill="#11130f">1.8 KB Gzip Core</text>
+    <text x="290" y="32" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" font-weight="800" fill="#11130f">2.5 KB Gzip Core</text>
 
     <rect x="404" width="134" height="50" fill="#11130f" />
     <text x="471" y="32" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" font-weight="800" fill="#f5f4ee">0 JS</text>

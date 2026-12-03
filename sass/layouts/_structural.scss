@@ -1,0 +1,61 @@
+@use "../core/recipe-mixin" as *;
+
+@include og-recipe(
+  bar,
+  $tpl: "left" "main" "right",
+  $tpl-md: "left main right",
+  $cols-md: auto minmax(0, 1fr) auto
+) {
+  align-items: center;
+}
+
+@include og-recipe(
+  band,
+  $tpl: "left" "right",
+  $tpl-md: "left right",
+  $cols-md: minmax(0, 0.75fr) minmax(0, 1.25fr)
+) {
+  --og-gap: 2rem;
+  align-items: center;
+}
+
+@include og-recipe(
+  cards,
+  $cols: repeat(auto-fit, minmax(min(100%, var(--og-min-track, 17rem)), 1fr))
+);
+
+@include og-recipe(
+  stack,
+  $cols: minmax(0, 1fr)
+);
+
+@include og-recipe(
+  center,
+  $tpl: "main",
+  $cols: minmax(0, 1fr),
+  $tpl-md: ". main .",
+  $cols-md: minmax(0, 1fr) minmax(0, 44rem) minmax(0, 1fr)
+);
+
+@include og-recipe(
+  footer,
+  $tpl: "left" "main" "right" "footer",
+  $tpl-md: "left main right" "footer footer footer",
+  $cols-md: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr),
+  $cols-lg: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr)
+);
+
+@include og-recipe(
+  sidebar-right,
+  $tpl: "main" "sidebar",
+  $tpl-md: "main sidebar",
+  $cols-md: minmax(0, 2fr) minmax(15rem, 1fr),
+  $cols-lg: minmax(0, 3fr) minmax(18rem, 1fr)
+);
+
+@include og-recipe(
+  mosaic,
+  $cols: repeat(auto-fit, minmax(min(100%, var(--og-min-track, 12rem)), 1fr))
+) {
+  --og-auto-flow: dense;
+}

@@ -1,0 +1,68 @@
+@use "../core/recipe-mixin" as *;
+
+@include og-recipe(
+  product,
+  $tpl: "media" "details" "purchase",
+  $tpl-md: "media details" "media purchase",
+  $cols-md: minmax(14rem, 1fr) minmax(16rem, 1.5fr),
+  $cols-lg: minmax(16rem, 1fr) minmax(18rem, 1.5fr)
+);
+
+@include og-recipe(
+  checkout,
+  $tpl: "main" "sidebar" "purchase",
+  $tpl-md: "main sidebar" "main purchase",
+  $cols-md: minmax(0, 2fr) minmax(16rem, 1fr),
+  $cols-lg: minmax(0, 3fr) minmax(18rem, 1fr)
+);
+
+@include og-recipe(
+  pricing,
+  $tpl: "header" "left" "main" "right" "footer",
+  $tpl-md: "header header" "main main" "left right" "footer footer",
+  $cols-md: minmax(0, 1fr) minmax(0, 1fr),
+  $tpl-lg: "header header header" "left main right" "footer footer footer",
+  $cols-lg: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr)
+);
+
+@include og-recipe(
+  catalog,
+  $tpl: "header" "sidebar" "main" "footer",
+  $tpl-md: "header header" "sidebar main" "sidebar footer",
+  $cols-md: minmax(13rem, 1fr) minmax(0, 3fr),
+  $cols-lg: minmax(15rem, 1fr) minmax(0, 4fr)
+);
+
+@include og-recipe(
+  cart,
+  $tpl: "header" "main" "sidebar" "purchase",
+  $tpl-md: "header header" "main sidebar" "main purchase",
+  $cols-md: minmax(0, 1.8fr) minmax(15rem, 1fr),
+  $cols-lg: minmax(0, 2.5fr) minmax(18rem, 1fr)
+);
+
+@include og-recipe(
+  order-status,
+  $tpl: "header" "main" "details" "footer",
+  $tpl-md: "header header" "main details" "footer footer",
+  $cols-md: minmax(0, 1.5fr) minmax(14rem, 1fr),
+  $cols-lg: minmax(0, 2fr) minmax(18rem, 1fr)
+);
+
+@include og-recipe(
+  upsell,
+  $tpl: "main" "media" "purchase",
+  $tpl-md: "media main purchase",
+  $cols-md: minmax(4.5rem, 6rem) minmax(0, 1fr) auto,
+  $cols-lg: minmax(5.5rem, 8rem) minmax(0, 1fr) auto
+) {
+  align-items: center;
+}
+
+@include og-recipe(
+  storefront,
+  $tpl: "header" "media" "sidebar" "main" "footer",
+  $tpl-md: "header header" "media media" "sidebar main" "footer footer",
+  $cols-md: minmax(12rem, 1fr) minmax(0, 3fr),
+  $cols-lg: minmax(15rem, 1fr) minmax(0, 4fr)
+);

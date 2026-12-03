@@ -9,7 +9,7 @@ const css = readFileSync(join(root, 'css/outgrid.css'), 'utf8');
 const coreCss = readFileSync(join(root, 'css/outgrid-core.css'), 'utf8');
 const coreMinCss = readFileSync(join(root, 'css/outgrid-core.min.css'), 'utf8');
 const fullMinCss = readFileSync(join(root, 'css/outgrid.min.css'), 'utf8');
-const compositions = readFileSync(join(root, 'sass/layouts/_compositions.scss'), 'utf8');
+const engineScss = readFileSync(join(root, 'sass/core/_engine.scss'), 'utf8');
 const previewCss = readFileSync(join(root, 'src/styles/preview-breakpoints.css'), 'utf8');
 const globalCss = readFileSync(join(root, 'src/styles/global.css'), 'utf8');
 
@@ -26,33 +26,72 @@ const collectFiles = (dir, ext) => {
   return results;
 };
 
+const layoutsScss = collectFiles(join(root, 'sass/layouts'), '.scss')
+  .map((file) => readFileSync(file, 'utf8'))
+  .join('\n');
+
 const astroFiles = collectFiles(join(root, 'src'), '.astro');
-const astroSources = astroFiles.map((file) => readFileSync(file, 'utf8')).join('\n');
+const tsFiles = collectFiles(join(root, 'src'), '.ts');
+const astroSources = [...astroFiles, ...tsFiles].map((file) => readFileSync(file, 'utf8')).join('\n');
 
 const recipes = [
+  // Editorial (9)
   'blog',
   'split',
-  'dashboard',
-  'hero',
-  'product',
-  'gallery',
-  'shell',
   'comparison',
-  'master-detail',
-  'docs',
-  'checkout',
-  'holy-grail',
-  'bento',
-  'pricing',
   'feed',
+  'changelog',
+  'magazine',
+  'newsletter',
+  'glossary',
+  'case-study',
+  // Commerce (8)
+  'product',
+  'checkout',
+  'pricing',
+  'catalog',
+  'cart',
+  'order-status',
+  'upsell',
+  'storefront',
+  // Dashboards (8)
+  'dashboard',
+  'master-detail',
+  'analytics',
+  'kanban',
+  'monitor',
+  'calendar',
+  'table-view',
+  'overview',
+  // Media (8)
+  'hero',
+  'gallery',
+  'bento',
+  'video',
+  'profile',
+  'portfolio',
+  'audio',
+  'lightbox',
+  // Applications (9)
+  'shell',
+  'docs',
+  'holy-grail',
   'settings',
+  'auth',
+  'inbox',
+  'wizard',
+  'ide',
+  'chat',
+  // Structural (8)
   'bar',
   'band',
   'cards',
   'stack',
+  'center',
+  'footer',
+  'sidebar-right',
+  'mosaic',
 ];
-
-const responsiveTrackRecipes = recipes.filter((recipe) => !['gallery', 'cards', 'stack'].includes(recipe));
 
 const regions = [
   'left',
@@ -84,15 +123,16 @@ const properties = [
   '--og-density',
 ];
 
-test('exports every stable layout recipe in core and full CSS', () => {
+test('exports all 50 layout recipes in core and full CSS', () => {
+  assert.equal(recipes.length, 50);
   for (const recipe of recipes) {
     assert.match(css, new RegExp(`\\.og-layout--${recipe}(?![a-z-])`), recipe);
     assert.match(coreCss, new RegExp(`\\.og-layout--${recipe}(?![a-z-])`), recipe);
-    assert.match(compositions, new RegExp(`\\.og-layout--${recipe}(?![a-z-])`), recipe);
+    assert.match(layoutsScss, new RegExp(`og-recipe\\(\\s*['"]?${recipe}(?![a-z-])`), recipe);
   }
 });
 
-test('exports the bounded region vocabulary, subgrid, and alignment/span helpers', () => {
+test('exports the bounded region vocabulary, subgrid, alignment helpers, and 5 primitives', () => {
   for (const region of regions) {
     assert.match(css, new RegExp(`\\.og-area--${region}(?![a-z-])`), region);
     assert.match(coreCss, new RegExp(`\\.og-area--${region}(?![a-z-])`), region);
@@ -100,6 +140,14 @@ test('exports the bounded region vocabulary, subgrid, and alignment/span helpers
 
   for (const helper of [
     '.og-subgrid',
+    '.og-frame',
+    '.og-sticky',
+    '.og-scroll',
+    '.og-ratio',
+    '.og-ratio--16x9',
+    '.og-ratio--4x3',
+    '.og-ratio--1x1',
+    '.og-cluster',
     '.og-grid--cols-2',
     '.og-grid--cols-3',
     '.og-grid--cols-4',
@@ -139,21 +187,21 @@ test('removes legacy 12-column, legacy blog, and motion classes from Sass and CS
 
 test('keeps the customization contract', () => {
   for (const property of properties) {
-    assert.ok(compositions.includes(property) || coreCss.includes(property), property);
+    assert.ok(
+      engineScss.includes(property) || layoutsScss.includes(property) || coreCss.includes(property),
+      property,
+    );
   }
 
-  for (const recipe of responsiveTrackRecipes) {
-    const lgMatch = compositions.match(
-      new RegExp(`@media screen and \\(min-width: variables\\.\\$break-large\\)[\\s\\S]*?\\.og-layout--${recipe}\\s*\\{[^}]*--og-columns-lg[^}]*--og-columns-md`),
-    );
-    assert.ok(lgMatch, `.og-layout--${recipe} should support --og-columns-lg falling back to --og-columns-md`);
-  }
+  assert.match(engineScss, /--og-columns-lg[\s\S]*?--og-columns-md[\s\S]*?--_og-cols-lg/);
+  assert.match(coreCss, /--_og-tpl:\s*"main"\s*"left"\s*"right"/);
+  assert.match(coreCss, /--_og-tpl-md:\s*"left main right"/);
 });
 
 test('keeps core and full CSS lean without global reset bloat in core', () => {
   assert.doesNotMatch(coreCss, /blockquote::before/);
-  assert.ok(Buffer.byteLength(coreCss) < 30_000, `core CSS grew to ${Buffer.byteLength(coreCss)} bytes`);
-  assert.ok(Buffer.byteLength(css) < 75_000, `full CSS grew to ${Buffer.byteLength(css)} bytes`);
+  assert.ok(Buffer.byteLength(coreCss) < 25_000, `core CSS grew to ${Buffer.byteLength(coreCss)} bytes`);
+  assert.ok(Buffer.byteLength(css) < 65_000, `full CSS grew to ${Buffer.byteLength(css)} bytes`);
   assert.ok(Buffer.byteLength(coreMinCss) > 0 && Buffer.byteLength(coreMinCss) < Buffer.byteLength(coreCss));
   assert.ok(Buffer.byteLength(fullMinCss) > 0 && Buffer.byteLength(fullMinCss) < Buffer.byteLength(css));
   assert.ok(coreCss.includes('.og-container') && coreCss.includes('.og-layout--container') && coreCss.includes('@container og-layout'));
@@ -180,7 +228,10 @@ test('documents every core class and static utility class on the website', () =>
   }
 
   const scssFiles = collectFiles(join(root, 'sass'), '.scss').filter(
-    (file) => !/(_variables|_reset|_areas|_compositions|_container|main|core)\.scss$/.test(file),
+    (file) =>
+      !/(_variables|_reset|_areas|_engine|_recipe-mixin|_primitives|_editorial|_commerce|_dashboards|_media|_applications|_structural|main|core)\.scss$/.test(
+        file,
+      ),
   );
   for (const file of scssFiles) {
     const scss = readFileSync(file, 'utf8');
@@ -202,7 +253,7 @@ test('entire showcase site uses Outgrid layouts and grids without custom grid/fl
   assert.doesNotMatch(globalCss, /grid-template-columns:/);
 
   for (const file of astroFiles) {
-    if (/Brand\.astro|CodeSample\.astro/.test(file)) continue;
+    if (/Brand\.astro|CodeSample\.astro|RecipeShowcaseCard\.astro/.test(file)) continue;
     const content = readFileSync(file, 'utf8');
     assert.match(content, /\bog-(?:layout|grid)\b/, `${file} should use Outgrid layout or grid classes`);
   }
@@ -210,14 +261,12 @@ test('entire showcase site uses Outgrid layouts and grids without custom grid/fl
   for (const bp of ['mobile', 'medium', 'wide']) {
     assert.ok(previewCss.includes(`[data-preview-bp="${bp}"]`), `Missing ${bp} preview styles`);
   }
-  for (const recipe of recipes) {
-    if (!['gallery', 'cards', 'stack'].includes(recipe)) {
-      assert.ok(previewCss.includes(`.og-layout--${recipe}`), `Preview styles missing ${recipe}`);
-    }
-  }
+  assert.ok(previewCss.includes('--_og-cols'), 'Preview styles should use global --_og-cols engine variables');
 
   const layouts = readFileSync(join(root, 'dist/layouts/index.html'), 'utf8');
   assert.match(layouts, /id="viewport-lab"/);
+  assert.match(layouts, /id="catalog-filter"/);
+  assert.match(layouts, /data-filter-search/);
   assert.match(layouts, /id="container-queries"/);
   assert.match(layouts, /og-container/);
   assert.match(layouts, /data-preview-toolbar/);

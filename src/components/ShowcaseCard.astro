@@ -5,9 +5,19 @@ interface Props {
   description?: string;
   id?: string;
   preview?: boolean;
+  category?: string;
+  searchText?: string;
 }
 
-const { title, eyebrow, description, id, preview = false } = Astro.props;
+const {
+  title,
+  eyebrow,
+  description,
+  id,
+  preview = false,
+  category,
+  searchText,
+} = Astro.props;
 const breakpoints = [
   { key: 'auto', label: 'Auto (live)' },
   { key: 'mobile', label: '< 768px' },
@@ -16,7 +26,12 @@ const breakpoints = [
 ];
 ---
 
-<article class="showcase-card min-w-0" id={id}>
+<article
+  class="showcase-card min-w-0"
+  id={id}
+  data-category={category}
+  data-search={searchText ?? `${title} ${eyebrow ?? ''} ${description ?? ''}`.toLowerCase()}
+>
   <header class="showcase-card__header og-layout og-layout--split og-layout--items-end">
     <div class="og-area og-area--left">
       {eyebrow && <p class="eyebrow">{eyebrow}</p>}

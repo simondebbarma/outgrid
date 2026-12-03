@@ -1,0 +1,124 @@
+@use "../variables";
+
+$og-md: variables.$break-medium !default;
+$og-lg: variables.$break-large !default;
+
+@mixin _og-tier-base {
+  grid-template-columns: var(--og-columns, var(--_og-cols, 1fr));
+  grid-template-rows: var(--og-rows, var(--_og-rows, auto));
+  grid-template-areas: var(--og-template, var(--_og-tpl, none));
+}
+
+@mixin _og-tier-md {
+  grid-template-columns: var(
+    --og-columns-md,
+    var(--_og-cols-md, var(--og-columns, var(--_og-cols, 1fr)))
+  );
+  grid-template-rows: var(
+    --og-rows-md,
+    var(--_og-rows-md, var(--og-rows, var(--_og-rows, auto)))
+  );
+  grid-template-areas: var(
+    --og-template-md,
+    var(--_og-tpl-md, var(--og-template, var(--_og-tpl, none)))
+  );
+}
+
+@mixin _og-tier-lg {
+  grid-template-columns: var(
+    --og-columns-lg,
+    var(
+      --og-columns-md,
+      var(
+        --_og-cols-lg,
+        var(--_og-cols-md, var(--og-columns, var(--_og-cols, 1fr)))
+      )
+    )
+  );
+  grid-template-rows: var(
+    --og-rows-lg,
+    var(
+      --og-rows-md,
+      var(--_og-rows-lg, var(--_og-rows-md, var(--og-rows, var(--_og-rows, auto))))
+    )
+  );
+  grid-template-areas: var(
+    --og-template-lg,
+    var(
+      --og-template-md,
+      var(
+        --_og-tpl-lg,
+        var(--_og-tpl-md, var(--og-template, var(--_og-tpl, none)))
+      )
+    )
+  );
+}
+
+.og-layout {
+  --_og-cols: initial;
+  --_og-rows: initial;
+  --_og-tpl: initial;
+  --_og-cols-md: initial;
+  --_og-rows-md: initial;
+  --_og-tpl-md: initial;
+  --_og-cols-lg: initial;
+  --_og-rows-lg: initial;
+  --_og-tpl-lg: initial;
+  display: grid;
+  gap: var(--og-gap, 1rem);
+  grid-auto-flow: var(--og-auto-flow, row);
+  @include _og-tier-base;
+}
+
+@media screen and (min-width: $og-md) {
+  .og-layout {
+    @include _og-tier-md;
+  }
+}
+
+@media screen and (min-width: $og-lg) {
+  .og-layout {
+    @include _og-tier-lg;
+  }
+}
+
+@supports (container-type: inline-size) {
+  :is(.og-container, .og-layout--container) {
+    container-name: og-layout;
+    container-type: inline-size;
+
+    .og-layout {
+      @include _og-tier-base;
+    }
+
+    .og-grid--cols-2,
+    .og-grid--cols-3,
+    .og-grid--cols-4 {
+      grid-template-columns: var(--og-columns, 1fr);
+    }
+  }
+
+  @container og-layout (min-width: #{$og-md}) {
+    :is(.og-container, .og-layout--container) .og-layout {
+      @include _og-tier-md;
+    }
+
+    :is(.og-container, .og-layout--container) .og-grid--cols-2 {
+      grid-template-columns: var(--og-columns-md, repeat(2, minmax(0, 1fr)));
+    }
+
+    :is(.og-container, .og-layout--container) .og-grid--cols-3 {
+      grid-template-columns: var(--og-columns-md, repeat(3, minmax(0, 1fr)));
+    }
+
+    :is(.og-container, .og-layout--container) .og-grid--cols-4 {
+      grid-template-columns: var(--og-columns-md, repeat(4, minmax(0, 1fr)));
+    }
+  }
+
+  @container og-layout (min-width: #{$og-lg}) {
+    :is(.og-container, .og-layout--container) .og-layout {
+      @include _og-tier-lg;
+    }
+  }
+}

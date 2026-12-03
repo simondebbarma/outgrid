@@ -1,0 +1,37 @@
+.og-frame {
+  min-height: 100dvh;
+}
+
+.og-sticky {
+  position: sticky;
+  top: var(--og-sticky-top, 1rem);
+  align-self: start;
+}
+
+.og-scroll {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.og-ratio {
+  aspect-ratio: var(--og-ratio, 16 / 9);
+}
+
+.og-ratio--16x9 {
+  aspect-ratio: 16 / 9;
+}
+
+.og-ratio--4x3 {
+  aspect-ratio: 4 / 3;
+}
+
+.og-ratio--1x1 {
+  aspect-ratio: 1 / 1;
+}
+
+.og-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--og-gap, 0.75rem);
+  align-items: center;
+}

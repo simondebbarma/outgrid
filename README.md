@@ -1,10 +1,11 @@
 # Outgrid
 
-> Ready-made, semantic CSS Grid page layouts with zero JavaScript—1.8 KB gzipped.
+> Ready-made, semantic CSS Grid page layouts with zero JavaScript—2.5 KB gzipped.
 
 Started in 2020 as an indie Sass grid experiment and modernized into a clean CSS Grid contract, Outgrid gives dashboards, checkouts, docs, galleries, and editorial pages named regions (`main`, `sidebar`, `purchase`) instead of brittle column math.
 
-- **Live layout catalog (20 recipes):** [simondebbarma.github.io/outgrid/layouts/](https://simondebbarma.github.io/outgrid/layouts/)
+- **Live layout catalog (50 recipes + 5 primitives):** [simondebbarma.github.io/outgrid/layouts/](https://simondebbarma.github.io/outgrid/layouts/)
+- **Practical guides & recipes:** [simondebbarma.github.io/outgrid/guides/](https://simondebbarma.github.io/outgrid/guides/)
 - **Layout contract & custom properties:** [simondebbarma.github.io/outgrid/contract/](https://simondebbarma.github.io/outgrid/contract/)
 - **Classic 2020 utilities:** [simondebbarma.github.io/outgrid/components/](https://simondebbarma.github.io/outgrid/components/)
 
@@ -18,8 +19,8 @@ Drop the lean core stylesheet directly into `<head>` for instant prototyping (ze
 
 | Bundle | Includes | Raw | Gzipped |
 | --- | --- | --- | --- |
-| [`css/outgrid-core.min.css`](css/outgrid-core.min.css) | 20 layouts, opt-in container queries, grid/area helpers (no reset) | `19.8 KB` | **`1.8 KB`** |
-| [`css/outgrid.css`](css/outgrid.css) (`outgrid.min.css`) | Core + original 2020 unprefixed utilities & reset | `53.8 KB` (`42.3 KB` min) | **`8.0 KB`** (`7.2 KB` min) |
+| [`css/outgrid-core.min.css`](css/outgrid-core.min.css) | 50 layouts, 5 primitives, opt-in container queries, grid/area helpers (no reset) | `16.3 KB` | **`2.5 KB`** |
+| [`css/outgrid.css`](css/outgrid.css) (`outgrid.min.css`) | Core + original 2020 unprefixed utilities & reset | `49.3 KB` (`38.9 KB` min) | **`8.6 KB`** (`7.9 KB` min) |
 
 ## Before / after checkout example
 
@@ -43,14 +44,16 @@ With Outgrid:
 </section>
 ```
 
-## Page layouts (20 recipes in 6 categories)
+## Page layouts (50 recipes in 6 categories)
 
-- **Editorial & Content:** `.og-layout--blog`, `.og-layout--split`, `.og-layout--comparison`, `.og-layout--feed`
-- **Commerce & Conversion:** `.og-layout--product`, `.og-layout--checkout`, `.og-layout--pricing`
-- **Dashboards & Workspaces:** `.og-layout--dashboard`, `.og-layout--master-detail`
-- **Media & Showcase:** `.og-layout--hero`, `.og-layout--gallery`, `.og-layout--bento`
-- **Applications & Documentation:** `.og-layout--shell`, `.og-layout--docs`, `.og-layout--holy-grail`, `.og-layout--settings`
-- **Structural & Composition:** `.og-layout--bar`, `.og-layout--band`, `.og-layout--cards`, `.og-layout--stack`
+- **Editorial & Content (9):** `.og-layout--blog`, `--split`, `--comparison`, `--feed`, `--changelog`, `--magazine`, `--newsletter`, `--glossary`, `--case-study`
+- **Commerce & Conversion (8):** `.og-layout--product`, `--checkout`, `--pricing`, `--catalog`, `--cart`, `--order-status`, `--upsell`, `--storefront`
+- **Dashboards & Workspaces (8):** `.og-layout--dashboard`, `--master-detail`, `--analytics`, `--kanban`, `--monitor`, `--calendar`, `--table-view`, `--overview`
+- **Media & Showcase (8):** `.og-layout--hero`, `--gallery`, `--bento`, `--video`, `--profile`, `--portfolio`, `--audio`, `--lightbox`
+- **Applications & Documentation (9):** `.og-layout--shell`, `--docs`, `--holy-grail`, `--settings`, `--auth`, `--inbox`, `--wizard`, `--ide`, `--chat`
+- **Structural & Composition (8):** `.og-layout--bar`, `--band`, `--cards`, `--stack`, `--center`, `--footer`, `--sidebar-right`, `--mosaic`
+
+Plus 5 zero-JS structural primitives in core: `.og-frame`, `.og-sticky`, `.og-scroll`, `.og-ratio` (`--16x9`, `--4x3`, `--1x1`), and `.og-cluster`.
 
 Every recipe stacks in source order below `768px`, enters its named template at `768px`, and refines wide tracks or three-column templates at `1200px`. Wrap nested widgets in `.og-container` (`container-type: inline-size`; also aliased as `.og-layout--container`) to switch breakpoints by container width instead of viewport width.
 

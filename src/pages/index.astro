@@ -86,8 +86,8 @@ const cssSample = `.documentation {
   </section>
 
   <div class="page-shell metric-strip og-grid og-grid--cols-4 og-layout--flush" aria-label="Framework highlights">
-    <div class="metric og-area"><strong>1.8 KB</strong><span>Gzipped core CSS</span></div>
-    <div class="metric og-area"><strong>20</strong><span>Organized layouts</span></div>
+    <div class="metric og-area"><strong>2.5 KB</strong><span>Gzipped core CSS</span></div>
+    <div class="metric og-area"><strong>50</strong><span>Organized layouts</span></div>
     <div class="metric og-area"><strong>6</strong><span>Layout categories</span></div>
     <div class="metric og-area"><strong>0</strong><span>Runtime dependencies</span></div>
   </div>
@@ -143,7 +143,7 @@ const cssSample = `.documentation {
         <span class="use-case-card__tag">01 · Zero-build &amp; SSR</span>
         <div>
           <h3>Rails, Django, HTMX, static HTML.</h3>
-          <p>Drop in one <code>1.8 KB</code> stylesheet tag instead of wiring up a CSS pipeline just for page structure.</p>
+          <p>Drop in one <code>2.5 KB</code> stylesheet tag instead of wiring up a CSS pipeline just for page structure.</p>
         </div>
       </article>
       <article class="use-case-card og-area d-flex flex-col jcsb">
@@ -194,15 +194,15 @@ const cssSample = `.documentation {
       <p class="og-area og-area--right">Outgrid is a CSS framework with zero JavaScript runtime. Link directly from GitHub Pages for prototyping or host the compiled CSS locally.</p>
     </div>
     <div class="mb-3">
-      <CodeSample label="Instant prototype <link> (1.8 KB gzipped)" code={linkSample} />
+      <CodeSample label="Instant prototype <link> (2.5 KB gzipped)" code={linkSample} />
     </div>
     <div class="install-steps og-grid og-grid--cols-3 og-layout--flush">
       <article class="og-area">
         <span>01</span>
         <h3>Add the CSS</h3>
         <p>
-          <a href={coreStylesheetUrl} download="outgrid-core.min.css">outgrid-core.min.css</a> (<code>19.8 KB</code> raw · <code>1.8 KB</code> gzip, layouts only, no reset) or{' '}
-          <a href={fullStylesheetUrl} download="outgrid.css">outgrid.css</a> (<code>53.8 KB</code> raw · <code>8.0 KB</code> gzip, includes 2020 utilities), or run{' '}
+          <a href={coreStylesheetUrl} download="outgrid-core.min.css">outgrid-core.min.css</a> (<code>16.3 KB</code> raw · <code>2.5 KB</code> gzip, layouts &amp; primitives only, no reset) or{' '}
+          <a href={fullStylesheetUrl} download="outgrid.css">outgrid.css</a> (<code>49.3 KB</code> raw · <code>8.6 KB</code> gzip, includes 2020 utilities), or run{' '}
           <code>npm run build:css</code>.
         </p>
       </article>
@@ -229,11 +229,11 @@ const cssSample = `.documentation {
         <p>
           Outgrid began in 2020 as an indie Sass utility experiment for building CSS Grid pages quickly.
           Today its modern core (<code>outgrid-core.min.css</code>) distills those years of layout patterns into
-          20 named compositions, opt-in container queries, and custom-property boundaries—while preserving
+          50 named compositions, 5 structural primitives, opt-in container queries, and custom-property boundaries—while preserving
           the original <a class="underline" href={`${base}components/`}>2020 classic utilities</a> in <code>outgrid.css</code>.
         </p>
         <div class="button-row d-flex flex-wrap aic gg-2">
-          <a class="site-button site-button--primary d-inflex aic jcc" href={`${base}layouts/`}>Browse 20 layouts</a>
+          <a class="site-button site-button--primary d-inflex aic jcc" href={`${base}layouts/`}>Browse 50 layouts</a>
           <a class="site-button site-button--secondary d-inflex aic jcc" href={`${base}contract/`}>How it works</a>
         </div>
       </div>

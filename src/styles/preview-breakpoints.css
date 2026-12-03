@@ -1,6 +1,7 @@
 /*
  * Showcase-only breakpoint preview overrides so users can inspect <768px,
- * 768px+, and 1200px+ recipe behavior without resizing the browser window.
+ * 768px+, and 1200px+ recipe behavior across all 50 Outgrid layouts without
+ * resizing the browser window.
  */
 
 [data-preview-bp="mobile"] {
@@ -12,23 +13,15 @@
 }
 
 [data-preview-bp="mobile"] .og-layout {
-  grid-template-columns: var(--og-columns, 1fr) !important;
-  grid-template-rows: var(--og-rows, auto) !important;
-  grid-template-areas: var(--og-template, none) !important;
+  grid-template-columns: var(--og-columns, var(--_og-cols, 1fr)) !important;
+  grid-template-rows: var(--og-rows, var(--_og-rows, auto)) !important;
+  grid-template-areas: var(--og-template, var(--_og-tpl, none)) !important;
 }
 
 [data-preview-bp="mobile"] .og-grid--cols-2,
 [data-preview-bp="mobile"] .og-grid--cols-3,
 [data-preview-bp="mobile"] .og-grid--cols-4 {
   grid-template-columns: 1fr !important;
-}
-
-[data-preview-bp="mobile"] .og-layout--gallery {
-  --og-columns: repeat(auto-fit, minmax(min(100%, var(--og-min-track, 15rem)), 1fr));
-}
-
-[data-preview-bp="mobile"] .og-layout--cards {
-  --og-columns: repeat(auto-fit, minmax(min(100%, var(--og-min-track, 17rem)), 1fr));
 }
 
 [data-preview-bp="mobile"] .og-layout--shell,
@@ -74,242 +67,55 @@
   grid-template-columns: var(--og-columns-md, repeat(4, minmax(0, 1fr)));
 }
 
-[data-preview-bp="medium"] .og-layout--blog,
-[data-preview-bp="wide"] .og-layout--blog {
-  grid-template-areas: var(--og-template-md, "left main right");
-  grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
+[data-preview-bp="medium"] .og-layout {
+  grid-template-columns: var(
+    --og-columns-md,
+    var(--_og-cols-md, var(--og-columns, var(--_og-cols, 1fr)))
+  ) !important;
+  grid-template-rows: var(
+    --og-rows-md,
+    var(--_og-rows-md, var(--og-rows, var(--_og-rows, auto)))
+  ) !important;
+  grid-template-areas: var(
+    --og-template-md,
+    var(--_og-tpl-md, var(--og-template, var(--_og-tpl, none)))
+  ) !important;
 }
 
-[data-preview-bp="medium"] .og-layout--blog {
-  grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(10rem, 1fr) minmax(0, 3fr) minmax(10rem, 1fr)));
-}
-
-[data-preview-bp="wide"] .og-layout--blog {
-  grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(12rem, 1fr) minmax(0, 4fr) minmax(12rem, 1fr))));
-}
-
-[data-preview-bp="medium"] .og-layout--split,
-[data-preview-bp="wide"] .og-layout--split {
-  grid-template-areas: var(--og-template-md, "left right");
-  grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-}
-
-[data-preview-bp="medium"] .og-layout--split {
-  grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(0, 1fr) minmax(0, 1fr)));
-}
-
-[data-preview-bp="wide"] .og-layout--split {
-  grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(0, 1.25fr) minmax(0, 1fr))));
-}
-
-[data-preview-bp="medium"] .og-layout--dashboard,
-[data-preview-bp="wide"] .og-layout--dashboard {
-  grid-template-areas: var(--og-template-md, "header header" "sidebar main" "footer footer");
-  grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-}
-
-[data-preview-bp="medium"] .og-layout--dashboard {
-  grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(12rem, 1fr) minmax(0, 4fr)));
-}
-
-[data-preview-bp="wide"] .og-layout--dashboard {
-  grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(14rem, 1fr) minmax(0, 5fr))));
-}
-
-[data-preview-bp="medium"] .og-layout--hero,
-[data-preview-bp="wide"] .og-layout--hero {
-  grid-template-areas: var(--og-template-md, "main media" "overlay media");
-  grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-}
-
-[data-preview-bp="medium"] .og-layout--hero {
-  grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(0, 1fr) minmax(0, 1fr)));
-}
-
-[data-preview-bp="wide"] .og-layout--hero {
-  grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(0, 1fr) minmax(0, 1fr))));
-}
-
-[data-preview-bp="medium"] .og-layout--product,
-[data-preview-bp="wide"] .og-layout--product {
-  grid-template-areas: var(--og-template-md, "media details" "media purchase");
-  grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-}
-
-[data-preview-bp="medium"] .og-layout--product {
-  grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(14rem, 1fr) minmax(16rem, 1.5fr)));
-}
-
-[data-preview-bp="wide"] .og-layout--product {
-  grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(16rem, 1fr) minmax(18rem, 1.5fr))));
-}
-
-[data-preview-bp="medium"] .og-layout--shell,
-[data-preview-bp="wide"] .og-layout--shell {
-  grid-template-areas: var(--og-template-md, "navigation navigation" "toolbar main" "status status");
-  grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-}
-
-[data-preview-bp="medium"] .og-layout--shell {
-  grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(10rem, 1fr) minmax(0, 5fr)));
-}
-
-[data-preview-bp="wide"] .og-layout--shell {
-  grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(12rem, 1fr) minmax(0, 6fr))));
-}
-
-[data-preview-bp="medium"] .og-layout--comparison,
-[data-preview-bp="wide"] .og-layout--comparison {
-  grid-template-areas: var(--og-template-md, "left right" "footer footer");
-  grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-}
-
-[data-preview-bp="medium"] .og-layout--comparison {
-  grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(0, 1fr) minmax(0, 1fr)));
-}
-
-[data-preview-bp="wide"] .og-layout--comparison {
-  grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(0, 1fr) minmax(0, 1fr))));
-}
-
-[data-preview-bp="medium"] .og-layout--master-detail {
-  grid-template-areas: var(--og-template-md, "sidebar main" "toolbar toolbar");
-  grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(12rem, 1fr) minmax(0, 3fr)));
-  grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-}
-
-[data-preview-bp="wide"] .og-layout--master-detail {
-  grid-template-areas: var(--og-template-lg, "sidebar main toolbar");
-  grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(12rem, 1fr) minmax(0, 3fr) minmax(12rem, 1fr))));
-  grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-}
-
-[data-preview-bp="medium"] .og-layout--docs,
-[data-preview-bp="wide"] .og-layout--docs {
-  grid-template-areas: var(--og-template-md, "navigation main sidebar");
-  grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-}
-
-[data-preview-bp="medium"] .og-layout--docs {
-  grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(10rem, 1fr) minmax(0, 3fr) minmax(9rem, 1fr)));
-}
-
-[data-preview-bp="wide"] .og-layout--docs {
-  grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(12rem, 1fr) minmax(0, 4fr) minmax(10rem, 1fr))));
-}
-
-[data-preview-bp="medium"] .og-layout--checkout,
-[data-preview-bp="wide"] .og-layout--checkout {
-  grid-template-areas: var(--og-template-md, "main sidebar" "main purchase");
-  grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-}
-
-[data-preview-bp="medium"] .og-layout--checkout {
-  grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(0, 2fr) minmax(16rem, 1fr)));
-}
-
-[data-preview-bp="wide"] .og-layout--checkout {
-  grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(0, 3fr) minmax(18rem, 1fr))));
-}
-
-[data-preview-bp="medium"] .og-layout--holy-grail {
-  grid-template-areas: var(--og-template-md, "header header" "navigation main" "sidebar sidebar" "footer footer");
-  grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(11rem, 1fr) minmax(0, 3.5fr)));
-  grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-}
-
-[data-preview-bp="wide"] .og-layout--holy-grail {
-  grid-template-areas: var(--og-template-lg, "header header header" "navigation main sidebar" "footer footer footer");
-  grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(11rem, 1fr) minmax(0, 4fr) minmax(12rem, 1fr))));
-  grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-}
-
-[data-preview-bp="medium"] .og-layout--bento {
-  grid-template-areas: var(--og-template-md, "main media" "details overlay");
-  grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(0, 1.3fr) minmax(0, 1fr)));
-  grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-}
-
-[data-preview-bp="wide"] .og-layout--bento {
-  grid-template-areas: var(--og-template-lg, "main media details" "main overlay details");
-  grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr))));
-  grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-}
-
-[data-preview-bp="medium"] .og-layout--pricing {
-  grid-template-areas: var(--og-template-md, "header header" "main main" "left right" "footer footer");
-  grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(0, 1fr) minmax(0, 1fr)));
-  grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-}
-
-[data-preview-bp="wide"] .og-layout--pricing {
-  grid-template-areas: var(--og-template-lg, "header header header" "left main right" "footer footer footer");
-  grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr))));
-  grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-}
-
-[data-preview-bp="medium"] .og-layout--feed {
-  grid-template-areas: var(--og-template-md, "header header" "navigation main" "navigation sidebar");
-  grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(11rem, 1fr) minmax(0, 3fr)));
-  grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-}
-
-[data-preview-bp="wide"] .og-layout--feed {
-  grid-template-areas: var(--og-template-lg, "header header header" "navigation main sidebar");
-  grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(12rem, 1fr) minmax(0, 2.8fr) minmax(14rem, 1fr))));
-  grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-}
-
-[data-preview-bp="medium"] .og-layout--settings {
-  grid-template-areas: var(--og-template-md, "header header" "navigation main" "footer footer");
-  grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(12rem, 1fr) minmax(0, 3fr)));
-  grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-}
-
-[data-preview-bp="wide"] .og-layout--settings {
-  grid-template-areas: var(--og-template-lg, "header header" "navigation main" "navigation footer");
-  grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(14rem, 1fr) minmax(0, 3.5fr))));
-  grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-}
-
-[data-preview-bp="medium"] .og-layout--bar,
-[data-preview-bp="wide"] .og-layout--bar {
-  grid-template-areas: var(--og-template-md, "left main right");
-  grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-  align-items: center;
-}
-
-[data-preview-bp="medium"] .og-layout--bar {
-  grid-template-columns: var(--og-columns-md, var(--og-columns, auto minmax(0, 1fr) auto));
-}
-
-[data-preview-bp="wide"] .og-layout--bar {
-  grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, auto minmax(0, 1fr) auto)));
-}
-
-[data-preview-bp="medium"] .og-layout--band,
-[data-preview-bp="wide"] .og-layout--band {
-  grid-template-areas: var(--og-template-md, "left right");
-  grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-  align-items: center;
-}
-
-[data-preview-bp="medium"] .og-layout--band {
-  grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(0, 0.75fr) minmax(0, 1.25fr)));
-}
-
-[data-preview-bp="wide"] .og-layout--band {
-  grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(0, 0.75fr) minmax(0, 1.25fr))));
+[data-preview-bp="wide"] .og-layout {
+  grid-template-columns: var(
+    --og-columns-lg,
+    var(
+      --og-columns-md,
+      var(--_og-cols-lg, var(--_og-cols-md, var(--og-columns, var(--_og-cols, 1fr))))
+    )
+  ) !important;
+  grid-template-rows: var(
+    --og-rows-lg,
+    var(
+      --og-rows-md,
+      var(--_og-rows-lg, var(--_og-rows-md, var(--og-rows, var(--_og-rows, auto))))
+    )
+  ) !important;
+  grid-template-areas: var(
+    --og-template-lg,
+    var(
+      --og-template-md,
+      var(--_og-tpl-lg, var(--_og-tpl-md, var(--og-template, var(--_og-tpl, none))))
+    )
+  ) !important;
 }
 
 [data-preview-bp="medium"] .og-layout--gallery,
-[data-preview-bp="medium"] .og-layout--cards {
+[data-preview-bp="medium"] .og-layout--cards,
+[data-preview-bp="medium"] .og-layout--mosaic {
   max-width: 48rem;
   margin-inline: auto;
 }
 
 [data-preview-bp="wide"] .og-layout--gallery,
-[data-preview-bp="wide"] .og-layout--cards {
+[data-preview-bp="wide"] .og-layout--cards,
+[data-preview-bp="wide"] .og-layout--mosaic {
   max-width: none;
 }
 

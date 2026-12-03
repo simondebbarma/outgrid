@@ -1,0 +1,67 @@
+@use "../core/recipe-mixin" as *;
+
+@include og-recipe(
+  dashboard,
+  $tpl: "header" "sidebar" "main" "footer",
+  $tpl-md: "header header" "sidebar main" "footer footer",
+  $cols-md: minmax(12rem, 1fr) minmax(0, 4fr),
+  $cols-lg: minmax(14rem, 1fr) minmax(0, 5fr)
+);
+
+@include og-recipe(
+  master-detail,
+  $tpl: "sidebar" "main" "toolbar",
+  $tpl-md: "sidebar main" "toolbar toolbar",
+  $cols-md: minmax(12rem, 1fr) minmax(0, 3fr),
+  $tpl-lg: "sidebar main toolbar",
+  $cols-lg: minmax(12rem, 1fr) minmax(0, 3fr) minmax(12rem, 1fr)
+);
+
+@include og-recipe(
+  analytics,
+  $tpl: "header" "toolbar" "main" "sidebar",
+  $tpl-md: "header" "toolbar" "main" "sidebar",
+  $cols-md: minmax(0, 1fr),
+  $tpl-lg: "header header" "toolbar toolbar" "main sidebar",
+  $cols-lg: minmax(0, 3fr) minmax(16rem, 1fr)
+);
+
+@include og-recipe(
+  kanban,
+  $tpl: "header" "toolbar" "main",
+  $tpl-md: "header" "toolbar" "main",
+  $cols-md: minmax(0, 1fr),
+  $rows-md: auto auto minmax(0, 1fr)
+);
+
+@include og-recipe(
+  monitor,
+  $tpl: "header" "main" "status" "footer",
+  $tpl-md: "header header" "main status" "footer footer",
+  $cols-md: minmax(0, 2.2fr) minmax(15rem, 1fr),
+  $cols-lg: minmax(0, 3fr) minmax(18rem, 1fr)
+);
+
+@include og-recipe(
+  calendar,
+  $tpl: "header" "toolbar" "sidebar" "main",
+  $tpl-md: "header header" "sidebar toolbar" "sidebar main",
+  $cols-md: minmax(14rem, 16rem) minmax(0, 1fr),
+  $cols-lg: minmax(15rem, 18rem) minmax(0, 1fr)
+);
+
+@include og-recipe(
+  table-view,
+  $tpl: "header" "toolbar" "main" "footer",
+  $tpl-md: "header toolbar" "main main" "footer footer",
+  $cols-md: minmax(0, 1fr) auto,
+  $cols-lg: minmax(0, 1fr) minmax(18rem, auto)
+);
+
+@include og-recipe(
+  overview,
+  $tpl: "header" "left" "right" "main",
+  $tpl-md: "header header" "left right" "main main",
+  $cols-md: minmax(0, 1fr) minmax(0, 1fr),
+  $cols-lg: minmax(0, 1.15fr) minmax(0, 1fr)
+);

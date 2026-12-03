@@ -1,0 +1,73 @@
+@use "../core/recipe-mixin" as *;
+
+@include og-recipe(
+  blog,
+  $tpl: "main" "left" "right",
+  $tpl-md: "left main right",
+  $cols-md: minmax(10rem, 1fr) minmax(0, 3fr) minmax(10rem, 1fr),
+  $cols-lg: minmax(12rem, 1fr) minmax(0, 4fr) minmax(12rem, 1fr)
+);
+
+@include og-recipe(
+  split,
+  $tpl: "left" "right",
+  $tpl-md: "left right",
+  $cols-md: minmax(0, 1fr) minmax(0, 1fr),
+  $cols-lg: minmax(0, 1.25fr) minmax(0, 1fr)
+);
+
+@include og-recipe(
+  comparison,
+  $tpl: "left" "right" "footer",
+  $tpl-md: "left right" "footer footer",
+  $cols-md: minmax(0, 1fr) minmax(0, 1fr),
+  $cols-lg: minmax(0, 1fr) minmax(0, 1fr)
+);
+
+@include og-recipe(
+  feed,
+  $tpl: "header" "main" "navigation" "sidebar",
+  $tpl-md: "header header" "navigation main" "navigation sidebar",
+  $cols-md: minmax(11rem, 1fr) minmax(0, 3fr),
+  $tpl-lg: "header header header" "navigation main sidebar",
+  $cols-lg: minmax(12rem, 1fr) minmax(0, 2.8fr) minmax(14rem, 1fr)
+);
+
+@include og-recipe(
+  changelog,
+  $tpl: "left" "main",
+  $tpl-md: "left main",
+  $cols-md: minmax(10rem, 12rem) minmax(0, 1fr),
+  $cols-lg: minmax(12rem, 14rem) minmax(0, 48rem)
+);
+
+@include og-recipe(
+  magazine,
+  $tpl: "header" "main" "sidebar" "left" "right",
+  $tpl-md: "header header" "main sidebar" "left right",
+  $cols-md: minmax(0, 1.5fr) minmax(12rem, 1fr),
+  $cols-lg: minmax(0, 1.75fr) minmax(14rem, 1fr)
+);
+
+@include og-recipe(
+  newsletter,
+  $tpl: "header" "main" "footer",
+  $tpl-md: ". header ." ". main ." ". footer .",
+  $cols-md: minmax(0, 1fr) minmax(0, 42rem) minmax(0, 1fr)
+);
+
+@include og-recipe(
+  glossary,
+  $tpl: "navigation" "main",
+  $tpl-md: "navigation main",
+  $cols-md: minmax(11rem, 12rem) minmax(0, 1fr),
+  $cols-lg: minmax(12rem, 14rem) minmax(0, 1fr)
+);
+
+@include og-recipe(
+  case-study,
+  $tpl: "header" "details" "main" "media",
+  $tpl-md: "header header" "details main" "media media",
+  $cols-md: minmax(13rem, 1fr) minmax(0, 2fr),
+  $cols-lg: minmax(16rem, 1fr) minmax(0, 2.5fr)
+);

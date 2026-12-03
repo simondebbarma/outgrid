@@ -1,0 +1,80 @@
+@use "../core/recipe-mixin" as *;
+
+@include og-recipe(
+  shell,
+  $tpl: "navigation" "toolbar" "main" "status",
+  $tpl-md: "navigation navigation" "toolbar main" "status status",
+  $cols-md: minmax(10rem, 1fr) minmax(0, 5fr),
+  $cols-lg: minmax(12rem, 1fr) minmax(0, 6fr)
+) {
+  min-height: 100vh;
+}
+
+@include og-recipe(
+  docs,
+  $tpl: "navigation" "main" "sidebar",
+  $tpl-md: "navigation main sidebar",
+  $cols-md: minmax(10rem, 1fr) minmax(0, 3fr) minmax(9rem, 1fr),
+  $cols-lg: minmax(12rem, 1fr) minmax(0, 4fr) minmax(10rem, 1fr)
+);
+
+@include og-recipe(
+  holy-grail,
+  $tpl: "header" "main" "navigation" "sidebar" "footer",
+  $tpl-md: "header header" "navigation main" "sidebar sidebar" "footer footer",
+  $cols-md: minmax(11rem, 1fr) minmax(0, 3.5fr),
+  $tpl-lg: "header header header" "navigation main sidebar" "footer footer footer",
+  $cols-lg: minmax(11rem, 1fr) minmax(0, 4fr) minmax(12rem, 1fr)
+);
+
+@include og-recipe(
+  settings,
+  $tpl: "header" "navigation" "main" "footer",
+  $tpl-md: "header header" "navigation main" "footer footer",
+  $cols-md: minmax(12rem, 1fr) minmax(0, 3fr),
+  $tpl-lg: "header header" "navigation main" "navigation footer",
+  $cols-lg: minmax(14rem, 1fr) minmax(0, 3.5fr)
+);
+
+@include og-recipe(
+  auth,
+  $tpl: "main" "media" "footer",
+  $tpl-md: "main media" "footer media",
+  $cols-md: minmax(20rem, 1fr) minmax(0, 1fr),
+  $cols-lg: minmax(24rem, 1fr) minmax(0, 1.25fr)
+);
+
+@include og-recipe(
+  inbox,
+  $tpl: "navigation" "toolbar" "sidebar" "main",
+  $tpl-md: "navigation toolbar" "navigation sidebar" "navigation main",
+  $cols-md: minmax(11rem, 13rem) minmax(0, 1fr),
+  $tpl-lg: "navigation sidebar toolbar" "navigation sidebar main",
+  $cols-lg: minmax(11rem, 13rem) minmax(16rem, 19rem) minmax(0, 1fr)
+);
+
+@include og-recipe(
+  wizard,
+  $tpl: "header" "main" "sidebar" "footer",
+  $tpl-md: "header header" "main sidebar" "footer sidebar",
+  $cols-md: minmax(0, 1.8fr) minmax(15rem, 1fr),
+  $cols-lg: minmax(0, 2.2fr) minmax(18rem, 1fr)
+);
+
+@include og-recipe(
+  ide,
+  $tpl: "navigation" "main" "sidebar" "status",
+  $tpl-md: "navigation main" "sidebar sidebar" "status status",
+  $cols-md: minmax(12rem, 14rem) minmax(0, 1fr),
+  $tpl-lg: "navigation main sidebar" "status status status",
+  $cols-lg: minmax(13rem, 15rem) minmax(0, 1fr) minmax(14rem, 17rem)
+);
+
+@include og-recipe(
+  chat,
+  $tpl: "sidebar" "header" "main" "footer",
+  $tpl-md: "sidebar header" "sidebar main" "sidebar footer",
+  $cols-md: minmax(13rem, 15rem) minmax(0, 1fr),
+  $rows-md: auto minmax(0, 1fr) auto,
+  $cols-lg: minmax(15rem, 18rem) minmax(0, 1fr)
+);

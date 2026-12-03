@@ -83,7 +83,7 @@ const accessibleDomSnippet = `<!-- DOM order matches keyboard & screen-reader pr
   <footer class="og-area og-area--footer">Footer</footer>
 </div>`;
 
-const classicMockupSnippet = `<!-- outgrid.css (8.0 KB gzipped) includes Meyer reset + unprefixed helpers -->
+const classicMockupSnippet = `<!-- outgrid.css (8.6 KB gzipped) includes Meyer reset + unprefixed helpers -->
 <link rel="stylesheet" href="https://simondebbarma.github.io/outgrid/css/outgrid.css" />
 
 <nav class="nav-3 p-2 background-white border">
@@ -124,14 +124,14 @@ const classicMockupSnippet = `<!-- outgrid.css (8.0 KB gzipped) includes Meyer r
       <div class="guide-grid og-layout og-layout--band og-layout--items-start">
         <div class="og-area og-area--left">
           <p class="eyebrow">01 / Server-rendered &amp; zero-build apps</p>
-          <h2 id="guide-zero-build">One 1.8 KB link instead of a CSS build pipeline.</h2>
+          <h2 id="guide-zero-build">One 2.5 KB link instead of a CSS build pipeline.</h2>
           <p class="guide-copy">
             In Rails, Django, Laravel, Go templates with HTMX, or plain HTML tools, spinning up Node,
             PostCSS, and Tailwind just to arrange a header, sidebar, main pane, and footer adds real maintenance cost.
           </p>
           <p class="guide-copy">
-            Because <code>outgrid-core.min.css</code> is <code>1.8 KB</code> gzipped with zero JavaScript,
-            one stylesheet tag gives you twenty responsive templates immediately. Save the starter on the right as
+            Because <code>outgrid-core.min.css</code> is <code>2.5 KB</code> gzipped with zero JavaScript,
+            one stylesheet tag gives you fifty responsive templates immediately. Save the starter on the right as
             <code>index.html</code> and open it in a browser—no compiler required.
           </p>
         </div>
@@ -258,9 +258,9 @@ const classicMockupSnippet = `<!-- outgrid.css (8.0 KB gzipped) includes Meyer r
         <article class="bundle-card bundle-card--core og-area og-area--left d-flex flex-col jcsb">
           <div>
             <p class="demo-label">Production &amp; existing design systems</p>
-            <h3><code>outgrid-core.min.css</code> · 1.8 KB gzip</h3>
+            <h3><code>outgrid-core.min.css</code> · 2.5 KB gzip</h3>
             <p class="guide-copy">
-              Ships the 20 recipes, 14 named regions, <code>.og-grid</code> helpers, <code>.og-subgrid</code>, and
+              Ships the 50 recipes, 5 structural primitives, 14 named regions, <code>.og-grid</code> helpers, <code>.og-subgrid</code>, and
               <code>.og-container</code>. Zero reset, zero unprefixed classes—safe to drop into long-lived apps.
             </p>
           </div>
@@ -272,7 +272,7 @@ const classicMockupSnippet = `<!-- outgrid.css (8.0 KB gzipped) includes Meyer r
         <div class="og-area og-area--right min-w-0 og-layout og-layout--stack">
           <article class="bundle-card og-area">
             <p class="demo-label">Hackathons &amp; quick mockups</p>
-            <h3><code>outgrid.css</code> · 8.0 KB gzip</h3>
+            <h3><code>outgrid.css</code> · 8.6 KB gzip</h3>
             <p class="guide-copy">
               Adds the original 2020 unprefixed utilities (<code>.nav-1..40</code>, <code>.btn</code>,
               <code>.d-flex</code>, <code>.p-*</code>, <code>.overlay-greydient</code>) and Meyer reset—handy for
@@ -336,7 +336,7 @@ const classicMockupSnippet = `<!-- outgrid.css (8.0 KB gzipped) includes Meyer r
       <div class="contract-actions d-flex flex-wrap aic jcsb gg-2 mt-3">
         <p>Ready to try a recipe or inspect breakpoints?</p>
         <div class="d-flex flex-wrap aic gg-2">
-          <a class="site-button site-button--primary d-inflex aic jcc" href={`${base}layouts/`}>Browse 20 layouts</a>
+          <a class="site-button site-button--primary d-inflex aic jcc" href={`${base}layouts/`}>Browse 50 layouts</a>
           <a class="site-button site-button--secondary d-inflex aic jcc" href={`${base}contract/`}>Read how it works</a>
         </div>
       </div>

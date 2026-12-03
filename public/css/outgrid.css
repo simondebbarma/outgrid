@@ -136,7 +136,6 @@ a {
   text-decoration: none;
 }
 
-.og-layout,
 .og-grid {
   display: grid;
   grid-template-columns: var(--og-columns, 1fr);
@@ -322,6 +321,115 @@ a {
 
 .og-area--row-span-3 {
   grid-row: span 3;
+}
+
+.og-layout {
+  --_og-cols: initial;
+  --_og-rows: initial;
+  --_og-tpl: initial;
+  --_og-cols-md: initial;
+  --_og-rows-md: initial;
+  --_og-tpl-md: initial;
+  --_og-cols-lg: initial;
+  --_og-rows-lg: initial;
+  --_og-tpl-lg: initial;
+  display: grid;
+  gap: var(--og-gap, 1rem);
+  grid-auto-flow: var(--og-auto-flow, row);
+  grid-template-columns: var(--og-columns, var(--_og-cols, 1fr));
+  grid-template-rows: var(--og-rows, var(--_og-rows, auto));
+  grid-template-areas: var(--og-template, var(--_og-tpl, none));
+}
+
+@media screen and (min-width: 768px) {
+  .og-layout {
+    grid-template-columns: var(--og-columns-md, var(--_og-cols-md, var(--og-columns, var(--_og-cols, 1fr))));
+    grid-template-rows: var(--og-rows-md, var(--_og-rows-md, var(--og-rows, var(--_og-rows, auto))));
+    grid-template-areas: var(--og-template-md, var(--_og-tpl-md, var(--og-template, var(--_og-tpl, none))));
+  }
+}
+@media screen and (min-width: 1200px) {
+  .og-layout {
+    grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--_og-cols-lg, var(--_og-cols-md, var(--og-columns, var(--_og-cols, 1fr))))));
+    grid-template-rows: var(--og-rows-lg, var(--og-rows-md, var(--_og-rows-lg, var(--_og-rows-md, var(--og-rows, var(--_og-rows, auto))))));
+    grid-template-areas: var(--og-template-lg, var(--og-template-md, var(--_og-tpl-lg, var(--_og-tpl-md, var(--og-template, var(--_og-tpl, none))))));
+  }
+}
+@supports (container-type: inline-size) {
+  :is(.og-container, .og-layout--container) {
+    container-name: og-layout;
+    container-type: inline-size;
+  }
+  :is(.og-container, .og-layout--container) .og-layout {
+    grid-template-columns: var(--og-columns, var(--_og-cols, 1fr));
+    grid-template-rows: var(--og-rows, var(--_og-rows, auto));
+    grid-template-areas: var(--og-template, var(--_og-tpl, none));
+  }
+  :is(.og-container, .og-layout--container) .og-grid--cols-2,
+  :is(.og-container, .og-layout--container) .og-grid--cols-3,
+  :is(.og-container, .og-layout--container) .og-grid--cols-4 {
+    grid-template-columns: var(--og-columns, 1fr);
+  }
+  @container og-layout (min-width: 768px) {
+    :is(.og-container, .og-layout--container) .og-layout {
+      grid-template-columns: var(--og-columns-md, var(--_og-cols-md, var(--og-columns, var(--_og-cols, 1fr))));
+      grid-template-rows: var(--og-rows-md, var(--_og-rows-md, var(--og-rows, var(--_og-rows, auto))));
+      grid-template-areas: var(--og-template-md, var(--_og-tpl-md, var(--og-template, var(--_og-tpl, none))));
+    }
+    :is(.og-container, .og-layout--container) .og-grid--cols-2 {
+      grid-template-columns: var(--og-columns-md, repeat(2, minmax(0, 1fr)));
+    }
+    :is(.og-container, .og-layout--container) .og-grid--cols-3 {
+      grid-template-columns: var(--og-columns-md, repeat(3, minmax(0, 1fr)));
+    }
+    :is(.og-container, .og-layout--container) .og-grid--cols-4 {
+      grid-template-columns: var(--og-columns-md, repeat(4, minmax(0, 1fr)));
+    }
+  }
+  @container og-layout (min-width: 1200px) {
+    :is(.og-container, .og-layout--container) .og-layout {
+      grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--_og-cols-lg, var(--_og-cols-md, var(--og-columns, var(--_og-cols, 1fr))))));
+      grid-template-rows: var(--og-rows-lg, var(--og-rows-md, var(--_og-rows-lg, var(--_og-rows-md, var(--og-rows, var(--_og-rows, auto))))));
+      grid-template-areas: var(--og-template-lg, var(--og-template-md, var(--_og-tpl-lg, var(--_og-tpl-md, var(--og-template, var(--_og-tpl, none))))));
+    }
+  }
+}
+.og-frame {
+  min-height: 100dvh;
+}
+
+.og-sticky {
+  position: sticky;
+  top: var(--og-sticky-top, 1rem);
+  align-self: start;
+}
+
+.og-scroll {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.og-ratio {
+  aspect-ratio: var(--og-ratio, 16/9);
+}
+
+.og-ratio--16x9 {
+  aspect-ratio: 16/9;
+}
+
+.og-ratio--4x3 {
+  aspect-ratio: 4/3;
+}
+
+.og-ratio--1x1 {
+  aspect-ratio: 1/1;
+}
+
+.og-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--og-gap, 0.75rem);
+  align-items: center;
 }
 
 .background-green {
@@ -3839,471 +3947,353 @@ a {
   }
 }
 .og-layout--blog {
-  --og-template:
-    "main"
-    "left"
-    "right";
+  --_og-tpl: "main" "left" "right";
+  --_og-cols-md: minmax(10rem, 1fr) minmax(0, 3fr) minmax(10rem, 1fr);
+  --_og-tpl-md: "left main right";
+  --_og-cols-lg: minmax(12rem, 1fr) minmax(0, 4fr) minmax(12rem, 1fr);
 }
 
 .og-layout--split {
-  --og-template:
-    "left"
-    "right";
-}
-
-.og-layout--dashboard {
-  --og-template:
-    "header"
-    "sidebar"
-    "main"
-    "footer";
-}
-
-.og-layout--hero {
-  --og-template:
-    "main"
-    "media"
-    "overlay";
-}
-
-.og-layout--product {
-  --og-template:
-    "media"
-    "details"
-    "purchase";
-}
-
-.og-layout--gallery {
-  --og-columns: repeat(
-    auto-fit,
-    minmax(min(100%, var(--og-min-track, 15rem)), 1fr)
-  );
-  --og-auto-flow: var(--og-density, row);
-}
-
-.og-layout--shell {
-  --og-template:
-    "navigation"
-    "toolbar"
-    "main"
-    "status";
-  min-height: 100vh;
+  --_og-tpl: "left" "right";
+  --_og-cols-md: minmax(0, 1fr) minmax(0, 1fr);
+  --_og-tpl-md: "left right";
+  --_og-cols-lg: minmax(0, 1.25fr) minmax(0, 1fr);
 }
 
 .og-layout--comparison {
-  --og-template:
-    "left"
-    "right"
-    "footer";
-}
-
-.og-layout--master-detail {
-  --og-template:
-    "sidebar"
-    "main"
-    "toolbar";
-}
-
-.og-layout--docs {
-  --og-template:
-    "navigation"
-    "main"
-    "sidebar";
-}
-
-.og-layout--checkout {
-  --og-template:
-    "main"
-    "sidebar"
-    "purchase";
-}
-
-.og-layout--holy-grail {
-  --og-template:
-    "header"
-    "main"
-    "navigation"
-    "sidebar"
-    "footer";
-}
-
-.og-layout--bento {
-  --og-template:
-    "main"
-    "media"
-    "details"
-    "overlay";
-}
-
-.og-layout--pricing {
-  --og-template:
-    "header"
-    "left"
-    "main"
-    "right"
-    "footer";
+  --_og-tpl: "left" "right" "footer";
+  --_og-cols-md: minmax(0, 1fr) minmax(0, 1fr);
+  --_og-tpl-md: "left right" "footer footer";
+  --_og-cols-lg: minmax(0, 1fr) minmax(0, 1fr);
 }
 
 .og-layout--feed {
-  --og-template:
-    "header"
-    "main"
-    "navigation"
-    "sidebar";
+  --_og-tpl: "header" "main" "navigation" "sidebar";
+  --_og-cols-md: minmax(11rem, 1fr) minmax(0, 3fr);
+  --_og-tpl-md: "header header" "navigation main" "navigation sidebar";
+  --_og-cols-lg: minmax(12rem, 1fr) minmax(0, 2.8fr) minmax(14rem, 1fr);
+  --_og-tpl-lg: "header header header" "navigation main sidebar";
+}
+
+.og-layout--changelog {
+  --_og-tpl: "left" "main";
+  --_og-cols-md: minmax(10rem, 12rem) minmax(0, 1fr);
+  --_og-tpl-md: "left main";
+  --_og-cols-lg: minmax(12rem, 14rem) minmax(0, 48rem);
+}
+
+.og-layout--magazine {
+  --_og-tpl: "header" "main" "sidebar" "left" "right";
+  --_og-cols-md: minmax(0, 1.5fr) minmax(12rem, 1fr);
+  --_og-tpl-md: "header header" "main sidebar" "left right";
+  --_og-cols-lg: minmax(0, 1.75fr) minmax(14rem, 1fr);
+}
+
+.og-layout--newsletter {
+  --_og-tpl: "header" "main" "footer";
+  --_og-cols-md: minmax(0, 1fr) minmax(0, 42rem) minmax(0, 1fr);
+  --_og-tpl-md: ". header ." ". main ." ". footer .";
+}
+
+.og-layout--glossary {
+  --_og-tpl: "navigation" "main";
+  --_og-cols-md: minmax(11rem, 12rem) minmax(0, 1fr);
+  --_og-tpl-md: "navigation main";
+  --_og-cols-lg: minmax(12rem, 14rem) minmax(0, 1fr);
+}
+
+.og-layout--case-study {
+  --_og-tpl: "header" "details" "main" "media";
+  --_og-cols-md: minmax(13rem, 1fr) minmax(0, 2fr);
+  --_og-tpl-md: "header header" "details main" "media media";
+  --_og-cols-lg: minmax(16rem, 1fr) minmax(0, 2.5fr);
+}
+
+.og-layout--product {
+  --_og-tpl: "media" "details" "purchase";
+  --_og-cols-md: minmax(14rem, 1fr) minmax(16rem, 1.5fr);
+  --_og-tpl-md: "media details" "media purchase";
+  --_og-cols-lg: minmax(16rem, 1fr) minmax(18rem, 1.5fr);
+}
+
+.og-layout--checkout {
+  --_og-tpl: "main" "sidebar" "purchase";
+  --_og-cols-md: minmax(0, 2fr) minmax(16rem, 1fr);
+  --_og-tpl-md: "main sidebar" "main purchase";
+  --_og-cols-lg: minmax(0, 3fr) minmax(18rem, 1fr);
+}
+
+.og-layout--pricing {
+  --_og-tpl: "header" "left" "main" "right" "footer";
+  --_og-cols-md: minmax(0, 1fr) minmax(0, 1fr);
+  --_og-tpl-md: "header header" "main main" "left right" "footer footer";
+  --_og-cols-lg: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
+  --_og-tpl-lg: "header header header" "left main right" "footer footer footer";
+}
+
+.og-layout--catalog {
+  --_og-tpl: "header" "sidebar" "main" "footer";
+  --_og-cols-md: minmax(13rem, 1fr) minmax(0, 3fr);
+  --_og-tpl-md: "header header" "sidebar main" "sidebar footer";
+  --_og-cols-lg: minmax(15rem, 1fr) minmax(0, 4fr);
+}
+
+.og-layout--cart {
+  --_og-tpl: "header" "main" "sidebar" "purchase";
+  --_og-cols-md: minmax(0, 1.8fr) minmax(15rem, 1fr);
+  --_og-tpl-md: "header header" "main sidebar" "main purchase";
+  --_og-cols-lg: minmax(0, 2.5fr) minmax(18rem, 1fr);
+}
+
+.og-layout--order-status {
+  --_og-tpl: "header" "main" "details" "footer";
+  --_og-cols-md: minmax(0, 1.5fr) minmax(14rem, 1fr);
+  --_og-tpl-md: "header header" "main details" "footer footer";
+  --_og-cols-lg: minmax(0, 2fr) minmax(18rem, 1fr);
+}
+
+.og-layout--upsell {
+  --_og-tpl: "main" "media" "purchase";
+  --_og-cols-md: minmax(4.5rem, 6rem) minmax(0, 1fr) auto;
+  --_og-tpl-md: "media main purchase";
+  --_og-cols-lg: minmax(5.5rem, 8rem) minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.og-layout--storefront {
+  --_og-tpl: "header" "media" "sidebar" "main" "footer";
+  --_og-cols-md: minmax(12rem, 1fr) minmax(0, 3fr);
+  --_og-tpl-md: "header header" "media media" "sidebar main" "footer footer";
+  --_og-cols-lg: minmax(15rem, 1fr) minmax(0, 4fr);
+}
+
+.og-layout--dashboard {
+  --_og-tpl: "header" "sidebar" "main" "footer";
+  --_og-cols-md: minmax(12rem, 1fr) minmax(0, 4fr);
+  --_og-tpl-md: "header header" "sidebar main" "footer footer";
+  --_og-cols-lg: minmax(14rem, 1fr) minmax(0, 5fr);
+}
+
+.og-layout--master-detail {
+  --_og-tpl: "sidebar" "main" "toolbar";
+  --_og-cols-md: minmax(12rem, 1fr) minmax(0, 3fr);
+  --_og-tpl-md: "sidebar main" "toolbar toolbar";
+  --_og-cols-lg: minmax(12rem, 1fr) minmax(0, 3fr) minmax(12rem, 1fr);
+  --_og-tpl-lg: "sidebar main toolbar";
+}
+
+.og-layout--analytics {
+  --_og-tpl: "header" "toolbar" "main" "sidebar";
+  --_og-cols-md: minmax(0, 1fr);
+  --_og-tpl-md: "header" "toolbar" "main" "sidebar";
+  --_og-cols-lg: minmax(0, 3fr) minmax(16rem, 1fr);
+  --_og-tpl-lg: "header header" "toolbar toolbar" "main sidebar";
+}
+
+.og-layout--kanban {
+  --_og-tpl: "header" "toolbar" "main";
+  --_og-cols-md: minmax(0, 1fr);
+  --_og-rows-md: auto auto minmax(0, 1fr);
+  --_og-tpl-md: "header" "toolbar" "main";
+}
+
+.og-layout--monitor {
+  --_og-tpl: "header" "main" "status" "footer";
+  --_og-cols-md: minmax(0, 2.2fr) minmax(15rem, 1fr);
+  --_og-tpl-md: "header header" "main status" "footer footer";
+  --_og-cols-lg: minmax(0, 3fr) minmax(18rem, 1fr);
+}
+
+.og-layout--calendar {
+  --_og-tpl: "header" "toolbar" "sidebar" "main";
+  --_og-cols-md: minmax(14rem, 16rem) minmax(0, 1fr);
+  --_og-tpl-md: "header header" "sidebar toolbar" "sidebar main";
+  --_og-cols-lg: minmax(15rem, 18rem) minmax(0, 1fr);
+}
+
+.og-layout--table-view {
+  --_og-tpl: "header" "toolbar" "main" "footer";
+  --_og-cols-md: minmax(0, 1fr) auto;
+  --_og-tpl-md: "header toolbar" "main main" "footer footer";
+  --_og-cols-lg: minmax(0, 1fr) minmax(18rem, auto);
+}
+
+.og-layout--overview {
+  --_og-tpl: "header" "left" "right" "main";
+  --_og-cols-md: minmax(0, 1fr) minmax(0, 1fr);
+  --_og-tpl-md: "header header" "left right" "main main";
+  --_og-cols-lg: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+
+.og-layout--hero {
+  --_og-tpl: "main" "media" "overlay";
+  --_og-cols-md: minmax(0, 1fr) minmax(0, 1fr);
+  --_og-tpl-md: "main media" "overlay media";
+  --_og-cols-lg: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.og-layout--gallery {
+  --_og-cols: repeat(auto-fit, minmax(min(100%, var(--og-min-track, 15rem)), 1fr));
+  --og-auto-flow: var(--og-density, row);
+}
+
+.og-layout--bento {
+  --_og-tpl: "main" "media" "details" "overlay";
+  --_og-cols-md: minmax(0, 1.3fr) minmax(0, 1fr);
+  --_og-tpl-md: "main media" "details overlay";
+  --_og-cols-lg: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+  --_og-tpl-lg: "main media details" "main overlay details";
+}
+
+.og-layout--video {
+  --_og-tpl: "media" "details" "sidebar";
+  --_og-cols-md: minmax(0, 2fr) minmax(15rem, 1fr);
+  --_og-tpl-md: "media sidebar" "details sidebar";
+  --_og-cols-lg: minmax(0, 3fr) minmax(18rem, 1fr);
+}
+
+.og-layout--profile {
+  --_og-tpl: "header" "sidebar" "main";
+  --_og-cols-md: minmax(14rem, 1fr) minmax(0, 2.5fr);
+  --_og-tpl-md: "header header" "sidebar main";
+  --_og-cols-lg: minmax(16rem, 1fr) minmax(0, 3fr);
+}
+
+.og-layout--portfolio {
+  --_og-tpl: "left" "media" "details";
+  --_og-cols-md: minmax(14rem, 1fr) minmax(0, 1.8fr);
+  --_og-tpl-md: "left media" "details media";
+  --_og-cols-lg: minmax(16rem, 1fr) minmax(0, 2.4fr);
+}
+
+.og-layout--audio {
+  --_og-tpl: "media" "main" "toolbar";
+  --_og-cols-md: minmax(12rem, 15rem) minmax(0, 1fr);
+  --_og-tpl-md: "media main" "toolbar toolbar";
+  --_og-cols-lg: minmax(15rem, 18rem) minmax(0, 1fr);
+}
+
+.og-layout--lightbox {
+  --_og-tpl: "toolbar" "media" "details";
+  --_og-cols-md: minmax(0, 2fr) minmax(15rem, 1fr);
+  --_og-tpl-md: "toolbar toolbar" "media details";
+  --_og-cols-lg: minmax(0, 3fr) minmax(18rem, 1fr);
+}
+
+.og-layout--shell {
+  --_og-tpl: "navigation" "toolbar" "main" "status";
+  --_og-cols-md: minmax(10rem, 1fr) minmax(0, 5fr);
+  --_og-tpl-md: "navigation navigation" "toolbar main" "status status";
+  --_og-cols-lg: minmax(12rem, 1fr) minmax(0, 6fr);
+  min-height: 100vh;
+}
+
+.og-layout--docs {
+  --_og-tpl: "navigation" "main" "sidebar";
+  --_og-cols-md: minmax(10rem, 1fr) minmax(0, 3fr) minmax(9rem, 1fr);
+  --_og-tpl-md: "navigation main sidebar";
+  --_og-cols-lg: minmax(12rem, 1fr) minmax(0, 4fr) minmax(10rem, 1fr);
+}
+
+.og-layout--holy-grail {
+  --_og-tpl: "header" "main" "navigation" "sidebar" "footer";
+  --_og-cols-md: minmax(11rem, 1fr) minmax(0, 3.5fr);
+  --_og-tpl-md: "header header" "navigation main" "sidebar sidebar" "footer footer";
+  --_og-cols-lg: minmax(11rem, 1fr) minmax(0, 4fr) minmax(12rem, 1fr);
+  --_og-tpl-lg: "header header header" "navigation main sidebar" "footer footer footer";
 }
 
 .og-layout--settings {
-  --og-template:
-    "header"
-    "navigation"
-    "main"
-    "footer";
+  --_og-tpl: "header" "navigation" "main" "footer";
+  --_og-cols-md: minmax(12rem, 1fr) minmax(0, 3fr);
+  --_og-tpl-md: "header header" "navigation main" "footer footer";
+  --_og-cols-lg: minmax(14rem, 1fr) minmax(0, 3.5fr);
+  --_og-tpl-lg: "header header" "navigation main" "navigation footer";
+}
+
+.og-layout--auth {
+  --_og-tpl: "main" "media" "footer";
+  --_og-cols-md: minmax(20rem, 1fr) minmax(0, 1fr);
+  --_og-tpl-md: "main media" "footer media";
+  --_og-cols-lg: minmax(24rem, 1fr) minmax(0, 1.25fr);
+}
+
+.og-layout--inbox {
+  --_og-tpl: "navigation" "toolbar" "sidebar" "main";
+  --_og-cols-md: minmax(11rem, 13rem) minmax(0, 1fr);
+  --_og-tpl-md: "navigation toolbar" "navigation sidebar" "navigation main";
+  --_og-cols-lg: minmax(11rem, 13rem) minmax(16rem, 19rem) minmax(0, 1fr);
+  --_og-tpl-lg: "navigation sidebar toolbar" "navigation sidebar main";
+}
+
+.og-layout--wizard {
+  --_og-tpl: "header" "main" "sidebar" "footer";
+  --_og-cols-md: minmax(0, 1.8fr) minmax(15rem, 1fr);
+  --_og-tpl-md: "header header" "main sidebar" "footer sidebar";
+  --_og-cols-lg: minmax(0, 2.2fr) minmax(18rem, 1fr);
+}
+
+.og-layout--ide {
+  --_og-tpl: "navigation" "main" "sidebar" "status";
+  --_og-cols-md: minmax(12rem, 14rem) minmax(0, 1fr);
+  --_og-tpl-md: "navigation main" "sidebar sidebar" "status status";
+  --_og-cols-lg: minmax(13rem, 15rem) minmax(0, 1fr) minmax(14rem, 17rem);
+  --_og-tpl-lg: "navigation main sidebar" "status status status";
+}
+
+.og-layout--chat {
+  --_og-tpl: "sidebar" "header" "main" "footer";
+  --_og-cols-md: minmax(13rem, 15rem) minmax(0, 1fr);
+  --_og-rows-md: auto minmax(0, 1fr) auto;
+  --_og-tpl-md: "sidebar header" "sidebar main" "sidebar footer";
+  --_og-cols-lg: minmax(15rem, 18rem) minmax(0, 1fr);
 }
 
 .og-layout--bar {
-  --og-template:
-    "left"
-    "main"
-    "right";
+  --_og-tpl: "left" "main" "right";
+  --_og-cols-md: auto minmax(0, 1fr) auto;
+  --_og-tpl-md: "left main right";
+  align-items: center;
 }
 
 .og-layout--band {
-  --og-template:
-    "left"
-    "right";
+  --_og-tpl: "left" "right";
+  --_og-cols-md: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  --_og-tpl-md: "left right";
   --og-gap: 2rem;
+  align-items: center;
 }
 
 .og-layout--cards {
-  --og-columns: repeat(
-    auto-fit,
-    minmax(min(100%, var(--og-min-track, 17rem)), 1fr)
-  );
+  --_og-cols: repeat(auto-fit, minmax(min(100%, var(--og-min-track, 17rem)), 1fr));
 }
 
 .og-layout--stack {
-  --og-columns: minmax(0, 1fr);
+  --_og-cols: minmax(0, 1fr);
 }
 
-@media screen and (min-width: 768px) {
-  .og-layout--blog {
-    grid-template-areas: var(--og-template-md, "left main right");
-    grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(10rem, 1fr) minmax(0, 3fr) minmax(10rem, 1fr)));
-    grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-  }
-  .og-layout--split {
-    grid-template-areas: var(--og-template-md, "left right");
-    grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(0, 1fr) minmax(0, 1fr)));
-    grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-  }
-  .og-layout--dashboard {
-    grid-template-areas: var(--og-template-md, "header header" "sidebar main" "footer footer");
-    grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(12rem, 1fr) minmax(0, 4fr)));
-    grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-  }
-  .og-layout--hero {
-    grid-template-areas: var(--og-template-md, "main media" "overlay media");
-    grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(0, 1fr) minmax(0, 1fr)));
-    grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-  }
-  .og-layout--product {
-    grid-template-areas: var(--og-template-md, "media details" "media purchase");
-    grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(14rem, 1fr) minmax(16rem, 1.5fr)));
-    grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-  }
-  .og-layout--shell {
-    grid-template-areas: var(--og-template-md, "navigation navigation" "toolbar main" "status status");
-    grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(10rem, 1fr) minmax(0, 5fr)));
-    grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-  }
-  .og-layout--comparison {
-    grid-template-areas: var(--og-template-md, "left right" "footer footer");
-    grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(0, 1fr) minmax(0, 1fr)));
-    grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-  }
-  .og-layout--master-detail {
-    grid-template-areas: var(--og-template-md, "sidebar main" "toolbar toolbar");
-    grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(12rem, 1fr) minmax(0, 3fr)));
-    grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-  }
-  .og-layout--docs {
-    grid-template-areas: var(--og-template-md, "navigation main sidebar");
-    grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(10rem, 1fr) minmax(0, 3fr) minmax(9rem, 1fr)));
-    grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-  }
-  .og-layout--checkout {
-    grid-template-areas: var(--og-template-md, "main sidebar" "main purchase");
-    grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(0, 2fr) minmax(16rem, 1fr)));
-    grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-  }
-  .og-layout--holy-grail {
-    grid-template-areas: var(--og-template-md, "header header" "navigation main" "sidebar sidebar" "footer footer");
-    grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(11rem, 1fr) minmax(0, 3.5fr)));
-    grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-  }
-  .og-layout--bento {
-    grid-template-areas: var(--og-template-md, "main media" "details overlay");
-    grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(0, 1.3fr) minmax(0, 1fr)));
-    grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-  }
-  .og-layout--pricing {
-    grid-template-areas: var(--og-template-md, "header header" "main main" "left right" "footer footer");
-    grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(0, 1fr) minmax(0, 1fr)));
-    grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-  }
-  .og-layout--feed {
-    grid-template-areas: var(--og-template-md, "header header" "navigation main" "navigation sidebar");
-    grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(11rem, 1fr) minmax(0, 3fr)));
-    grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-  }
-  .og-layout--settings {
-    grid-template-areas: var(--og-template-md, "header header" "navigation main" "footer footer");
-    grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(12rem, 1fr) minmax(0, 3fr)));
-    grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-  }
-  .og-layout--bar {
-    grid-template-areas: var(--og-template-md, "left main right");
-    grid-template-columns: var(--og-columns-md, var(--og-columns, auto minmax(0, 1fr) auto));
-    grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-    align-items: center;
-  }
-  .og-layout--band {
-    grid-template-areas: var(--og-template-md, "left right");
-    grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(0, 0.75fr) minmax(0, 1.25fr)));
-    grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-    align-items: center;
-  }
+.og-layout--center {
+  --_og-cols: minmax(0, 1fr);
+  --_og-tpl: "main";
+  --_og-cols-md: minmax(0, 1fr) minmax(0, 44rem) minmax(0, 1fr);
+  --_og-tpl-md: ". main .";
 }
-@media screen and (min-width: 1200px) {
-  .og-layout--blog {
-    grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(12rem, 1fr) minmax(0, 4fr) minmax(12rem, 1fr))));
-  }
-  .og-layout--split {
-    grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(0, 1.25fr) minmax(0, 1fr))));
-  }
-  .og-layout--dashboard {
-    grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(14rem, 1fr) minmax(0, 5fr))));
-  }
-  .og-layout--hero {
-    grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(0, 1fr) minmax(0, 1fr))));
-  }
-  .og-layout--product {
-    grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(16rem, 1fr) minmax(18rem, 1.5fr))));
-  }
-  .og-layout--shell {
-    grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(12rem, 1fr) minmax(0, 6fr))));
-  }
-  .og-layout--comparison {
-    grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(0, 1fr) minmax(0, 1fr))));
-  }
-  .og-layout--master-detail {
-    grid-template-areas: var(--og-template-lg, "sidebar main toolbar");
-    grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(12rem, 1fr) minmax(0, 3fr) minmax(12rem, 1fr))));
-  }
-  .og-layout--docs {
-    grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(12rem, 1fr) minmax(0, 4fr) minmax(10rem, 1fr))));
-  }
-  .og-layout--checkout {
-    grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(0, 3fr) minmax(18rem, 1fr))));
-  }
-  .og-layout--holy-grail {
-    grid-template-areas: var(--og-template-lg, "header header header" "navigation main sidebar" "footer footer footer");
-    grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(11rem, 1fr) minmax(0, 4fr) minmax(12rem, 1fr))));
-  }
-  .og-layout--bento {
-    grid-template-areas: var(--og-template-lg, "main media details" "main overlay details");
-    grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr))));
-  }
-  .og-layout--pricing {
-    grid-template-areas: var(--og-template-lg, "header header header" "left main right" "footer footer footer");
-    grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr))));
-  }
-  .og-layout--feed {
-    grid-template-areas: var(--og-template-lg, "header header header" "navigation main sidebar");
-    grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(12rem, 1fr) minmax(0, 2.8fr) minmax(14rem, 1fr))));
-  }
-  .og-layout--settings {
-    grid-template-areas: var(--og-template-lg, "header header" "navigation main" "navigation footer");
-    grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(14rem, 1fr) minmax(0, 3.5fr))));
-  }
-  .og-layout--bar {
-    grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, auto minmax(0, 1fr) auto)));
-  }
-  .og-layout--band {
-    grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(0, 0.75fr) minmax(0, 1.25fr))));
-  }
+
+.og-layout--footer {
+  --_og-tpl: "left" "main" "right" "footer";
+  --_og-cols-md: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  --_og-tpl-md: "left main right" "footer footer footer";
+  --_og-cols-lg: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
 }
-@supports (container-type: inline-size) {
-  .og-container,
-  .og-layout--container {
-    container-name: og-layout;
-    container-type: inline-size;
-  }
-  :is(.og-container, .og-layout--container) .og-layout {
-    grid-template-columns: var(--og-columns, 1fr);
-    grid-template-rows: var(--og-rows, auto);
-    grid-template-areas: var(--og-template, none);
-  }
-  :is(.og-container, .og-layout--container) .og-grid--cols-2,
-  :is(.og-container, .og-layout--container) .og-grid--cols-3,
-  :is(.og-container, .og-layout--container) .og-grid--cols-4 {
-    grid-template-columns: var(--og-columns, 1fr);
-  }
-  @container og-layout (min-width: 768px) {
-    :is(.og-container, .og-layout--container) .og-grid--cols-2 {
-      grid-template-columns: var(--og-columns-md, repeat(2, minmax(0, 1fr)));
-    }
-    :is(.og-container, .og-layout--container) .og-grid--cols-3 {
-      grid-template-columns: var(--og-columns-md, repeat(3, minmax(0, 1fr)));
-    }
-    :is(.og-container, .og-layout--container) .og-grid--cols-4 {
-      grid-template-columns: var(--og-columns-md, repeat(4, minmax(0, 1fr)));
-    }
-    :is(.og-container, .og-layout--container) .og-layout--blog {
-      grid-template-areas: var(--og-template-md, "left main right");
-      grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(10rem, 1fr) minmax(0, 3fr) minmax(10rem, 1fr)));
-      grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-    }
-    :is(.og-container, .og-layout--container) .og-layout--split {
-      grid-template-areas: var(--og-template-md, "left right");
-      grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(0, 1fr) minmax(0, 1fr)));
-      grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-    }
-    :is(.og-container, .og-layout--container) .og-layout--dashboard {
-      grid-template-areas: var(--og-template-md, "header header" "sidebar main" "footer footer");
-      grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(12rem, 1fr) minmax(0, 4fr)));
-      grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-    }
-    :is(.og-container, .og-layout--container) .og-layout--hero {
-      grid-template-areas: var(--og-template-md, "main media" "overlay media");
-      grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(0, 1fr) minmax(0, 1fr)));
-      grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-    }
-    :is(.og-container, .og-layout--container) .og-layout--product {
-      grid-template-areas: var(--og-template-md, "media details" "media purchase");
-      grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(14rem, 1fr) minmax(16rem, 1.5fr)));
-      grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-    }
-    :is(.og-container, .og-layout--container) .og-layout--shell {
-      grid-template-areas: var(--og-template-md, "navigation navigation" "toolbar main" "status status");
-      grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(10rem, 1fr) minmax(0, 5fr)));
-      grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-    }
-    :is(.og-container, .og-layout--container) .og-layout--comparison {
-      grid-template-areas: var(--og-template-md, "left right" "footer footer");
-      grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(0, 1fr) minmax(0, 1fr)));
-      grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-    }
-    :is(.og-container, .og-layout--container) .og-layout--master-detail {
-      grid-template-areas: var(--og-template-md, "sidebar main" "toolbar toolbar");
-      grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(12rem, 1fr) minmax(0, 3fr)));
-      grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-    }
-    :is(.og-container, .og-layout--container) .og-layout--docs {
-      grid-template-areas: var(--og-template-md, "navigation main sidebar");
-      grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(10rem, 1fr) minmax(0, 3fr) minmax(9rem, 1fr)));
-      grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-    }
-    :is(.og-container, .og-layout--container) .og-layout--checkout {
-      grid-template-areas: var(--og-template-md, "main sidebar" "main purchase");
-      grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(0, 2fr) minmax(16rem, 1fr)));
-      grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-    }
-    :is(.og-container, .og-layout--container) .og-layout--holy-grail {
-      grid-template-areas: var(--og-template-md, "header header" "navigation main" "sidebar sidebar" "footer footer");
-      grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(11rem, 1fr) minmax(0, 3.5fr)));
-      grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-    }
-    :is(.og-container, .og-layout--container) .og-layout--bento {
-      grid-template-areas: var(--og-template-md, "main media" "details overlay");
-      grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(0, 1.3fr) minmax(0, 1fr)));
-      grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-    }
-    :is(.og-container, .og-layout--container) .og-layout--pricing {
-      grid-template-areas: var(--og-template-md, "header header" "main main" "left right" "footer footer");
-      grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(0, 1fr) minmax(0, 1fr)));
-      grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-    }
-    :is(.og-container, .og-layout--container) .og-layout--feed {
-      grid-template-areas: var(--og-template-md, "header header" "navigation main" "navigation sidebar");
-      grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(11rem, 1fr) minmax(0, 3fr)));
-      grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-    }
-    :is(.og-container, .og-layout--container) .og-layout--settings {
-      grid-template-areas: var(--og-template-md, "header header" "navigation main" "footer footer");
-      grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(12rem, 1fr) minmax(0, 3fr)));
-      grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-    }
-    :is(.og-container, .og-layout--container) .og-layout--bar {
-      grid-template-areas: var(--og-template-md, "left main right");
-      grid-template-columns: var(--og-columns-md, var(--og-columns, auto minmax(0, 1fr) auto));
-      grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-      align-items: center;
-    }
-    :is(.og-container, .og-layout--container) .og-layout--band {
-      grid-template-areas: var(--og-template-md, "left right");
-      grid-template-columns: var(--og-columns-md, var(--og-columns, minmax(0, 0.75fr) minmax(0, 1.25fr)));
-      grid-template-rows: var(--og-rows-md, var(--og-rows, auto));
-      align-items: center;
-    }
-  }
-  @container og-layout (min-width: 1200px) {
-    :is(.og-container, .og-layout--container) .og-layout--blog {
-      grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(12rem, 1fr) minmax(0, 4fr) minmax(12rem, 1fr))));
-    }
-    :is(.og-container, .og-layout--container) .og-layout--split {
-      grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(0, 1.25fr) minmax(0, 1fr))));
-    }
-    :is(.og-container, .og-layout--container) .og-layout--dashboard {
-      grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(14rem, 1fr) minmax(0, 5fr))));
-    }
-    :is(.og-container, .og-layout--container) .og-layout--hero {
-      grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(0, 1fr) minmax(0, 1fr))));
-    }
-    :is(.og-container, .og-layout--container) .og-layout--product {
-      grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(16rem, 1fr) minmax(18rem, 1.5fr))));
-    }
-    :is(.og-container, .og-layout--container) .og-layout--shell {
-      grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(12rem, 1fr) minmax(0, 6fr))));
-    }
-    :is(.og-container, .og-layout--container) .og-layout--comparison {
-      grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(0, 1fr) minmax(0, 1fr))));
-    }
-    :is(.og-container, .og-layout--container) .og-layout--master-detail {
-      grid-template-areas: var(--og-template-lg, "sidebar main toolbar");
-      grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(12rem, 1fr) minmax(0, 3fr) minmax(12rem, 1fr))));
-    }
-    :is(.og-container, .og-layout--container) .og-layout--docs {
-      grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(12rem, 1fr) minmax(0, 4fr) minmax(10rem, 1fr))));
-    }
-    :is(.og-container, .og-layout--container) .og-layout--checkout {
-      grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(0, 3fr) minmax(18rem, 1fr))));
-    }
-    :is(.og-container, .og-layout--container) .og-layout--holy-grail {
-      grid-template-areas: var(--og-template-lg, "header header header" "navigation main sidebar" "footer footer footer");
-      grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(11rem, 1fr) minmax(0, 4fr) minmax(12rem, 1fr))));
-    }
-    :is(.og-container, .og-layout--container) .og-layout--bento {
-      grid-template-areas: var(--og-template-lg, "main media details" "main overlay details");
-      grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr))));
-    }
-    :is(.og-container, .og-layout--container) .og-layout--pricing {
-      grid-template-areas: var(--og-template-lg, "header header header" "left main right" "footer footer footer");
-      grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr))));
-    }
-    :is(.og-container, .og-layout--container) .og-layout--feed {
-      grid-template-areas: var(--og-template-lg, "header header header" "navigation main sidebar");
-      grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(12rem, 1fr) minmax(0, 2.8fr) minmax(14rem, 1fr))));
-    }
-    :is(.og-container, .og-layout--container) .og-layout--settings {
-      grid-template-areas: var(--og-template-lg, "header header" "navigation main" "navigation footer");
-      grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(14rem, 1fr) minmax(0, 3.5fr))));
-    }
-    :is(.og-container, .og-layout--container) .og-layout--bar {
-      grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, auto minmax(0, 1fr) auto)));
-    }
-    :is(.og-container, .og-layout--container) .og-layout--band {
-      grid-template-columns: var(--og-columns-lg, var(--og-columns-md, var(--og-columns, minmax(0, 0.75fr) minmax(0, 1.25fr))));
-    }
-  }
+
+.og-layout--sidebar-right {
+  --_og-tpl: "main" "sidebar";
+  --_og-cols-md: minmax(0, 2fr) minmax(15rem, 1fr);
+  --_og-tpl-md: "main sidebar";
+  --_og-cols-lg: minmax(0, 3fr) minmax(18rem, 1fr);
+}
+
+.og-layout--mosaic {
+  --_og-cols: repeat(auto-fit, minmax(min(100%, var(--og-min-track, 12rem)), 1fr));
+  --og-auto-flow: dense;
 }

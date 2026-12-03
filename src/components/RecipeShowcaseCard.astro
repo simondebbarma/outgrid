@@ -1,0 +1,36 @@
+---
+import type { NewRecipeSpec } from '../data/layouts';
+import CodeSample from './CodeSample.astro';
+import ShowcaseCard from './ShowcaseCard.astro';
+
+interface Props {
+  recipe: NewRecipeSpec;
+}
+
+const { recipe } = Astro.props;
+const toneClass = (tone?: string) => {
+  if (!tone || tone === 'paper') return '';
+  return `demo-region--${tone}`;
+};
+---
+
+<ShowcaseCard
+  id={recipe.id}
+  eyebrow={`${recipe.number} / ${recipe.categoryLabel}`}
+  title={recipe.title}
+  description={recipe.description}
+  category={recipe.category}
+  searchText={`${recipe.title} .og-layout--${recipe.id} ${recipe.categoryLabel} ${recipe.regions} ${recipe.description}`.toLowerCase()}
+  preview
+>
+  <div class={`demo-frame og-layout og-layout--${recipe.id} og-layout--tight min-w-0`}>
+    {recipe.previewRegions.map((region) => (
+      <div class={`og-area ${region.areaClass} demo-region ${toneClass(region.tone)}`}>
+        <p class="demo-label">{region.label}</p>
+        {region.heading && <h3>{region.heading}</h3>}
+        <p>{region.text}</p>
+      </div>
+    ))}
+  </div>
+  <CodeSample slot="code" code={recipe.code} />
+</ShowcaseCard>

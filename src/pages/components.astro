@@ -17,8 +17,8 @@ const tallCropSvg = `data:image/svg+xml;utf8,${encodeURIComponent(
 
 const utilityGroups = [
   [
-    'Core Grid, Helpers & Areas (_areas.scss, _container.scss)',
-    '.og-layout, .og-container (.og-layout--container alias), .og-grid, .og-grid--auto-fit, .og-grid--auto-fill, .og-grid--dense, .og-grid--cols-2, .og-grid--cols-3, .og-grid--cols-4, .og-grid--fixed-2, .og-grid--fixed-3, .og-grid--fixed-4 · .og-layout--flush, .og-layout--tight, .og-layout--relaxed · .og-layout--items-start, .og-layout--items-center, .og-layout--items-end, .og-layout--center · .og-subgrid · .og-area, .og-area--start, .og-area--center, .og-area--end, .og-area--stretch, .og-area--justify-start, .og-area--justify-center, .og-area--justify-end, .og-area--span-2, .og-area--span-full, .og-area--row-span-2, .og-area--row-span-3, .og-area--content + all 14 named regions',
+    'Core Engine, Primitives, Grid & Areas (_engine.scss, _primitives.scss, _areas.scss)',
+    '.og-layout, .og-container (.og-layout--container alias), .og-frame, .og-sticky, .og-scroll, .og-ratio, .og-ratio--16x9, .og-ratio--4x3, .og-ratio--1x1, .og-cluster · .og-grid, .og-grid--auto-fit, .og-grid--auto-fill, .og-grid--dense, .og-grid--cols-2, .og-grid--cols-3, .og-grid--cols-4, .og-grid--fixed-2, .og-grid--fixed-3, .og-grid--fixed-4 · .og-layout--flush, .og-layout--tight, .og-layout--relaxed · .og-layout--items-start, .og-layout--items-center, .og-layout--items-end, .og-layout--center · .og-subgrid · .og-area, .og-area--start, .og-area--center, .og-area--end, .og-area--stretch, .og-area--justify-start, .og-area--justify-center, .og-area--justify-end, .og-area--span-2, .og-area--span-full, .og-area--row-span-2, .og-area--row-span-3, .og-area--content + all 14 named regions',
   ],
   [
     'Buttons, Borders & Overflow (_button.scss, _styling.scss)',
@@ -67,13 +67,13 @@ const utilityGroups = [
     </div>
     <div class="og-area og-area--right">
       <p class="page-intro__aside">
-        Every utility from Outgrid's original 2020 Sass toolkit (<code>outgrid.css</code>, 8.0 KB gzipped) plus modern core grid helpers, demonstrated live below.
+        Every utility from Outgrid's original 2020 Sass toolkit (<code>outgrid.css</code>, 8.6 KB gzipped) plus modern core grid helpers, demonstrated live below.
       </p>
       <div class="classic-callout" role="note">
         <strong>Standalone prototypes vs. existing apps</strong>
         <p>
           These classic utilities are <strong>unprefixed by design</strong>—fast for quick standalone HTML prototypes,
-          while <a href={`${base}#install`}><code>outgrid-core.min.css</code> (1.8 KB gzipped)</a> is recommended when integrating into Tailwind, Bootstrap, or an existing design system to avoid class collisions.
+          while <a href={`${base}#install`}><code>outgrid-core.min.css</code> (2.5 KB gzipped)</a> is recommended when integrating into Tailwind, Bootstrap, or an existing design system to avoid class collisions.
         </p>
       </div>
     </div>

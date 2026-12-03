@@ -1,65 +1,79 @@
 ---
 import CodeSample from '../components/CodeSample.astro';
+import RecipeShowcaseCard from '../components/RecipeShowcaseCard.astro';
 import ShowcaseCard from '../components/ShowcaseCard.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
+import { allMatrixRows, categoryMeta, newRecipes } from '../data/layouts';
 
 const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
-const matrixRows = [
-  ['Editorial', '.og-layout--blog', 'main, left, right', 'main → left → right', 'left main right', 'Widened 3-track'],
-  ['Editorial', '.og-layout--split', 'left, right', 'left → right', 'left right (1:1)', '1.25fr : 1fr'],
-  ['Editorial', '.og-layout--comparison', 'left, right, footer', 'left → right → footer', 'left right / footer', 'Supports --og-columns-lg'],
-  ['Editorial', '.og-layout--feed', 'header, main, navigation, sidebar', 'header → main → nav → sidebar', 'header / nav main / nav sidebar', '3-track: nav main sidebar'],
-  ['Commerce', '.og-layout--product', 'media, details, purchase', 'media → details → purchase', 'media | details+purchase', 'Widened 2-track'],
-  ['Commerce', '.og-layout--checkout', 'main, sidebar, purchase', 'main → sidebar → purchase', 'main | sidebar+purchase', 'Widened 2-track'],
-  ['Commerce', '.og-layout--pricing', 'header, left, main, right, footer', 'header → left → main → right → footer', 'header / main / left right / footer', '3-track tiers: left main right'],
-  ['Dashboard', '.og-layout--dashboard', 'header, sidebar, main, footer', 'header → sidebar → main → footer', 'header / sidebar main / footer', 'Widened sidebar + main'],
-  ['Dashboard', '.og-layout--master-detail', 'sidebar, main, toolbar', 'sidebar → main → toolbar', 'sidebar main / toolbar', '3-track: sidebar main toolbar'],
-  ['Media', '.og-layout--hero', 'main, media, overlay', 'main → media → overlay', 'main+overlay | media', 'Supports --og-columns-lg'],
-  ['Media', '.og-layout--gallery', '.og-area children', 'auto-fit 15rem+ tracks', 'auto-fit 15rem+ tracks', 'Controlled via --og-min-track'],
-  ['Media', '.og-layout--bento', 'main, media, details, overlay', 'main → media → details → overlay', 'main media / details overlay', '3-track: main spans left, details right'],
-  ['Application', '.og-layout--shell', 'navigation, toolbar, main, status', 'navigation → toolbar → main → status', 'nav / toolbar main / status', 'Widened 2-track'],
-  ['Application', '.og-layout--docs', 'navigation, main, sidebar', 'navigation → main → sidebar', 'navigation main sidebar', 'Widened 3-track'],
-  ['Application', '.og-layout--holy-grail', 'header, main, navigation, sidebar, footer', 'header → main → nav → sidebar → footer', 'header / nav main / sidebar / footer', '3-track: nav main sidebar'],
-  ['Application', '.og-layout--settings', 'header, navigation, main, footer', 'header → navigation → main → footer', 'header / nav main / footer', 'Nav spans beside main + footer'],
-  ['Structural', '.og-layout--bar', 'left, main, right', 'left → main → right', 'auto | 1fr | auto (centered)', 'Supports --og-columns-lg'],
-  ['Structural', '.og-layout--band', 'left, right', 'left → right', '0.75fr | 1.25fr (centered)', 'Supports --og-columns-lg'],
-  ['Structural', '.og-layout--cards', '.og-area children', 'auto-fit 17rem+ cards', 'auto-fit 17rem+ cards', 'Controlled via --og-min-track'],
-  ['Structural', '.og-layout--stack', '.og-area children', 'Single-column vertical stack', 'Single-column vertical stack', 'Uses --og-gap / --tight / --relaxed'],
-];
+const byCategory = (cat: string) => newRecipes.filter((r) => r.category === cat);
+const editorialNew = byCategory('editorial');
+const commerceNew = byCategory('commerce');
+const dashboardsNew = byCategory('dashboards');
+const mediaNew = byCategory('media');
+const applicationsNew = byCategory('applications');
+const structuralNew = byCategory('structural');
+
+const toneFillMap: Record<string, string> = {
+  acid: 'acid',
+  coral: 'coral',
+  blue: 'blue',
+  ink: 'ink',
+  panel: 'panel',
+};
+
+const extraLabSnippets = Object.fromEntries(
+  newRecipes.map((r) => [
+    r.id,
+    `<div class="og-layout og-layout--${r.id}">${r.previewRegions
+      .map((reg) => {
+        const tone = toneFillMap[reg.tone ?? ''] ? ` ${toneFillMap[reg.tone!]}` : '';
+        return `<div class="og-area ${reg.areaClass} box${tone}"><strong>${reg.label}</strong><p>${reg.text}</p></div>`;
+      })
+      .join('')}</div>`,
+  ]),
+);
 ---
 
 <SiteLayout
   title="Layouts"
-  description="Twenty organized Outgrid layout contracts for editorial, commerce, dashboards, media, applications, and structural frames."
+  description="Fifty organized Outgrid layout contracts across six categories plus zero-JS structural primitives for editorial, commerce, dashboards, media, applications, and structural frames."
   active="layouts"
 >
   <header class="page-shell page-intro og-layout og-layout--split og-layout--items-end">
     <div class="og-area og-area--left">
-      <p class="eyebrow">Layout catalog · 20 recipes</p>
-      <h1>Twenty layouts.<br />Six categories.</h1>
+      <p class="eyebrow">Layout catalog · 50 recipes + 5 primitives</p>
+      <h1>Fifty layouts.<br />Six categories.</h1>
     </div>
     <p class="page-intro__aside og-area og-area--right">
       Every recipe stacks in source order below 768px, introduces named tracks at 768px,
-      and refines wide tracks or multi-column templates at 1200px. Test any breakpoint below without resizing your browser.
+      and refines wide tracks or multi-column templates at 1200px. Filter by category, search by region or pattern, and test any breakpoint below.
     </p>
   </header>
 
   <nav class="page-nav overflow-x-auto" aria-label="Layout categories">
     <div class="page-nav__inner d-flex">
       <a href="#viewport-lab">Viewport lab</a>
-      <a href="#cat-editorial">Editorial (4)</a>
-      <a href="#cat-commerce">Commerce (3)</a>
-      <a href="#cat-dashboard">Dashboards (2)</a>
-      <a href="#cat-media">Media (3)</a>
-      <a href="#cat-application">Applications (4)</a>
-      <a href="#cat-structural">Structural (4)</a>
+      <a href="#catalog-filter">Filter (50)</a>
+      <a href="#cat-editorial">Editorial (9)</a>
+      <a href="#cat-commerce">Commerce (8)</a>
+      <a href="#cat-dashboard">Dashboards (8)</a>
+      <a href="#cat-media">Media (8)</a>
+      <a href="#cat-application">Applications (9)</a>
+      <a href="#cat-structural">Structural (8)</a>
       <a href="#primitives">Primitives</a>
       <a href="#customization">Nesting &amp; tokens</a>
-      <a href="#matrix">Region matrix</a>
+      <a href="#matrix">Matrix (50)</a>
     </div>
   </nav>
 
-  <section class="page-shell viewport-lab min-w-0" id="viewport-lab" aria-labelledby="viewport-lab-title" data-core-css={`${base}css/outgrid-core.min.css`}>
+  <section
+    class="page-shell viewport-lab min-w-0"
+    id="viewport-lab"
+    aria-labelledby="viewport-lab-title"
+    data-core-css={`${base}css/outgrid-core.min.css`}
+    data-extra-snippets={JSON.stringify(extraLabSnippets)}
+  >
     <div class="viewport-lab__header d-flex flex-wrap aie jcsb gg-2">
       <div>
         <p class="eyebrow">Responsive inspector</p>
@@ -78,40 +92,46 @@ const matrixRows = [
 
     <div class="viewport-lab__controls d-flex flex-wrap aie jcsb gg-2">
       <label class="viewport-lab__field og-grid og-layout--tight">
-        <span>Recipe</span>
+        <span>Recipe (all 50)</span>
         <select data-lab-recipe>
-          <optgroup label="Editorial & Content">
+          <optgroup label="Editorial & Content (9)">
             <option value="blog">Blog (.og-layout--blog)</option>
             <option value="split">Split (.og-layout--split)</option>
             <option value="comparison">Comparison (.og-layout--comparison)</option>
             <option value="feed">Feed (.og-layout--feed)</option>
+            {editorialNew.map((r) => <option value={r.id}>{r.title} (.og-layout--{r.id})</option>)}
           </optgroup>
-          <optgroup label="Commerce & Conversion">
+          <optgroup label="Commerce & Conversion (8)">
             <option value="product">Product (.og-layout--product)</option>
             <option value="checkout">Checkout (.og-layout--checkout)</option>
             <option value="pricing">Pricing (.og-layout--pricing)</option>
+            {commerceNew.map((r) => <option value={r.id}>{r.title} (.og-layout--{r.id})</option>)}
           </optgroup>
-          <optgroup label="Dashboards & Workspaces">
+          <optgroup label="Dashboards & Workspaces (8)">
             <option value="dashboard" selected>Dashboard (.og-layout--dashboard)</option>
             <option value="master-detail">Master/detail (.og-layout--master-detail)</option>
+            {dashboardsNew.map((r) => <option value={r.id}>{r.title} (.og-layout--{r.id})</option>)}
           </optgroup>
-          <optgroup label="Media & Showcase">
+          <optgroup label="Media & Showcase (8)">
             <option value="hero">Hero (.og-layout--hero)</option>
             <option value="gallery">Gallery (.og-layout--gallery)</option>
             <option value="bento">Bento (.og-layout--bento)</option>
+            {mediaNew.map((r) => <option value={r.id}>{r.title} (.og-layout--{r.id})</option>)}
           </optgroup>
-          <optgroup label="Applications & Docs">
+          <optgroup label="Applications & Docs (9)">
             <option value="shell">Shell (.og-layout--shell)</option>
             <option value="docs">Documentation (.og-layout--docs)</option>
             <option value="holy-grail">Holy grail (.og-layout--holy-grail)</option>
             <option value="settings">Settings (.og-layout--settings)</option>
             <option value="nested">Nested Shell + Gallery</option>
+            {applicationsNew.map((r) => <option value={r.id}>{r.title} (.og-layout--{r.id})</option>)}
           </optgroup>
-          <optgroup label="Structural & Composition">
+          <optgroup label="Structural & Composition (8)">
             <option value="bar">Bar (.og-layout--bar)</option>
             <option value="band">Band (.og-layout--band)</option>
             <option value="cards">Cards (.og-layout--cards)</option>
             <option value="stack">Stack (.og-layout--stack)</option>
+            {structuralNew.map((r) => <option value={r.id}>{r.title} (.og-layout--{r.id})</option>)}
           </optgroup>
         </select>
       </label>
@@ -140,11 +160,38 @@ const matrixRows = [
   </section>
 
   <div class="page-shell showcase-stack og-layout og-layout--stack">
+    <section class="catalog-filter og-area" id="catalog-filter" aria-label="Filter layouts by category or keyword">
+      <div class="d-flex flex-wrap aic jcsb gg-2">
+        <div class="og-cluster" role="group" aria-label="Category filter">
+          <button class="bp-toggle" type="button" data-filter-category="all" aria-pressed="true">All (50)</button>
+          {categoryMeta.map((cat) => (
+            <button class="bp-toggle" type="button" data-filter-category={cat.id} aria-pressed="false">
+              {cat.label} ({cat.count})
+            </button>
+          ))}
+        </div>
+        <div class="catalog-filter__search-wrap d-flex aic gg-2">
+          <label class="catalog-filter__search-label" for="catalog-search">Search</label>
+          <input
+            id="catalog-search"
+            class="catalog-filter__input"
+            type="search"
+            placeholder="Filter by name or area (e.g. inbox, purchase, center)..."
+            data-filter-search
+          />
+          <span class="bp-status" data-filter-count>Showing 50 of 50</span>
+        </div>
+      </div>
+      <div class="filter-empty mt-2" data-filter-empty hidden>
+        <p>No layouts match that filter. <button class="bp-toggle" type="button" data-filter-reset>Reset filters</button></p>
+      </div>
+    </section>
+
     <!-- Category 1: Editorial & Content -->
-    <section class="category-band og-area" id="cat-editorial" aria-labelledby="cat-editorial-title">
+    <section class="category-band og-area" id="cat-editorial" data-category-section="editorial" aria-labelledby="cat-editorial-title">
       <div class="category-band__header og-layout og-layout--split og-layout--items-end">
         <div class="og-area og-area--left">
-          <p class="eyebrow">Category 01 / Editorial &amp; Content</p>
+          <p class="eyebrow">Category 01 / Editorial &amp; Content (9)</p>
           <h2 id="cat-editorial-title">Reading, comparison, and activity streams.</h2>
         </div>
         <p class="og-area og-area--right">Keep primary content first in DOM order while rails, comparison columns, and stream sidebars step in at 768px and 1200px.</p>
@@ -152,6 +199,8 @@ const matrixRows = [
       <div class="og-layout og-layout--stack category-band__list">
         <ShowcaseCard
           id="blog"
+          category="editorial"
+          searchText="blog .og-layout--blog editorial main left right article"
           eyebrow="01 / Editorial"
           title="Blog"
           description="A readable primary article with optional left and right rails. The content remains first in the document."
@@ -181,6 +230,8 @@ const matrixRows = [
 
         <ShowcaseCard
           id="split"
+          category="editorial"
+          searchText="split .og-layout--split editorial left right two column"
           eyebrow="02 / Editorial"
           title="Split"
           description="Equal columns at 768px, weighted 1.25fr / 1fr at 1200px, or tuned via --og-columns-lg."
@@ -205,6 +256,8 @@ const matrixRows = [
 
         <ShowcaseCard
           id="comparison"
+          category="editorial"
+          searchText="comparison .og-layout--comparison editorial left right footer"
           eyebrow="03 / Editorial"
           title="Comparison"
           description="Evaluate two alternatives with a shared conclusion while retaining a useful stacked reading order."
@@ -234,6 +287,8 @@ const matrixRows = [
 
         <ShowcaseCard
           id="feed"
+          category="editorial"
+          searchText="feed stream .og-layout--feed editorial header main navigation sidebar"
           eyebrow="04 / Editorial"
           title="Feed & stream"
           description="Keep the main timeline right after the header on mobile, share a rail at 768px, and expand to three tracks at 1200px."
@@ -272,22 +327,25 @@ const matrixRows = [
   <aside class="og-area og-area--sidebar">Trends</aside>
 </div>`} />
         </ShowcaseCard>
+        {editorialNew.map((recipe) => <RecipeShowcaseCard recipe={recipe} />)}
       </div>
     </section>
 
     <!-- Category 2: Commerce & Conversion -->
-    <section class="category-band og-area" id="cat-commerce" aria-labelledby="cat-commerce-title">
+    <section class="category-band og-area" id="cat-commerce" data-category-section="commerce" aria-labelledby="cat-commerce-title">
       <div class="category-band__header og-layout og-layout--split og-layout--items-end">
         <div class="og-area og-area--left">
-          <p class="eyebrow">Category 02 / Commerce &amp; Conversion</p>
-          <h2 id="cat-commerce-title">Product pages, checkouts, and pricing tiers.</h2>
+          <p class="eyebrow">Category 02 / Commerce &amp; Conversion (8)</p>
+          <h2 id="cat-commerce-title">Product pages, checkouts, catalogs, and carts.</h2>
         </div>
         <p class="og-area og-area--right">Keep details, forms, and purchase actions clear across every screen size without hiding CTAs.</p>
       </div>
       <div class="og-layout og-layout--stack category-band__list">
         <ShowcaseCard
           id="product"
-          eyebrow="05 / Commerce"
+          category="commerce"
+          searchText="product .og-layout--product commerce media details purchase"
+          eyebrow="10 / Commerce"
           title="Product"
           description="Media, details, and purchase decisions become distinct regions that adapt from compact card to full page."
           preview
@@ -315,7 +373,9 @@ const matrixRows = [
 
         <ShowcaseCard
           id="checkout"
-          eyebrow="06 / Commerce"
+          category="commerce"
+          searchText="checkout .og-layout--checkout commerce main sidebar purchase"
+          eyebrow="11 / Commerce"
           title="Checkout"
           description="Keep the form first in source order, then summarize the order and place the final purchase action beside it."
           preview
@@ -347,7 +407,9 @@ const matrixRows = [
 
         <ShowcaseCard
           id="pricing"
-          eyebrow="07 / Commerce"
+          category="commerce"
+          searchText="pricing tiers .og-layout--pricing commerce header left main right footer"
+          eyebrow="12 / Commerce"
           title="Pricing tiers"
           description="Highlight the recommended tier full-width at 768px above two secondary plans, then align all three side-by-side at 1200px."
           preview
@@ -384,22 +446,25 @@ const matrixRows = [
   <footer class="og-area og-area--footer">Enterprise CTA</footer>
 </section>`} />
         </ShowcaseCard>
+        {commerceNew.map((recipe) => <RecipeShowcaseCard recipe={recipe} />)}
       </div>
     </section>
 
     <!-- Category 3: Dashboards & Workspaces -->
-    <section class="category-band og-area" id="cat-dashboard" aria-labelledby="cat-dashboard-title">
+    <section class="category-band og-area" id="cat-dashboard" data-category-section="dashboards" aria-labelledby="cat-dashboard-title">
       <div class="category-band__header og-layout og-layout--split og-layout--items-end">
         <div class="og-area og-area--left">
-          <p class="eyebrow">Category 03 / Dashboards &amp; Workspaces</p>
-          <h2 id="cat-dashboard-title">Metrics, lists, and inspector panels.</h2>
+          <p class="eyebrow">Category 03 / Dashboards &amp; Workspaces (8)</p>
+          <h2 id="cat-dashboard-title">Metrics, boards, tables, and inspector panels.</h2>
         </div>
         <p class="og-area og-area--right">Structured multi-panel work surfaces that expand cleanly from two columns at 768px to three at 1200px.</p>
       </div>
       <div class="og-layout og-layout--stack category-band__list">
         <ShowcaseCard
           id="dashboard"
-          eyebrow="08 / Dashboard"
+          category="dashboards"
+          searchText="dashboard .og-layout--dashboard dashboards header sidebar main footer"
+          eyebrow="18 / Dashboard"
           title="Dashboard"
           description="A header, persistent navigation, flexible workspace, and footer share one named template."
           preview
@@ -432,7 +497,9 @@ const matrixRows = [
 
         <ShowcaseCard
           id="master-detail"
-          eyebrow="09 / Dashboard"
+          category="dashboards"
+          searchText="master-detail .og-layout--master-detail dashboards sidebar main toolbar"
+          eyebrow="19 / Dashboard"
           title="Master/detail"
           description="Keep a list, selected workspace, and inspector distinct. At 1200px the inspector promotes into a third track."
           preview
@@ -460,22 +527,25 @@ const matrixRows = [
   <aside class="og-area og-area--toolbar">Inspector</aside>
 </section>`} />
         </ShowcaseCard>
+        {dashboardsNew.map((recipe) => <RecipeShowcaseCard recipe={recipe} />)}
       </div>
     </section>
 
     <!-- Category 4: Media & Showcase -->
-    <section class="category-band og-area" id="cat-media" aria-labelledby="cat-media-title">
+    <section class="category-band og-area" id="cat-media" data-category-section="media" aria-labelledby="cat-media-title">
       <div class="category-band__header og-layout og-layout--split og-layout--items-end">
         <div class="og-area og-area--left">
-          <p class="eyebrow">Category 04 / Media &amp; Showcase</p>
-          <h2 id="cat-media-title">Canvas stages, auto-fit galleries, and bento grids.</h2>
+          <p class="eyebrow">Category 04 / Media &amp; Showcase (8)</p>
+          <h2 id="cat-media-title">Canvas stages, video, audio, galleries, and bento grids.</h2>
         </div>
         <p class="og-area og-area--right">Pair accessible HTML with canvas, video, imagery, and asymmetric showcase cards.</p>
       </div>
       <div class="og-layout og-layout--stack category-band__list">
         <ShowcaseCard
           id="hero"
-          eyebrow="10 / Media"
+          category="media"
+          searchText="hero canvas .og-layout--hero media main overlay"
+          eyebrow="26 / Media"
           title="Hero and canvas"
           description="Keep accessible copy beside independent visual media, with an optional overlay area for scene controls or captions."
           preview
@@ -503,7 +573,9 @@ const matrixRows = [
 
         <ShowcaseCard
           id="gallery"
-          eyebrow="11 / Media"
+          category="media"
+          searchText="gallery responsive .og-layout--gallery media auto-fit dense"
+          eyebrow="27 / Media"
           title="Responsive gallery"
           description="Auto-fit tracks choose their own count. Minimum track size and dense placement are available as custom properties."
           preview
@@ -529,7 +601,9 @@ const matrixRows = [
 
         <ShowcaseCard
           id="bento"
-          eyebrow="12 / Media"
+          category="media"
+          searchText="bento .og-layout--bento media main details overlay"
+          eyebrow="28 / Media"
           title="Bento showcase"
           description="A 2×2 showcase at 768px that expands into an asymmetric 3-column bento composition at 1200px."
           preview
@@ -561,22 +635,25 @@ const matrixRows = [
   <div class="og-area og-area--overlay">Highlight</div>
 </section>`} />
         </ShowcaseCard>
+        {mediaNew.map((recipe) => <RecipeShowcaseCard recipe={recipe} />)}
       </div>
     </section>
 
     <!-- Category 5: Applications & Documentation -->
-    <section class="category-band og-area" id="cat-application" aria-labelledby="cat-application-title">
+    <section class="category-band og-area" id="cat-application" data-category-section="applications" aria-labelledby="cat-application-title">
       <div class="category-band__header og-layout og-layout--split og-layout--items-end">
         <div class="og-area og-area--left">
-          <p class="eyebrow">Category 05 / Applications &amp; Documentation</p>
-          <h2 id="cat-application-title">App frames, docs, holy grail, and settings.</h2>
+          <p class="eyebrow">Category 05 / Applications &amp; Documentation (9)</p>
+          <h2 id="cat-application-title">App frames, docs, auth, inbox, IDE, and settings.</h2>
         </div>
         <p class="og-area og-area--right">Persistent navigation, toolbars, outlines, and settings panels with predictable landmark order.</p>
       </div>
       <div class="og-layout og-layout--stack category-band__list">
         <ShowcaseCard
           id="shell"
-          eyebrow="13 / Application"
+          category="applications"
+          searchText="shell application .og-layout--shell navigation toolbar main status"
+          eyebrow="34 / Application"
           title="Application shell"
           description="Brand navigation, toolbar, main workspace, and status form a full-height responsive application frame."
           preview
@@ -605,7 +682,9 @@ const matrixRows = [
 
         <ShowcaseCard
           id="docs"
-          eyebrow="14 / Application"
+          category="applications"
+          searchText="docs documentation .og-layout--docs navigation main sidebar"
+          eyebrow="35 / Application"
           title="Documentation"
           description="A local table of contents, readable article, and on-page outline remain separate landmarks at every width."
           preview
@@ -639,7 +718,9 @@ const matrixRows = [
 
         <ShowcaseCard
           id="holy-grail"
-          eyebrow="15 / Application"
+          category="applications"
+          searchText="holy-grail .og-layout--holy-grail header main navigation sidebar footer"
+          eyebrow="36 / Application"
           title="Holy grail"
           description="Classic 5-region page shell where main follows header in source order, shifts beside nav at 768px, and opens 3 columns at 1200px."
           preview
@@ -674,7 +755,9 @@ const matrixRows = [
 
         <ShowcaseCard
           id="settings"
-          eyebrow="16 / Application"
+          category="applications"
+          searchText="settings .og-layout--settings header navigation main footer"
+          eyebrow="37 / Application"
           title="Settings"
           description="Header, vertical section navigation, preferences body, and a save footer aligned beneath main at 1200px."
           preview
@@ -707,22 +790,25 @@ const matrixRows = [
   <footer class="og-area og-area--footer">Save action</footer>
 </section>`} />
         </ShowcaseCard>
+        {applicationsNew.map((recipe) => <RecipeShowcaseCard recipe={recipe} />)}
       </div>
     </section>
 
     <!-- Category 6: Structural & Frame Layouts (Dogfooded across this site) -->
-    <section class="category-band og-area" id="cat-structural" aria-labelledby="cat-structural-title">
+    <section class="category-band og-area" id="cat-structural" data-category-section="structural" aria-labelledby="cat-structural-title">
       <div class="category-band__header og-layout og-layout--split og-layout--items-end">
         <div class="og-area og-area--left">
-          <p class="eyebrow">Category 06 / Structural &amp; Frame Layouts</p>
-          <h2 id="cat-structural-title">Bars, feature bands, card decks, and stacks.</h2>
+          <p class="eyebrow">Category 06 / Structural &amp; Frame Layouts (8)</p>
+          <h2 id="cat-structural-title">Bars, feature bands, centered rails, card decks, and mosaics.</h2>
         </div>
-        <p class="og-area og-area--right">These four structural recipes power the Outgrid showcase itself—from footer bars and dark code bands to responsive card grids and stacked feeds.</p>
+        <p class="og-area og-area--right">Reusable structural scaffolds that compose site chrome, footers, card grids, and dense mosaic tiles.</p>
       </div>
       <div class="og-layout og-layout--stack category-band__list">
         <ShowcaseCard
           id="bar"
-          eyebrow="17 / Structural"
+          category="structural"
+          searchText="bar .og-layout--bar structural left main right"
+          eyebrow="43 / Structural"
           title="Bar"
           description="Three-slot horizontal bar (auto | 1fr | auto) at 768px+ for footers, headers, and action strips; stacks cleanly on mobile."
           preview
@@ -741,7 +827,9 @@ const matrixRows = [
 
         <ShowcaseCard
           id="band"
-          eyebrow="18 / Structural"
+          category="structural"
+          searchText="band .og-layout--band structural left right"
+          eyebrow="44 / Structural"
           title="Band"
           description="Asymmetric 0.75fr / 1.25fr feature band centered vertically at 768px+—ideal for pairing a headline with code, media, or specs."
           preview
@@ -765,7 +853,9 @@ const matrixRows = [
 
         <ShowcaseCard
           id="cards"
-          eyebrow="19 / Structural"
+          category="structural"
+          searchText="cards deck .og-layout--cards structural auto-fit"
+          eyebrow="45 / Structural"
           title="Card deck"
           description="Fluid auto-fit card grid (17rem minimum track, clamped to 100% on narrow mobile) for feature lists and catalog grids."
           preview
@@ -784,7 +874,9 @@ const matrixRows = [
 
         <ShowcaseCard
           id="stack"
-          eyebrow="20 / Structural"
+          category="structural"
+          searchText="stack vertical .og-layout--stack structural"
+          eyebrow="46 / Structural"
           title="Vertical stack"
           description="Single-column CSS Grid stack controlled by --og-gap, .og-layout--tight, or .og-layout--relaxed."
           preview
@@ -799,6 +891,7 @@ const matrixRows = [
   <div class="og-area">Item 2</div>
 </div>`} />
         </ShowcaseCard>
+        {structuralNew.map((recipe) => <RecipeShowcaseCard recipe={recipe} />)}
       </div>
     </section>
 
@@ -806,8 +899,8 @@ const matrixRows = [
     <ShowcaseCard
       id="primitives"
       eyebrow="Core primitives"
-      title="Auto grids, fixed & responsive columns, subgrid, and area helpers"
-      description="Generic grids (.og-grid, --auto-fit, --auto-fill, --cols-2/3/4, --fixed-2/3/4, --dense), gap & alignment modifiers, .og-subgrid, and .og-area--* span/alignment helpers."
+      title="Grids, structural primitives (.og-frame, .og-sticky, .og-scroll, .og-ratio, .og-cluster), subgrid, and areas"
+      description="Generic grids (.og-grid, --auto-fit, --auto-fill, --cols-2/3/4, --fixed-2/3/4, --dense), zero-JS structural primitives (.og-frame, .og-sticky, .og-scroll, .og-ratio, .og-cluster), .og-subgrid, and .og-area--* helpers."
       preview
     >
       <div class="og-layout og-layout--split">
@@ -856,25 +949,66 @@ const matrixRows = [
             <div class="og-area demo-region">2 / 3 at 768px</div>
             <div class="og-area demo-region demo-region--coral">3 / 3 at 768px</div>
           </div>
-          <div class="og-layout og-layout--split content-alias-demo">
+          <div class="og-layout og-layout--sidebar-right content-alias-demo">
             <div class="og-area og-area--content demo-region demo-region--acid">.og-area--content (aliases --main)</div>
-            <div class="og-area og-area--right demo-region">.og-area--right</div>
+            <div class="og-area og-area--sidebar demo-region">.og-area--sidebar</div>
           </div>
         </div>
       </div>
-      <CodeSample slot="code" code={`<div class="og-grid og-grid--cols-3 og-layout--tight">...</div>
-<div class="og-grid og-grid--fixed-2">...</div>
 
-<section class="og-grid og-grid--fixed-2">
+      <div class="primitive-split--spaced og-layout og-layout--split">
+        <div class="primitive-card og-area og-area--left">
+          <p class="demo-label">New · .og-ratio (--16x9, --4x3, --1x1) &amp; .og-cluster</p>
+          <div class="og-grid og-grid--fixed-3 og-layout--tight ratio-demo-grid mt-1">
+            <div class="og-ratio og-ratio--16x9 demo-region demo-region--acid"><span>.og-ratio--16x9</span></div>
+            <div class="og-ratio--4x3 demo-region demo-region--coral"><span>.og-ratio--4x3</span></div>
+            <div class="og-ratio--1x1 demo-region demo-region--blue"><span>.og-ratio--1x1</span></div>
+          </div>
+          <div class="og-cluster mt-2" aria-label="Wrapped tag cluster">
+            <span class="bp-toggle">.og-cluster</span>
+            <span class="bp-toggle">Flex wrap</span>
+            <span class="bp-toggle">var(--og-gap, 0.75rem)</span>
+            <span class="bp-toggle">Zero JS</span>
+          </div>
+        </div>
+        <div class="primitive-card og-area og-area--right">
+          <p class="demo-label">New · .og-frame, .og-sticky &amp; .og-scroll</p>
+          <div class="scroll-demo-wrap og-layout og-layout--split og-layout--tight mt-1">
+            <div class="og-area og-area--left demo-region demo-region--acid">
+              <div class="og-sticky">
+                <strong>.og-sticky</strong>
+                <p>Locks at top: var(--og-sticky-top, 1rem) inside scroll parents.</p>
+              </div>
+            </div>
+            <div class="og-area og-area--right scroll-demo og-scroll demo-region" tabindex="0">
+              <p class="demo-label">.og-scroll (min-height: 0; overflow-y: auto)</p>
+              <p>01 · Pairs cleanly with .og-frame (min-height: 100dvh) for chat, IDE, or table panes.</p>
+              <p>02 · Scrollable log row inside a constrained grid track.</p>
+              <p>03 · Prevents long feeds from stretching sibling panels.</p>
+              <p>04 · Bottom message reaches cleanly with keyboard or mouse.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <CodeSample slot="code" code={`<!-- Structural primitives in outgrid-core.min.css -->
+<div class="og-layout og-layout--chat og-frame">
+  <aside class="og-area og-area--sidebar og-sticky">Channels</aside>
+  <main class="og-area og-area--main og-scroll">Scrollable timeline</main>
+  <footer class="og-area og-area--footer og-cluster">
+    <button>Attach</button><button>Send</button>
+  </footer>
+</div>
+
+<figure class="og-ratio og-ratio--16x9">...</figure>
+<figure class="og-ratio--4x3">...</figure>
+<figure class="og-ratio--1x1">...</figure>
+
+<section class="og-grid og-grid--cols-3">
   <article class="og-subgrid og-area--row-span-3">
     <h3>Title</h3><p>Body</p><footer>Action</footer>
   </article>
-</section>
-
-<div class="og-area og-area--start">Top</div>
-<div class="og-area og-area--center">Middle</div>
-<div class="og-area og-area--end">Bottom</div>
-<div class="og-area og-area--span-full">Full row span</div>`} />
+</section>`} />
     </ShowcaseCard>
 
     <ShowcaseCard
@@ -966,9 +1100,9 @@ const matrixRows = [
       <header class="showcase-card__header og-layout og-layout--split og-layout--items-end">
         <div class="og-area og-area--left">
           <p class="eyebrow">Reference matrix</p>
-          <h2 id="matrix-title">All 20 recipes &amp; accepted regions</h2>
+          <h2 id="matrix-title">All 50 recipes &amp; accepted regions</h2>
         </div>
-        <p class="showcase-card__description og-area og-area--right">Organized by category: the regions each recipe arranges and how it adapts across breakpoints.</p>
+        <p class="showcase-card__description og-area og-area--right">Organized by category: every named region each recipe arranges and how it adapts across breakpoints.</p>
       </header>
       <div class="showcase-card__demo">
         <div class="overflow-x-auto">
@@ -984,7 +1118,7 @@ const matrixRows = [
               </tr>
             </thead>
             <tbody>
-              {matrixRows.map(([cat, recipe, regionsList, sm, md, lg]) => (
+              {allMatrixRows.map(([cat, recipe, regionsList, sm, md, lg]) => (
                 <tr>
                   <td><strong>{cat}</strong></td>
                   <td><code>{recipe}</code></td>
@@ -1068,6 +1202,71 @@ const matrixRows = [
 
   .demo-region--coral {
     background: var(--coral);
+  }
+
+  .demo-region--blue {
+    background: var(--blue);
+  }
+
+  .demo-region--panel {
+    background: var(--panel);
+  }
+
+  .demo-region--ink {
+    color: var(--paper);
+    background: var(--ink);
+  }
+
+  .demo-region--ink .demo-label {
+    color: var(--acid);
+  }
+
+  .demo-region--ink p:last-child {
+    color: #c7cabf;
+  }
+
+  .catalog-filter {
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--ink);
+    background: var(--panel);
+    box-shadow: 0.25rem 0.25rem 0 var(--ink);
+  }
+
+  .catalog-filter__search-wrap {
+    flex-wrap: wrap;
+  }
+
+  .catalog-filter__search-label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .catalog-filter__input {
+    min-width: min(100%, 18rem);
+    padding: 0.4rem 0.65rem;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    background: var(--paper);
+    font-size: 0.85rem;
+  }
+
+  .filter-empty {
+    padding: 0.85rem 1rem;
+    border: 1px dashed var(--line);
+    background: var(--paper);
+    font-size: 0.9rem;
+  }
+
+  .scroll-demo {
+    height: 8.5rem;
+  }
+
+  .ratio-demo-grid > div {
+    padding: 0.65rem;
+    font-size: 0.74rem;
+    font-weight: 700;
   }
 
   .split-demo {
@@ -1971,6 +2170,62 @@ const matrixRows = [
       <div class="og-area box coral">Stack 3</div>
     </div>`,
   };
+
+  if (labRoot?.dataset.extraSnippets) {
+    try {
+      Object.assign(recipeSnippets, JSON.parse(labRoot.dataset.extraSnippets));
+    } catch {}
+  }
+
+  const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-filter-category]');
+  const filterSearch = document.querySelector<HTMLInputElement>('[data-filter-search]');
+  const filterCount = document.querySelector<HTMLElement>('[data-filter-count]');
+  const filterEmpty = document.querySelector<HTMLElement>('[data-filter-empty]');
+  const filterReset = document.querySelector<HTMLButtonElement>('[data-filter-reset]');
+  const recipeCards = Array.from(document.querySelectorAll<HTMLElement>('.showcase-card[data-category]'));
+  const categorySections = Array.from(document.querySelectorAll<HTMLElement>('[data-category-section]'));
+  let activeCategory = 'all';
+
+  const applyCatalogFilter = () => {
+    const query = (filterSearch?.value ?? '').trim().toLowerCase();
+    let visibleTotal = 0;
+
+    recipeCards.forEach((card) => {
+      const cat = card.dataset.category ?? '';
+      const haystack = card.dataset.search ?? '';
+      const matchesCategory = activeCategory === 'all' || cat === activeCategory;
+      const matchesQuery = !query || haystack.includes(query);
+      const visible = matchesCategory && matchesQuery;
+      card.hidden = !visible;
+      if (visible) visibleTotal++;
+    });
+
+    categorySections.forEach((section) => {
+      const hasVisible = Array.from(section.querySelectorAll<HTMLElement>('.showcase-card[data-category]')).some(
+        (card) => !card.hidden,
+      );
+      section.hidden = !hasVisible;
+    });
+
+    if (filterCount) filterCount.textContent = `Showing ${visibleTotal} of ${recipeCards.length}`;
+    if (filterEmpty) filterEmpty.hidden = visibleTotal > 0;
+  };
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeCategory = btn.dataset.filterCategory ?? 'all';
+      filterButtons.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      applyCatalogFilter();
+    });
+  });
+
+  filterSearch?.addEventListener('input', applyCatalogFilter);
+  filterReset?.addEventListener('click', () => {
+    activeCategory = 'all';
+    if (filterSearch) filterSearch.value = '';
+    filterButtons.forEach((b) => b.setAttribute('aria-pressed', b.dataset.filterCategory === 'all' ? 'true' : 'false'));
+    applyCatalogFilter();
+  });
 
   if (labRoot && recipeSelect && rangeInput && readout && stage && frameWrap && iframe) {
     const coreCssHref = labRoot.dataset.coreCss ?? '/outgrid/css/outgrid-core.min.css';

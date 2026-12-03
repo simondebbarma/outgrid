@@ -1,0 +1,65 @@
+@use "../core/recipe-mixin" as *;
+
+@include og-recipe(
+  hero,
+  $tpl: "main" "media" "overlay",
+  $tpl-md: "main media" "overlay media",
+  $cols-md: minmax(0, 1fr) minmax(0, 1fr),
+  $cols-lg: minmax(0, 1fr) minmax(0, 1fr)
+);
+
+@include og-recipe(
+  gallery,
+  $cols: repeat(auto-fit, minmax(min(100%, var(--og-min-track, 15rem)), 1fr))
+) {
+  --og-auto-flow: var(--og-density, row);
+}
+
+@include og-recipe(
+  bento,
+  $tpl: "main" "media" "details" "overlay",
+  $tpl-md: "main media" "details overlay",
+  $cols-md: minmax(0, 1.3fr) minmax(0, 1fr),
+  $tpl-lg: "main media details" "main overlay details",
+  $cols-lg: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr)
+);
+
+@include og-recipe(
+  video,
+  $tpl: "media" "details" "sidebar",
+  $tpl-md: "media sidebar" "details sidebar",
+  $cols-md: minmax(0, 2fr) minmax(15rem, 1fr),
+  $cols-lg: minmax(0, 3fr) minmax(18rem, 1fr)
+);
+
+@include og-recipe(
+  profile,
+  $tpl: "header" "sidebar" "main",
+  $tpl-md: "header header" "sidebar main",
+  $cols-md: minmax(14rem, 1fr) minmax(0, 2.5fr),
+  $cols-lg: minmax(16rem, 1fr) minmax(0, 3fr)
+);
+
+@include og-recipe(
+  portfolio,
+  $tpl: "left" "media" "details",
+  $tpl-md: "left media" "details media",
+  $cols-md: minmax(14rem, 1fr) minmax(0, 1.8fr),
+  $cols-lg: minmax(16rem, 1fr) minmax(0, 2.4fr)
+);
+
+@include og-recipe(
+  audio,
+  $tpl: "media" "main" "toolbar",
+  $tpl-md: "media main" "toolbar toolbar",
+  $cols-md: minmax(12rem, 15rem) minmax(0, 1fr),
+  $cols-lg: minmax(15rem, 18rem) minmax(0, 1fr)
+);
+
+@include og-recipe(
+  lightbox,
+  $tpl: "toolbar" "media" "details",
+  $tpl-md: "toolbar toolbar" "media details",
+  $cols-md: minmax(0, 2fr) minmax(15rem, 1fr),
+  $cols-lg: minmax(0, 3fr) minmax(18rem, 1fr)
+);

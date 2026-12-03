@@ -1,5 +1,7 @@
 @use "reset";
 @use "areas";
+@use "core/engine";
+@use "core/primitives";
 @use "color";
 @use "text";
 @use "styling";
@@ -10,5 +12,9 @@
 @use "components/navbar";
 @use "links";
 @use "spacing";
-@use "layouts/compositions";
-@use "layouts/container";
+@use "layouts/editorial";
+@use "layouts/commerce";
+@use "layouts/dashboards";
+@use "layouts/media" as layout_media;
+@use "layouts/applications";
+@use "layouts/structural";

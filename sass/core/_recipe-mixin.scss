@@ -1,0 +1,45 @@
+@use "sass:meta";
+
+@mixin og-recipe(
+  $name,
+  $cols: null,
+  $rows: null,
+  $tpl: null,
+  $cols-md: null,
+  $rows-md: null,
+  $tpl-md: null,
+  $cols-lg: null,
+  $rows-lg: null,
+  $tpl-lg: null
+) {
+  .og-layout--#{$name} {
+    @if $cols {
+      --_og-cols: #{$cols};
+    }
+    @if $rows {
+      --_og-rows: #{$rows};
+    }
+    @if $tpl {
+      --_og-tpl: #{meta.inspect($tpl)};
+    }
+    @if $cols-md {
+      --_og-cols-md: #{$cols-md};
+    }
+    @if $rows-md {
+      --_og-rows-md: #{$rows-md};
+    }
+    @if $tpl-md {
+      --_og-tpl-md: #{meta.inspect($tpl-md)};
+    }
+    @if $cols-lg {
+      --_og-cols-lg: #{$cols-lg};
+    }
+    @if $rows-lg {
+      --_og-rows-lg: #{$rows-lg};
+    }
+    @if $tpl-lg {
+      --_og-tpl-lg: #{meta.inspect($tpl-lg)};
+    }
+    @content;
+  }
+}

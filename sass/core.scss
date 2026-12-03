@@ -1,3 +1,9 @@
 @use "areas";
-@use "layouts/compositions";
-@use "layouts/container";
+@use "core/engine";
+@use "core/primitives";
+@use "layouts/editorial";
+@use "layouts/commerce";
+@use "layouts/dashboards";
+@use "layouts/media";
+@use "layouts/applications";
+@use "layouts/structural";
