@@ -1,0 +1,657 @@
+---
+import CodeSample from '../components/CodeSample.astro';
+import ShowcaseCard from '../components/ShowcaseCard.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout
+  title="Layouts"
+  description="Live examples of every Outgrid composition: blog, split, dashboard, hero, product, gallery, shell, and legacy blog."
+  active="layouts"
+>
+  <header class="page-shell page-intro">
+    <div>
+      <p class="eyebrow">Layout recipes</p>
+      <h1>Seven recipes.<br />Any number of outcomes.</h1>
+    </div>
+    <p class="page-intro__aside">
+      Compositions stack in source order on small screens and introduce named tracks at 768px.
+      At 1200px, wide layouts gain another refinement. Content is never reordered or hidden.
+    </p>
+  </header>
+
+  <nav class="page-nav" aria-label="Layout sections">
+    <div class="page-nav__inner">
+      <a href="#blog">Blog</a>
+      <a href="#split">Split</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#hero">Hero</a>
+      <a href="#product">Product</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#shell">Shell</a>
+      <a href="#primitives">Primitives</a>
+    </div>
+  </nav>
+
+  <div class="page-shell showcase-stack">
+    <ShowcaseCard
+      id="blog"
+      eyebrow="01 / Composition"
+      title="Blog"
+      description="A readable primary article with optional left and right rails. The content remains first in the document."
+    >
+      <div class="layout-demo og-layout og-layout--blog">
+        <article class="og-area og-area--main demo-region demo-region--feature">
+          <p class="demo-label">.og-area--main</p>
+          <h3>Editorial content</h3>
+          <p>Long-form reading stays centered and spacious as sidebars enter at the medium breakpoint.</p>
+        </article>
+        <aside class="og-area og-area--left demo-region">
+          <p class="demo-label">.og-area--left</p>
+          <h3>Related</h3>
+        </aside>
+        <aside class="og-area og-area--right demo-region">
+          <p class="demo-label">.og-area--right</p>
+          <h3>Topics</h3>
+        </aside>
+      </div>
+      <CodeSample slot="code" code={`<main class="og-layout og-layout--blog">
+  <article class="og-area og-area--main">Story</article>
+  <aside class="og-area og-area--left">Related</aside>
+  <aside class="og-area og-area--right">Topics</aside>
+</main>`} />
+    </ShowcaseCard>
+
+    <ShowcaseCard
+      id="split"
+      eyebrow="02 / Composition"
+      title="Split"
+      description="Equal columns by default, with weighted tracks available through responsive custom properties."
+    >
+      <div class="layout-demo split-demo og-layout og-layout--split">
+        <div class="og-area og-area--left demo-region demo-region--acid">
+          <p class="demo-label">.og-area--left</p>
+          <h3>Make the point.</h3>
+        </div>
+        <div class="og-area og-area--right demo-region split-art" aria-label="Abstract split layout illustration">
+          <div></div><div></div><div></div>
+        </div>
+      </div>
+      <CodeSample slot="code" code={`<section class="og-layout og-layout--split feature">
+  <div class="og-area og-area--left">Story</div>
+  <div class="og-area og-area--right">Illustration</div>
+</section>
+
+.feature { --og-columns-lg: 1.5fr 1fr; }`} />
+    </ShowcaseCard>
+
+    <ShowcaseCard
+      id="dashboard"
+      eyebrow="03 / Composition"
+      title="Dashboard"
+      description="A header, persistent navigation, flexible workspace, and footer share one named template."
+    >
+      <div class="layout-demo dashboard-demo og-layout og-layout--dashboard" aria-label="Dashboard layout example">
+        <header class="og-area og-area--header dashboard-bar">
+          <strong>Northstar</strong>
+          <span>Last 30 days</span>
+        </header>
+        <nav class="og-area og-area--sidebar dashboard-side">
+          <p class="demo-label">Workspace</p>
+          <span>Overview</span><span>Reports</span><span>Team</span>
+        </nav>
+        <div class="og-area og-area--main metrics-grid">
+          <div><small>Revenue</small><strong>$42.8k</strong></div>
+          <div><small>Sessions</small><strong>18,240</strong></div>
+          <div class="chart" aria-label="Rising activity chart">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <footer class="og-area og-area--footer dashboard-footer">Synced just now</footer>
+      </div>
+      <CodeSample slot="code" code={`<div class="og-layout og-layout--dashboard">
+  <header class="og-area og-area--header">Header</header>
+  <nav class="og-area og-area--sidebar">Navigation</nav>
+  <main class="og-area og-area--main">Metrics</main>
+  <footer class="og-area og-area--footer">Status</footer>
+</div>`} />
+    </ShowcaseCard>
+
+    <ShowcaseCard
+      id="hero"
+      eyebrow="04 / Composition"
+      title="Hero and canvas"
+      description="Keep accessible copy beside independent visual media, with an optional overlay area for scene controls or captions."
+    >
+      <section class="layout-demo hero-demo og-layout og-layout--hero">
+        <div class="og-area og-area--main hero-demo__copy">
+          <p class="demo-label">.og-area--main</p>
+          <h3>A canvas-ready stage.</h3>
+          <p>HTML stays readable while a canvas, video, or Three.js scene fills the neighboring track.</p>
+        </div>
+        <div class="og-area og-area--media hero-demo__canvas" role="img" aria-label="Abstract orbital scene">
+          <span></span><span></span><span></span>
+        </div>
+        <p class="og-area og-area--overlay hero-demo__overlay">Stable semantic hooks. No JavaScript dependency.</p>
+      </section>
+      <CodeSample slot="code" code={`<section class="og-layout og-layout--hero">
+  <div class="og-area og-area--main">Copy</div>
+  <canvas class="og-area og-area--media"></canvas>
+  <p class="og-area og-area--overlay">Caption</p>
+</section>`} />
+    </ShowcaseCard>
+
+    <ShowcaseCard
+      id="product"
+      eyebrow="05 / Composition"
+      title="Product"
+      description="Media, details, and purchase decisions become distinct regions that can become a full page or a compact card."
+    >
+      <section class="layout-demo product-demo og-layout og-layout--product">
+        <div class="og-area og-area--media product-demo__media" role="img" aria-label="Geometric lime backpack placeholder">
+          <div class="pack"><span></span></div>
+        </div>
+        <div class="og-area og-area--details product-demo__details">
+          <p class="demo-label">Field collection 06</p>
+          <h3>Traverse daypack</h3>
+          <p>Weatherproof shell, 18-liter capacity, and a responsive structure that works from card to checkout.</p>
+        </div>
+        <div class="og-area og-area--purchase product-demo__purchase">
+          <strong>$89</strong>
+          <button class="site-button site-button--primary" type="button">Add to pack</button>
+        </div>
+      </section>
+      <CodeSample slot="code" code={`<section class="og-layout og-layout--product">
+  <img class="og-area og-area--media" alt="" />
+  <div class="og-area og-area--details">Details</div>
+  <div class="og-area og-area--purchase">Purchase</div>
+</section>`} />
+    </ShowcaseCard>
+
+    <ShowcaseCard
+      id="gallery"
+      eyebrow="06 / Composition"
+      title="Responsive gallery"
+      description="Auto-fit tracks choose their own count. Minimum track size and dense placement are available as custom properties."
+    >
+      <div class="layout-demo gallery-demo og-layout og-layout--gallery" aria-label="Responsive gallery example">
+        <figure><span>01</span></figure>
+        <figure><span>02</span></figure>
+        <figure><span>03</span></figure>
+        <figure><span>04</span></figure>
+        <figure><span>05</span></figure>
+        <figure><span>06</span></figure>
+      </div>
+      <CodeSample slot="code" code={`<div class="og-layout og-layout--gallery gallery">
+  <figure>One</figure>
+  <figure>Two</figure>
+</div>
+
+.gallery {
+  --og-min-track: 10rem;
+  --og-density: dense;
+}`} />
+    </ShowcaseCard>
+
+    <ShowcaseCard
+      id="shell"
+      eyebrow="07 / Composition"
+      title="Application shell"
+      description="Brand navigation, toolbar, main workspace, and status form a full-height responsive application frame."
+    >
+      <div class="layout-demo shell-demo og-layout og-layout--shell" aria-label="Application shell layout example">
+        <nav class="og-area og-area--navigation shell-nav">
+          <strong>Orbit</strong>
+          <span>Project / Atlas</span>
+        </nav>
+        <div class="og-area og-area--toolbar shell-toolbar">
+          <span>Files</span><span>Activity</span><span>Settings</span>
+        </div>
+        <main class="og-area og-area--main shell-main">
+          <p class="demo-label">Application workspace</p>
+          <div class="shell-cards"><div></div><div></div><div></div></div>
+        </main>
+        <footer class="og-area og-area--status shell-status">Connected · 3 collaborators</footer>
+      </div>
+      <CodeSample slot="code" code={`<div class="og-layout og-layout--shell">
+  <nav class="og-area og-area--navigation">Brand</nav>
+  <div class="og-area og-area--toolbar">Tools</div>
+  <main class="og-area og-area--main">Workspace</main>
+  <div class="og-area og-area--status">Status</div>
+</div>`} />
+    </ShowcaseCard>
+
+    <ShowcaseCard
+      id="primitives"
+      eyebrow="Foundation"
+      title="Grid primitives and legacy blog"
+      description="Generic grids, auto-fit, dense placement, area alignment, and the original .blog aliases remain part of the API."
+    >
+      <div class="primitive-split">
+        <div class="primitive-card">
+          <p class="demo-label">Generic auto-fit grid</p>
+          <div class="og-grid og-grid--auto-fit og-grid--dense primitive-grid">
+            <div class="demo-region demo-region--acid">A</div>
+            <div class="demo-region">B</div>
+            <div class="demo-region demo-region--coral">C</div>
+          </div>
+        </div>
+        <div class="primitive-card">
+          <p class="demo-label">Compatibility blog aliases</p>
+          <div class="blog legacy-blog">
+            <article class="blog-content demo-region">.blog-content</article>
+            <aside class="blog-aside-left demo-region">.blog-aside-left</aside>
+            <aside class="blog-aside-right demo-region">.blog-aside-right</aside>
+          </div>
+        </div>
+      </div>
+      <CodeSample slot="code" code={`<div class="og-grid og-grid--auto-fit og-grid--dense">...</div>
+
+<section class="blog">
+  <article class="blog-content">Article</article>
+  <aside class="blog-aside-left">Related</aside>
+  <aside class="blog-aside-right">Topics</aside>
+</section>`} />
+    </ShowcaseCard>
+  </div>
+</SiteLayout>
+
+<style>
+  .layout-demo {
+    --og-gap: 0.75rem;
+
+    min-width: 0;
+  }
+
+  .demo-region {
+    padding: 1.25rem;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+  }
+
+  .demo-region h3,
+  .hero-demo h3,
+  .product-demo h3 {
+    margin-top: 0.35rem;
+    font-size: clamp(1.4rem, 3vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .demo-region p:last-child {
+    margin-top: 1rem;
+    color: var(--muted);
+  }
+
+  .demo-region--feature {
+    min-height: 15rem;
+    background: var(--panel);
+  }
+
+  .demo-region--acid {
+    background: var(--acid);
+  }
+
+  .demo-region--coral {
+    background: var(--coral);
+  }
+
+  .split-demo {
+    --og-columns-lg: minmax(0, 1.55fr) minmax(0, 1fr);
+  }
+
+  .split-art {
+    display: grid;
+    min-height: 16rem;
+    grid-template-columns: repeat(3, 1fr);
+    background: var(--blue);
+  }
+
+  .split-art div {
+    border-right: 1px solid var(--ink);
+    background: linear-gradient(var(--ink), var(--ink)) center / 45% 1px no-repeat;
+  }
+
+  .split-art div:nth-child(2) {
+    background: var(--coral);
+  }
+
+  .split-art div:last-child {
+    border-right: 0;
+    background:
+      linear-gradient(45deg, transparent 45%, var(--ink) 46% 54%, transparent 55%),
+      var(--acid);
+  }
+
+  .dashboard-demo,
+  .shell-demo {
+    min-height: 24rem;
+    overflow: hidden;
+    border: 1px solid var(--ink);
+  }
+
+  .dashboard-demo > *,
+  .shell-demo > * {
+    min-width: 0;
+    padding: 1rem;
+  }
+
+  .dashboard-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--paper);
+    background: var(--ink);
+  }
+
+  .dashboard-side {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    border-right: 1px solid var(--ink);
+    background: var(--acid);
+  }
+
+  .metrics-grid {
+    display: grid;
+    align-items: stretch;
+    gap: 0.75rem;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .metrics-grid > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    background: var(--panel);
+  }
+
+  .metrics-grid strong {
+    font-size: 1.8rem;
+    letter-spacing: -0.04em;
+  }
+
+  .chart {
+    display: flex !important;
+    min-height: 9rem;
+    flex-direction: row !important;
+    align-items: end !important;
+    gap: 0.5rem;
+    grid-column: 1 / -1;
+  }
+
+  .chart span {
+    height: 30%;
+    flex: 1;
+    background: var(--blue);
+  }
+
+  .chart span:nth-child(2) { height: 48%; }
+  .chart span:nth-child(3) { height: 38%; }
+  .chart span:nth-child(4) { height: 65%; }
+  .chart span:nth-child(5) { height: 72%; }
+  .chart span:nth-child(6) { height: 92%; background: var(--coral); }
+
+  .dashboard-footer {
+    color: var(--muted);
+    background: var(--panel);
+    font-size: 0.75rem;
+  }
+
+  .hero-demo {
+    --og-gap: 0;
+
+    min-height: 25rem;
+    overflow: hidden;
+    color: var(--paper);
+    background: var(--ink);
+  }
+
+  .hero-demo__copy {
+    z-index: 2;
+    padding: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .hero-demo .demo-label {
+    color: var(--acid);
+  }
+
+  .hero-demo__copy p:last-child {
+    max-width: 29rem;
+    margin-top: 1rem;
+    color: #b9bcb1;
+  }
+
+  .hero-demo__canvas {
+    position: relative;
+    min-height: 17rem;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 35% 32%, rgb(223 255 79 / 80%), transparent 12%),
+      radial-gradient(circle at 70% 65%, rgb(95 140 255 / 90%), transparent 20%),
+      #252a21;
+  }
+
+  .hero-demo__canvas span {
+    position: absolute;
+    border: 1px solid rgb(255 255 255 / 55%);
+    border-radius: 50%;
+    inset: 15%;
+  }
+
+  .hero-demo__canvas span:nth-child(2) {
+    transform: rotate(40deg);
+    inset: 28% 8%;
+  }
+
+  .hero-demo__canvas span:nth-child(3) {
+    background: var(--coral);
+    border: 0;
+    inset: 44%;
+  }
+
+  .hero-demo__overlay {
+    z-index: 2;
+    margin: 0;
+    padding: 0.9rem 1.25rem;
+    color: var(--ink);
+    background: var(--acid);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .product-demo {
+    --og-gap: 0;
+
+    overflow: hidden;
+    border: 1px solid var(--ink);
+  }
+
+  .product-demo__media {
+    display: grid;
+    min-height: 22rem;
+    place-items: center;
+    background:
+      linear-gradient(135deg, transparent 50%, rgb(17 19 15 / 12%) 50%),
+      var(--blue);
+  }
+
+  .pack {
+    position: relative;
+    width: 9rem;
+    height: 12rem;
+    border: 2px solid var(--ink);
+    border-radius: 2rem 2rem 1rem 1rem;
+    background: var(--acid);
+    box-shadow: 0.75rem 0.75rem 0 var(--ink);
+  }
+
+  .pack::before {
+    position: absolute;
+    width: 3rem;
+    height: 1.5rem;
+    border: 2px solid var(--ink);
+    border-bottom: 0;
+    border-radius: 1rem 1rem 0 0;
+    content: "";
+    inset: -1.5rem 2.8rem auto;
+  }
+
+  .pack span {
+    position: absolute;
+    height: 2.5rem;
+    border: 2px solid var(--ink);
+    background: var(--coral);
+    inset: auto 0.75rem 1rem;
+  }
+
+  .product-demo__details,
+  .product-demo__purchase {
+    padding: clamp(1.5rem, 4vw, 3rem);
+    background: var(--panel);
+  }
+
+  .product-demo__details p:last-child {
+    max-width: 30rem;
+    margin-top: 1rem;
+    color: var(--muted);
+  }
+
+  .product-demo__purchase {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+  }
+
+  .product-demo__purchase > strong {
+    font-size: 2rem;
+  }
+
+  .gallery-demo {
+    --og-min-track: 9rem;
+    --og-density: dense;
+  }
+
+  .gallery-demo figure {
+    display: grid;
+    min-height: 10rem;
+    place-items: center;
+    margin: 0;
+    border: 1px solid var(--ink);
+    background: var(--acid);
+  }
+
+  .gallery-demo figure:nth-child(2n) {
+    min-height: 15rem;
+    background: var(--coral);
+  }
+
+  .gallery-demo figure:nth-child(3n) {
+    background:
+      linear-gradient(45deg, transparent 48%, var(--paper) 49% 51%, transparent 52%),
+      var(--blue);
+  }
+
+  .gallery-demo figure span {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    place-items: center;
+    font-weight: 800;
+  }
+
+  .shell-demo {
+    min-height: 23rem;
+  }
+
+  .shell-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--ink);
+    background: var(--acid);
+  }
+
+  .shell-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    border-right: 1px solid var(--ink);
+    background: var(--panel);
+  }
+
+  .shell-main {
+    background: var(--blue);
+  }
+
+  .shell-cards {
+    display: grid;
+    height: 9rem;
+    margin-top: 2rem;
+    gap: 0.75rem;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .shell-cards div {
+    border: 1px solid var(--ink);
+    background: var(--paper);
+  }
+
+  .shell-cards div:nth-child(2) {
+    background: var(--coral);
+  }
+
+  .shell-cards div:nth-child(3) {
+    background: var(--acid);
+  }
+
+  .shell-status {
+    color: #bec1b6;
+    background: var(--ink);
+    font-size: 0.72rem;
+  }
+
+  .primitive-split {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .primitive-card {
+    padding: 1rem;
+    border: 1px solid var(--line);
+  }
+
+  .primitive-grid,
+  .legacy-blog {
+    min-height: 12rem;
+    margin-top: 1rem;
+  }
+
+  .legacy-blog .demo-region {
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 0.72rem;
+  }
+
+  @media (max-width: 760px) {
+    .product-demo__purchase {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .shell-toolbar {
+      flex-direction: row;
+    }
+
+    .primitive-split {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

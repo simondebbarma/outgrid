@@ -1,0 +1,13 @@
+---
+interface Props {
+  code: string;
+  label?: string;
+}
+
+const { code, label = 'HTML' } = Astro.props;
+---
+
+<div class="code-sample">
+  <span class="code-sample__label">{label}</span>
+  <pre><code>{code}</code></pre>
+</div>

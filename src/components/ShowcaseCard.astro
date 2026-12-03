@@ -1,0 +1,22 @@
+---
+interface Props {
+  title: string;
+  eyebrow?: string;
+  description?: string;
+  id?: string;
+}
+
+const { title, eyebrow, description, id } = Astro.props;
+---
+
+<article class="showcase-card" id={id}>
+  <header class="showcase-card__header">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h2>{title}</h2>
+    {description && <p class="showcase-card__description">{description}</p>}
+  </header>
+  <div class="showcase-card__demo">
+    <slot />
+  </div>
+  <slot name="code" />
+</article>

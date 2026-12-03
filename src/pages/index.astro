@@ -1,0 +1,114 @@
+---
+import CodeSample from '../components/CodeSample.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+---
+
+<SiteLayout title="Composable CSS Grid framework" active="home">
+  <section class="page-hero">
+    <div class="page-shell page-hero__content home-hero og-layout og-layout--hero">
+      <div class="home-hero__copy og-area og-area--main">
+        <p class="eyebrow">12 columns · named areas · zero JavaScript</p>
+        <h1 class="home-hero__title"><span>Structure</span><span>without</span><span>the straitjacket.</span></h1>
+        <p class="page-hero__lede">
+          Outgrid pairs a familiar utility API with composable, semantic CSS Grid layouts.
+          Start with a recipe, then reshape it with custom properties.
+        </p>
+        <div class="button-row">
+          <a class="site-button site-button--primary" href={`${base}layouts/`}>Explore layouts</a>
+          <a class="site-button site-button--secondary" href={`${base}components/`}>Browse components</a>
+        </div>
+      </div>
+      <div class="og-area og-area--media" aria-hidden="true">
+        <div class="hero-grid">
+          <div class="hero-grid__cell"></div>
+          <div class="hero-grid__cell"></div>
+          <div class="hero-grid__cell"></div>
+          <div class="hero-grid__cell"></div>
+          <div class="hero-grid__cell"></div>
+          <div class="hero-grid__cell"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-shell metric-strip" aria-label="Framework highlights">
+    <div class="metric"><strong>12</strong><span>Flexible columns</span></div>
+    <div class="metric"><strong>7</strong><span>Named compositions</span></div>
+    <div class="metric"><strong>0</strong><span>Runtime dependencies</span></div>
+  </div>
+
+  <section class="section page-shell" aria-labelledby="foundation-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">One small foundation</p>
+        <h2 id="foundation-title">From prototype to product.</h2>
+      </div>
+      <p>
+        Legacy utilities stay useful while the <code>og-*</code> layer adds readable regions,
+        responsive tracks, motion hooks, and overridable defaults.
+      </p>
+    </div>
+    <div class="feature-grid">
+      <article class="feature-card">
+        <span class="feature-card__number">01 / PRIMITIVES</span>
+        <div>
+          <h3>Grid, areas, and spacing.</h3>
+          <p>Compose interfaces with the original 12-column utility vocabulary.</p>
+        </div>
+      </article>
+      <article class="feature-card">
+        <span class="feature-card__number">02 / COMPOSITIONS</span>
+        <div>
+          <h3>Semantic layouts on demand.</h3>
+          <p>Choose a blog, split, dashboard, hero, product, gallery, or shell.</p>
+        </div>
+      </article>
+      <article class="feature-card">
+        <span class="feature-card__number">03 / OVERRIDES</span>
+        <div>
+          <h3>Custom properties, not caveats.</h3>
+          <p>Tune tracks, gaps, density, and breakpoints without rewriting the recipe.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="code-band" aria-labelledby="quick-start-title">
+    <div class="page-shell code-band__inner">
+      <div>
+        <p class="eyebrow">Quick start</p>
+        <h2 id="quick-start-title">Name the regions. Let Grid handle the rest.</h2>
+      </div>
+      <CodeSample
+        code={`<section class="og-layout og-layout--product product-card">
+  <div class="og-area og-area--media">Media</div>
+  <div class="og-area og-area--details">Details</div>
+  <div class="og-area og-area--purchase">Purchase</div>
+</section>
+
+<style>
+  .product-card {
+    --og-gap: 1.5rem;
+    --og-columns-lg: 1fr 1.4fr;
+  }
+</style>`}
+      />
+    </div>
+  </section>
+
+  <section class="section page-shell" aria-labelledby="browse-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Working examples</p>
+        <h2 id="browse-title">See every pattern in use.</h2>
+      </div>
+      <p>The showcase renders the framework’s real classes, including its compatibility layer and motion-safe hooks.</p>
+    </div>
+    <div class="button-row">
+      <a class="site-button site-button--primary" href={`${base}components/`}>Component gallery</a>
+      <a class="site-button site-button--secondary" href={`${base}layouts/`}>Layout gallery</a>
+    </div>
+  </section>
+</SiteLayout>

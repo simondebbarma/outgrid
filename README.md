@@ -1,21 +1,38 @@
 # Outgrid
 
-> A 12-column CSS framework built on CSS Grid.
+> A 12-column CSS framework and composable layout system built on CSS Grid.
 
-Outgrid combines its original utility API with a namespaced, composable layout foundation for blogs, product experiences, dashboards, galleries, and media scenes.
+Outgrid combines its original utility API with a namespaced, composable layout foundation for blogs, product experiences, dashboards, galleries, application shells, and media scenes. The Astro showcase renders every utility family and layout recipe.
 
-## Install and build
+## Local development
+
+Outgrid requires Node.js 22.23.4 or newer.
 
 ```sh
 npm install
-npm install outgrid
-npx gulp
+npm run dev
 ```
 
-Load `css/main.css` for the framework and keep any project-specific presentation in your own stylesheet.
+Create a production build with:
+
+```sh
+npm run build
+```
+
+The built showcase is written to `dist/`. Preview it locally with `npm run preview`.
+
+## Use the framework
+
+Outgrid's Sass entry point is `sass/main.scss`. Compile a distributable stylesheet with:
+
+```sh
+npm run build:css
+```
+
+Load `css/main.css` for the framework and keep project-specific presentation in your own stylesheet.
 
 ```html
-<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/main.css" />
 ```
 
 ## Composable areas
@@ -110,16 +127,17 @@ Outgrid is CSS-only and does not install animation or 3D libraries. GSAP, Three.
 
 Motion classes do not own library state. Application JavaScript should change the attribute or transform values it manages.
 
-## Development
+## Showcase
 
-Compile Sass and validate the generated CSS:
+The Astro site is organized into:
 
-```sh
-npx gulp
-npx stylelint "css/**/*.css"
-```
+- `/` — overview and quick start
+- `/components/` — every component and utility family
+- `/layouts/` — every named composition and compatibility alias
 
-The demo at [simondebbarma.github.io/outgrid](https://simondebbarma.github.io/outgrid/) includes every composition and is responsive at 320px, 768px, 1024px, and 1200px.
+The GitHub Pages workflow publishes the production site to [simondebbarma.github.io/outgrid](https://simondebbarma.github.io/outgrid/).
+
+The Sass source remains browser-independent; Astro is used only to build the showcase.
 
 ## License
 
