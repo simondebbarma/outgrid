@@ -20,6 +20,7 @@ html {
 }
 
 .hero-text-container {
+  box-sizing: border-box;
   max-width: 864px;
   grid-template-rows: 1fr 70px 80px 1fr;
   width: 100%;
@@ -252,6 +253,7 @@ html {
 
 .og-demo-canvas {
   --og-gap: 0;
+
   overflow: hidden;
   min-height: 24rem;
   color: #fff;

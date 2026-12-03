@@ -22,7 +22,7 @@
   @extend .underline;
 
   &:hover {
-    @extend .no-decoration;
+    text-decoration: none;
   }
 }
 

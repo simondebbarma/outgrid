@@ -1,10 +1,9 @@
-$og-break-medium: 768px;
-$og-break-large: 1200px;
+@import "../variables";
 
 @mixin og-template($template, $columns, $rows: auto) {
-  grid-template-areas: $template;
+  grid-template-areas: var(--og-template-md, $template);
   grid-template-columns: $columns;
-  grid-template-rows: $rows;
+  grid-template-rows: var(--og-rows-md, var(--og-rows, $rows));
 }
 
 .og-layout--blog {
@@ -59,7 +58,7 @@ $og-break-large: 1200px;
   min-height: 100vh;
 }
 
-@media screen and (min-width: $og-break-medium) {
+@media screen and (min-width: $break-medium) {
   .og-layout--blog {
     @include og-template(
       "left main right",
@@ -115,7 +114,7 @@ $og-break-large: 1200px;
   }
 }
 
-@media screen and (min-width: $og-break-large) {
+@media screen and (min-width: $break-large) {
   .og-layout--blog {
     grid-template-columns: var(
       --og-columns-lg,
