@@ -501,6 +501,18 @@ a {
   white-space: pre;
 }
 
+.install-steps p {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.install-steps p a {
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 .code-band .eyebrow {
   color: var(--acid);
 }

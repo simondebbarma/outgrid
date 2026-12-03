@@ -10,7 +10,7 @@
     "test": "npm run build && node --test tests/*.test.mjs",
     "test:contract": "node --test tests/layout-contract.test.mjs",
     "preview": "astro preview",
-    "build:css": "sass sass/main.scss css/main.css --style=expanded --no-source-map"
+    "build:css": "sass sass/main.scss css/outgrid.css --style=expanded --no-source-map"
   },
   "repository": {
     "type": "git",

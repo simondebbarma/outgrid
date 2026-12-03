@@ -2,9 +2,9 @@
 
 > Responsive CSS Grid page layouts with semantic sections.
 
-Outgrid provides ready-made layouts for dashboards, checkouts, docs, galleries, and editorial pages. Give a section a role such as `main`, `sidebar`, or `purchase`, then use CSS variables for local spacing and column proportions.
+Outgrid provides ready-made CSS Grid layouts for dashboards, checkouts, docs, galleries, and editorial pages. Mark sections as `main`, `sidebar`, or `purchase`, then adjust local spacing and column proportions with CSS variables.
 
-The original 12-column utilities remain available for compatibility and small layout decisions. The `og-layout--*` patterns are the primary API for complete, responsive pages.
+Use an `og-layout--*` recipe as the starting point for a complete, responsive page. The original 12-column utilities remain available for compatibility and small layout decisions.
 
 ## Local development
 
@@ -39,10 +39,10 @@ Outgrid's Sass entry point is `sass/main.scss`. Compile a distributable styleshe
 npm run build:css
 ```
 
-Load `css/main.css` for the framework and keep project-specific presentation in your own stylesheet.
+This writes `css/outgrid.css`. You can also [download the generated stylesheet](https://raw.githubusercontent.com/simondebbarma/outgrid/master/css/outgrid.css). Copy it into your project's public stylesheet directory, then keep project-specific presentation in a separate stylesheet.
 
 ```html
-<link rel="stylesheet" href="css/main.css" />
+<link rel="stylesheet" href="/styles/outgrid.css" />
 ```
 
 ## Page layouts
@@ -79,14 +79,18 @@ Layouts read a small shared contract:
 | Property | Purpose | Default |
 | --- | --- | --- |
 | `--og-columns` | Grid tracks | `1fr` |
+| `--og-columns-md` | Grid tracks from 768px | Recipe-specific |
+| `--og-columns-lg` | Grid tracks from 1200px | Recipe-specific |
 | `--og-rows` | Grid rows | `auto` |
+| `--og-rows-md` | Grid rows from 768px | `--og-rows` or `auto` |
 | `--og-template` | Named areas | `none` |
+| `--og-template-md` | Named areas from 768px | Recipe-specific |
 | `--og-gap` | Row and column gap | `1rem` |
 | `--og-auto-flow` | Item placement flow | `row` |
 | `--og-min-track` | Auto-fit/auto-fill minimum | `15rem` or `16rem` |
 | `--og-density` | Gallery flow, such as `dense` | `row` |
 
-Composition tracks can be overridden at all sizes, at the medium breakpoint with `--og-columns-md`, or at the large breakpoint with `--og-columns-lg`.
+Override tracks at all sizes with `--og-columns`, from the 768px breakpoint with `--og-columns-md`, or from 1200px with `--og-columns-lg`.
 
 ```css
 .article-layout {
@@ -119,13 +123,13 @@ Layouts can be nested because every composition is also an ordinary `.og-layout`
 </main>
 ```
 
-## Recipe families
+## Recipe categories
 
-- **Editorial:** blog, publication, research, and comparison layouts
-- **Commerce:** product, listing, and checkout journeys
-- **Dashboard:** metric workspaces and master/detail tools
-- **Media:** adaptive galleries, hero scenes, canvas, and 3D overlays
-- **Application:** full shells, settings, documentation, and support workspaces
+- **Editorial:** blog, split, and comparison layouts
+- **Commerce:** product and checkout layouts
+- **Dashboard:** dashboard and master/detail layouts
+- **Media:** hero and responsive gallery layouts
+- **Application:** shell and documentation layouts
 
 ## Motion integrations
 
@@ -149,7 +153,7 @@ The Astro site is organized into:
 - `/` - positioning and quick start
 - `/layouts/` - live recipe catalog and compatibility examples
 - `/contract/` - how layouts, breakpoints, and CSS variables work
-- `/components/` - legacy utility and component reference
+- `/components/` - utility and compatibility component reference
 - `/migration/` - adoption path from coordinates to semantic regions
 
 The GitHub Pages workflow publishes the production site to [simondebbarma.github.io/outgrid](https://simondebbarma.github.io/outgrid/).
