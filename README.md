@@ -1,26 +1,51 @@
 # Outgrid
 
-> A 12-column CSS framework built on CSS Grid.
+> Semantic layout contracts for modern interfaces, powered by native CSS Grid.
 
-Outgrid combines its original utility API with a namespaced, composable layout foundation for blogs, product experiences, dashboards, galleries, and media scenes.
+Outgrid solves a problem that utility and component libraries often leave to every project: how to structure difficult, responsive page layouts without turning markup into coordinates. Recipes name their regions, preserve source order, and expose a small custom-property contract for project-specific tracks, gaps, and density.
 
-## Install and build
+The original 12-column utilities remain available as a compatibility and prototyping layer. The `og-*` recipes are the primary public API for editorial, commerce, dashboard, media, and application layouts.
+
+## Local development
+
+Outgrid requires Node.js 22.23.4 or newer.
 
 ```sh
 npm install
-npm install outgrid
-npx gulp
+npm run dev
 ```
 
-Load `css/main.css` for the framework and keep any project-specific presentation in your own stylesheet.
+Create a production build with:
+
+```sh
+npm run build
+```
+
+Run the same build and contract validation used by GitHub Pages with:
+
+```sh
+npm test
+```
+
+The built showcase is written to `dist/`. Preview it locally with `npm run preview`.
+
+## Use the framework
+
+Outgrid's Sass entry point is `sass/main.scss`. Compile a distributable stylesheet with:
+
+```sh
+npm run build:css
+```
+
+Load `css/main.css` for the framework and keep project-specific presentation in your own stylesheet.
 
 ```html
-<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/main.css" />
 ```
 
-## Composable areas
+## Layout contracts
 
-Add `.og-layout` to a container, choose one `.og-layout--*` composition, and assign semantic children to `.og-area--*` regions.
+Add `.og-layout`, choose one recipe, and assign semantic children to named regions. Every recipe stacks in source order before its medium breakpoint.
 
 ```html
 <section class="og-layout og-layout--split">
@@ -38,10 +63,14 @@ Available compositions are:
 - `.og-layout--product`
 - `.og-layout--gallery`
 - `.og-layout--shell`
+- `.og-layout--comparison`
+- `.og-layout--master-detail`
+- `.og-layout--docs`
+- `.og-layout--checkout`
 
-The existing `.container-*`, `.area-*`, `.nav-*`, spacing, display, and alignment utilities remain supported. Existing applications can keep using `.blog`, `.blog-content`, `.blog-aside-left`, and `.blog-aside-right`.
+The detailed naming, source-order, override, compatibility, and accessibility guarantees are documented in [the layout contract](docs/layout-contract.md). Existing applications can continue using `.blog`, `.blog-content`, `.blog-aside-left`, `.blog-aside-right`, and the unnamespaced utility classes.
 
-## Custom properties
+## Customization boundary
 
 Layouts read a small shared contract:
 
@@ -64,7 +93,7 @@ Composition tracks can be overridden at all sizes, at the medium breakpoint with
 }
 ```
 
-## Responsive behavior
+## Responsive contract
 
 Compositions stack in source order below 768px and introduce desktop tracks at 768px. Wider refinements use 1200px. This preserves the existing framework breakpoints. No meaningful content is hidden to create a layout.
 
@@ -88,12 +117,13 @@ Layouts can be nested because every composition is also an ordinary `.og-layout`
 </main>
 ```
 
-## Common compositions
+## Recipe families
 
-- **Blog:** use `--main`, `--left`, and `--right` areas. Keep the primary article first in the DOM.
-- **Commerce:** use `--media`, `--details`, and `--purchase` for responsive product cards or pages.
-- **Dashboard:** use `--header`, `--sidebar`, `--main`, and `--footer`.
-- **Hero and canvas:** use `--main`, `--media`, and `--overlay`. A `<canvas>` can fill `.og-area--media` while separate HTML remains accessible.
+- **Editorial:** blog, publication, research, and comparison layouts
+- **Commerce:** product, listing, and checkout journeys
+- **Dashboard:** metric workspaces and master/detail tools
+- **Media:** adaptive galleries, hero scenes, canvas, and 3D overlays
+- **Application:** full shells, settings, documentation, and support workspaces
 
 ## Motion integrations
 
@@ -110,16 +140,22 @@ Outgrid is CSS-only and does not install animation or 3D libraries. GSAP, Three.
 
 Motion classes do not own library state. Application JavaScript should change the attribute or transform values it manages.
 
-## Development
+## Showcase
 
-Compile Sass and validate the generated CSS:
+The Astro site is organized into:
 
-```sh
-npx gulp
-npx stylelint "css/**/*.css"
-```
+- `/` - positioning and quick start
+- `/layouts/` - live recipe catalog and compatibility examples
+- `/contract/` - the stable layout, responsive, and customization contract
+- `/components/` - legacy utility and component reference
+- `/migration/` - adoption path from coordinates to semantic regions
 
-The demo at [simondebbarma.github.io/outgrid](https://simondebbarma.github.io/outgrid/) includes every composition and is responsive at 320px, 768px, 1024px, and 1200px.
+The GitHub Pages workflow publishes the production site to [simondebbarma.github.io/outgrid](https://simondebbarma.github.io/outgrid/).
+
+The Sass source remains browser-independent; Astro is used only to build the showcase.
+
+For a step-by-step upgrade path, see [the migration guide](docs/migration.md).
+For the public positioning and launch message, see [the release story](docs/release-story.md).
 
 ## License
 

@@ -1,0 +1,15 @@
+---
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+---
+
+<a class:list={['brand', { 'brand--compact': compact }]} href={base} aria-label="Outgrid home">
+  <svg class="brand__mark" viewBox="0 0 42 42" aria-hidden="true">
+    <path d="M3 3h16v16H3zM23 3h16v16H23zM3 23h16v16H3zM23 23h16v16H23z" />
+  </svg>
+  <span>Outgrid</span>
+</a>

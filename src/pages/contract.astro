@@ -1,0 +1,364 @@
+---
+import CodeSample from '../components/CodeSample.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+const properties = [
+  ['--og-columns', 'Base grid tracks', '1fr'],
+  ['--og-columns-md', 'Tracks from 768px', 'Recipe-specific'],
+  ['--og-columns-lg', 'Tracks from 1200px', 'Recipe-specific'],
+  ['--og-rows', 'Base rows', 'auto'],
+  ['--og-template', 'Base named areas', 'none'],
+  ['--og-template-md', 'Medium named areas', 'Recipe-specific'],
+  ['--og-gap', 'Row and column gap', '1rem'],
+  ['--og-min-track', 'Auto-grid minimum', '15rem or 16rem'],
+  ['--og-density', 'Gallery auto-flow', 'row'],
+];
+---
+
+<SiteLayout
+  title="Layout contract"
+  description="Outgrid's stable layout anatomy, responsive behavior, custom-property boundary, accessibility contract, and compatibility policy."
+  active="contract"
+>
+  <header class="page-shell page-intro">
+    <div>
+      <p class="eyebrow">Public contract</p>
+      <h1>Small API.<br />Explicit behavior.</h1>
+    </div>
+    <p class="page-intro__aside">
+      A recipe names its regions, preserves meaningful source order, defines how tracks enter
+      at responsive breakpoints, and exposes only the customization decisions a project owns.
+    </p>
+  </header>
+
+  <div class="page-shell contract-page">
+    <section class="contract-lead og-layout og-layout--split">
+      <div class="og-area og-area--left contract-rule contract-rule--acid">
+        <p class="eyebrow">Anatomy</p>
+        <h2>One container. One recipe. Named direct children.</h2>
+      </div>
+      <div class="og-area og-area--right">
+        <CodeSample
+          code={`<main class="og-layout og-layout--docs documentation">
+  <nav class="og-area og-area--navigation">Sections</nav>
+  <article class="og-area og-area--main">Document</article>
+  <aside class="og-area og-area--sidebar">On this page</aside>
+</main>`}
+        />
+      </div>
+    </section>
+
+    <section class="contract-section" aria-labelledby="stable-title">
+      <div class="contract-section__intro">
+        <p class="eyebrow">01 / Stability</p>
+        <h2 id="stable-title">Know what is public.</h2>
+      </div>
+      <div class="stability-grid">
+        <article>
+          <strong>Stable recipes</strong>
+          <p>The eleven `.og-layout--*` compositions are documented contracts. Region names and custom properties can be composed without inspecting Sass internals.</p>
+        </article>
+        <article>
+          <strong>Compatibility layer</strong>
+          <p>Utility coordinates and `.blog` aliases remain available, but new pages should start with a named recipe when structure is meaningful.</p>
+        </article>
+        <article>
+          <strong>Library-neutral hooks</strong>
+          <p>Motion classes expose transitions and state attributes. Canvas, animation, and component frameworks retain ownership of behavior.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="contract-section" aria-labelledby="properties-title">
+      <div class="contract-section__intro">
+        <p class="eyebrow">02 / Customization boundary</p>
+        <h2 id="properties-title">Change the recipe, not its intent.</h2>
+      </div>
+      <div class="property-table" role="table" aria-label="Public custom properties">
+        <div class="property-table__row property-table__head" role="row">
+          <span role="columnheader">Property</span>
+          <span role="columnheader">Purpose</span>
+          <span role="columnheader">Default</span>
+        </div>
+        {properties.map(([property, purpose, fallback]) => (
+          <div class="property-table__row" role="row">
+            <code role="cell">{property}</code>
+            <span role="cell">{purpose}</span>
+            <span role="cell">{fallback}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="contract-section" aria-labelledby="order-title">
+      <div class="contract-section__intro">
+        <p class="eyebrow">03 / Source order</p>
+        <h2 id="order-title">Visual position never owns meaning.</h2>
+      </div>
+      <div class="source-order-demo">
+        <ol>
+          <li><span>01</span><strong>Main task</strong></li>
+          <li><span>02</span><strong>Supporting context</strong></li>
+          <li><span>03</span><strong>Final action</strong></li>
+        </ol>
+        <div class="source-order-demo__note">
+          <p>Recipes stack this source order below 768px. Desktop named tracks may reposition regions visually, but Outgrid never changes tab order or hides meaningful content.</p>
+          <p>Use dense placement for galleries and other non-sequential collections, not forms, navigation, or ordered tasks.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contract-section" aria-labelledby="responsive-title">
+      <div class="contract-section__intro">
+        <p class="eyebrow">04 / Responsive guarantees</p>
+        <h2 id="responsive-title">A recipe remains useful between the breakpoints.</h2>
+      </div>
+      <div class="breakpoint-ladder">
+        <article><span>&lt; 768px</span><strong>Stacked</strong><p>Meaningful regions follow source order in one column.</p></article>
+        <article><span>768px</span><strong>Medium template</strong><p>The first named multi-track layout enters.</p></article>
+        <article><span>1200px</span><strong>Wide refinement</strong><p>Tracks widen or reveal an additional region.</p></article>
+      </div>
+      <p class="contract-footnote">If a constrained container needs different behavior than the viewport, use local CSS. Container-query support is an application concern until it can join the public contract consistently.</p>
+    </section>
+
+    <section class="contract-section contract-section--dark" aria-labelledby="integration-title">
+      <div>
+        <p class="eyebrow">05 / Integration</p>
+        <h2 id="integration-title">Outgrid owns layout, not JavaScript state.</h2>
+        <p>Applications may initialize motion, canvas, data, or framework components inside stable area hooks. The page remains readable if those integrations do not initialize.</p>
+      </div>
+      <CodeSample code={`<section class="og-layout og-layout--hero scene">
+  <div class="og-area og-area--main og-motion--reveal"
+       data-og-motion-state="hidden">Accessible copy</div>
+  <canvas class="og-area og-area--media"
+          aria-label="Interactive scene"></canvas>
+  <p class="og-area og-area--overlay">Scene controls</p>
+</section>`} />
+    </section>
+
+    <div class="contract-actions">
+      <p>Ready to apply the contract to an existing project?</p>
+      <a class="site-button site-button--primary" href={`${base}migration/`}>Open the migration guide</a>
+    </div>
+  </div>
+</SiteLayout>
+
+<style>
+  .contract-page {
+    padding-block: 4rem 7rem;
+  }
+
+  .contract-lead {
+    --og-gap: 1rem;
+  }
+
+  .contract-rule {
+    display: flex;
+    min-height: 20rem;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border: 1px solid var(--ink);
+  }
+
+  .contract-rule--acid {
+    background: var(--acid);
+  }
+
+  .contract-rule h2,
+  .contract-section h2 {
+    max-width: 17ch;
+    font-size: clamp(2rem, 5vw, 4.5rem);
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    line-height: 0.95;
+  }
+
+  .contract-lead .code-sample {
+    height: 100%;
+  }
+
+  .contract-section {
+    padding-block: 5rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .contract-section__intro {
+    display: grid;
+    margin-bottom: 2.5rem;
+    gap: 1rem;
+    grid-template-columns: minmax(10rem, 0.4fr) minmax(0, 1fr);
+  }
+
+  .stability-grid,
+  .breakpoint-ladder {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .stability-grid article,
+  .breakpoint-ladder article {
+    min-height: 14rem;
+    padding: 1.5rem;
+    border: 1px solid var(--ink);
+    background: var(--panel);
+  }
+
+  .stability-grid strong,
+  .breakpoint-ladder strong {
+    display: block;
+    margin-bottom: 2rem;
+    font-size: 1.35rem;
+  }
+
+  .stability-grid article:nth-child(2) {
+    background: var(--coral);
+  }
+
+  .stability-grid article:nth-child(3) {
+    background: var(--blue);
+  }
+
+  .property-table {
+    border: 1px solid var(--ink);
+  }
+
+  .property-table__row {
+    display: grid;
+    padding: 1rem;
+    border-bottom: 1px solid var(--line);
+    gap: 1rem;
+    grid-template-columns: 1fr 1fr 0.7fr;
+    background: var(--panel);
+  }
+
+  .property-table__row:last-child {
+    border-bottom: 0;
+  }
+
+  .property-table__head {
+    color: var(--paper);
+    background: var(--ink);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .property-table code {
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .source-order-demo {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .source-order-demo ol {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .source-order-demo li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem;
+    border: 1px solid var(--ink);
+    background: var(--panel);
+  }
+
+  .source-order-demo li span {
+    color: var(--muted);
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 0.75rem;
+  }
+
+  .source-order-demo__note {
+    padding: 1.5rem;
+    color: var(--paper);
+    background: var(--ink);
+  }
+
+  .source-order-demo__note p + p {
+    margin-top: 1rem;
+    color: var(--acid);
+  }
+
+  .breakpoint-ladder article {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .breakpoint-ladder span {
+    color: var(--muted);
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 0.75rem;
+  }
+
+  .breakpoint-ladder strong {
+    margin-top: auto;
+  }
+
+  .contract-footnote {
+    max-width: 52rem;
+    margin-top: 1.25rem;
+    color: var(--muted);
+  }
+
+  .contract-section--dark {
+    display: grid;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    color: var(--paper);
+    background: var(--ink);
+    gap: 2rem;
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    align-items: center;
+  }
+
+  .contract-section--dark .eyebrow {
+    color: var(--acid);
+  }
+
+  .contract-section--dark p {
+    max-width: 32rem;
+    margin-top: 1.5rem;
+    color: #b9bcb1;
+  }
+
+  .contract-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 2rem;
+  }
+
+  @media (max-width: 760px) {
+    .contract-section__intro,
+    .stability-grid,
+    .breakpoint-ladder,
+    .source-order-demo,
+    .contract-section--dark {
+      grid-template-columns: 1fr;
+    }
+
+    .property-table__row {
+      grid-template-columns: 1fr;
+    }
+
+    .property-table__head {
+      display: none;
+    }
+
+    .contract-actions {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+</style>

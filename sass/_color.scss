@@ -1,21 +1,21 @@
-@import "variables";
+@use "variables";
 
 // #region Colors
 
 .background-green {
-  background-color: $og-green;
+  background-color: variables.$og-green;
 }
 
 .background-red {
-  background-color: $og-red;
+  background-color: variables.$og-red;
 }
 
 .background-blue {
-  background-color: $og-blue;
+  background-color: variables.$og-blue;
 }
 
 .background-white {
-  background-color: $og-white;
+  background-color: variables.$og-white;
 }
 
 // #endregion Colors

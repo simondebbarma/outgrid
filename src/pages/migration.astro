@@ -1,0 +1,202 @@
+---
+import CodeSample from '../components/CodeSample.astro';
+import ShowcaseCard from '../components/ShowcaseCard.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout
+  title="Migration guide"
+  description="Migrate coordinate-heavy CSS grids and legacy Outgrid markup to semantic recipes incrementally."
+  active="migration"
+>
+  <header class="page-shell page-intro">
+    <div>
+      <p class="eyebrow">Adoption path</p>
+      <h1>Keep the page.<br />Name the structure.</h1>
+    </div>
+    <p class="page-intro__aside">
+      Outgrid migrations are deliberately incremental. Introduce one recipe, move project
+      overrides to custom properties, verify source order, then remove coordinates you no longer need.
+    </p>
+  </header>
+
+  <nav class="page-nav" aria-label="Migration steps">
+    <div class="page-nav__inner">
+      <a href="#choose">Choose a recipe</a>
+      <a href="#rename">Name the regions</a>
+      <a href="#customize">Use properties</a>
+      <a href="#verify">Verify</a>
+    </div>
+  </nav>
+
+  <div class="page-shell showcase-stack">
+    <ShowcaseCard
+      id="choose"
+      eyebrow="01 / Choose"
+      title="Match the page relationship"
+      description="Choose from recognizable interface structures rather than starting from track counts."
+    >
+      <div class="recipe-decision">
+        <article><strong>Reading or comparison</strong><span>blog · split · comparison</span></article>
+        <article><strong>Data workspace</strong><span>dashboard · master-detail</span></article>
+        <article><strong>Commerce journey</strong><span>product · checkout</span></article>
+        <article><strong>Media scene</strong><span>hero · gallery</span></article>
+        <article><strong>Application frame</strong><span>shell · docs</span></article>
+      </div>
+    </ShowcaseCard>
+
+    <ShowcaseCard
+      id="rename"
+      eyebrow="02 / Rename"
+      title="Replace coordinates with regions"
+      description="Keep the existing semantic elements. Change the classes to describe what each element contributes."
+    >
+      <div class="migration-compare">
+        <div>
+          <p class="demo-label">Before</p>
+          <CodeSample
+            code={`<section class="d-grid container-2-2 gg-3">
+  <article class="col-1-2">Article</article>
+  <aside class="col-2-3">Related</aside>
+</section>`}
+          />
+        </div>
+        <div>
+          <p class="demo-label">After</p>
+          <CodeSample
+            code={`<section class="og-layout og-layout--blog">
+  <article class="og-area og-area--main">Article</article>
+  <aside class="og-area og-area--right">Related</aside>
+</section>`}
+          />
+        </div>
+      </div>
+    </ShowcaseCard>
+
+    <ShowcaseCard
+      id="customize"
+      eyebrow="03 / Customize"
+      title="Move ownership to local properties"
+      description="A project class owns tracks and gaps. The recipe continues to own region relationships and source-order behavior."
+    >
+      <div class="migration-compare">
+        <div>
+          <p class="demo-label">Coordinate override</p>
+          <CodeSample code={`.catalog {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}`} label="CSS" />
+        </div>
+        <div>
+          <p class="demo-label">Contract override</p>
+          <CodeSample code={`.catalog {
+  --og-columns: repeat(3, minmax(0, 1fr));
+  --og-columns-lg: 1.2fr 2fr 1fr;
+  --og-gap: 0.75rem;
+}`} label="CSS" />
+        </div>
+      </div>
+    </ShowcaseCard>
+
+    <ShowcaseCard
+      id="verify"
+      eyebrow="04 / Verify"
+      title="Check the contract, not just the screenshot"
+      description="A valid migration stays understandable in the DOM, on a narrow screen, and when advanced features are unavailable."
+    >
+      <ul class="migration-checklist">
+        <li><span>01</span><div><strong>Source and focus order</strong><p>Main task, context, and action remain in a useful sequence.</p></div></li>
+        <li><span>02</span><div><strong>Responsive content</strong><p>Text, controls, and translated labels are not hidden to force a composition.</p></div></li>
+        <li><span>03</span><div><strong>Progressive enhancement</strong><p>Core content remains present if canvas, animation, or application JavaScript fails.</p></div></li>
+        <li><span>04</span><div><strong>Recipe boundary</strong><p>Project CSS uses custom properties before replacing template rules.</p></div></li>
+        <li><span>05</span><div><strong>Motion preference</strong><p>Required information is never available only through motion.</p></div></li>
+      </ul>
+    </ShowcaseCard>
+  </div>
+</SiteLayout>
+
+<style>
+  .recipe-decision {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .recipe-decision article {
+    display: flex;
+    min-height: 12rem;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1rem;
+    border: 1px solid var(--ink);
+  }
+
+  .recipe-decision article:nth-child(2n) {
+    background: var(--acid);
+  }
+
+  .recipe-decision article:nth-child(3n) {
+    background: var(--coral);
+  }
+
+  .recipe-decision span {
+    font-size: 0.8rem;
+  }
+
+  .migration-compare {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .migration-compare > div {
+    min-width: 0;
+  }
+
+  .migration-compare .demo-label {
+    margin-bottom: 0.5rem;
+  }
+
+  .migration-compare .code-sample {
+    height: calc(100% - 1.5rem);
+  }
+
+  .migration-checklist {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .migration-checklist li {
+    display: grid;
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    gap: 1rem;
+    grid-template-columns: 3rem 1fr;
+    background: var(--panel);
+  }
+
+  .migration-checklist li > span {
+    color: var(--muted);
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 0.75rem;
+  }
+
+  .migration-checklist p {
+    margin-top: 0.3rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 760px) {
+    .recipe-decision {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .recipe-decision article {
+      min-height: 9rem;
+    }
+
+    .migration-compare {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
