@@ -49,9 +49,9 @@ A recipe always combines:
 
 ## Source order and accessibility
 
-Recipes never require visual source reordering for meaningful content. Put content in the order a keyboard, screen-reader, or narrow-screen user should encounter it.
+Keep DOM order aligned with visual reading and focus order (`<header>` → `<nav>` → `<main>`) and provide a visually hidden "Skip to content" link—matching the Outgrid documentation site itself.
 
-Mobile templates stack those regions in that order. Desktop `grid-template-areas` changes their visual position, not the document or focus order. Outgrid does not assign roles, hide redundant content, or replace semantic HTML.
+While CSS Grid `grid-template-areas` *can* reposition regions visually across breakpoints, avoid reordering interactive navigation, buttons, or form controls out of visual sequence so sighted keyboard focus stays predictable (WCAG 2.4.3). Mobile layouts stack regions cleanly in source order, and Outgrid never injects ARIA roles or hides meaningful content.
 
 The dense grid modifier is intended for galleries and other collections whose visual reading order does not change the meaning of the content. Do not use `.og-grid--dense` for ordered processes, forms, navigation, or tasks whose sequence matters.
 

@@ -74,12 +74,13 @@ const containerSnippet = `<!-- Same .og-layout--product works in a narrow 360px 
   </section>
 </aside>`;
 
-const accessibleDomSnippet = `<!-- DOM order matches keyboard & screen-reader priority: main content comes FIRST -->
-<div class="og-layout og-layout--holy-grail">
+const accessibleDomSnippet = `<!-- Align DOM & visual order (header -> nav -> main) + Skip to content link -->
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<div class="og-layout og-layout--dashboard">
   <header class="og-area og-area--header">Site header</header>
-  <main class="og-area og-area--main">Primary article (first after header on mobile &amp; Tab)</main>
-  <nav class="og-area og-area--navigation" aria-label="Section menu">Docs nav</nav>
-  <aside class="og-area og-area--sidebar">Related links</aside>
+  <nav class="og-area og-area--sidebar" aria-label="Section menu">Docs nav</nav>
+  <main class="og-area og-area--main" id="main-content">Primary content</main>
   <footer class="og-area og-area--footer">Footer</footer>
 </div>`;
 
@@ -228,16 +229,20 @@ const classicMockupSnippet = `<!-- outgrid.css (8.6 KB gzipped) includes Meyer r
         <article class="pattern-card og-layout og-layout--split og-layout--items-start">
           <div class="og-area og-area--left">
             <p class="demo-label">Pattern C · Accessibility</p>
-            <h3>Keep <code>&lt;main&gt;</code> first in DOM order</h3>
+            <h3>Match DOM order to visual focus order</h3>
             <p class="guide-copy">
-              In three-column layouts like <code>.og-layout--holy-grail</code> and <code>.og-layout--blog</code>, place
-              <code>&lt;main class="og-area og-area--main"&gt;</code> before side navigation and auxiliary asides in
-              your HTML. Keyboard and screen-reader users hit content immediately while desktop visual rails flank it via
-              named grid areas.
+              Keep your document structure aligned with left-to-right, top-to-bottom visual reading order
+              (<code>&lt;header&gt;</code> → <code>&lt;nav&gt;</code> → <code>&lt;main&gt;</code>) using layouts such as
+              <code>.og-layout--dashboard</code>, <code>.og-layout--settings</code>, or <code>.og-layout--docs</code>, paired
+              with a visually hidden <strong>Skip to content</strong> link—matching what this Outgrid site itself uses.
+            </p>
+            <p class="guide-copy">
+              While CSS Grid <em>can</em> visually reorder regions via <code>grid-template-areas</code>, avoid placing
+              interactive navigation or forms out of visual order so sighted keyboard focus stays predictable (WCAG 2.4.3).
             </p>
           </div>
           <div class="og-area og-area--right min-w-0">
-            <CodeSample label="Content-first HTML order" code={accessibleDomSnippet} />
+            <CodeSample label="Focus-safe DOM order + Skip link" code={accessibleDomSnippet} />
           </div>
         </article>
       </div>

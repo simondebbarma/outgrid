@@ -112,8 +112,8 @@ const properties = [
           <li class="d-flex aic gg-2"><span>03</span><strong>Final action</strong></li>
         </ol>
         <div class="source-order-demo__note og-area og-area--right">
-          <p>Recipes stack this source order below 768px. Desktop named tracks may reposition regions visually, but Outgrid never changes tab order or hides meaningful content.</p>
-          <p>Use dense placement for galleries and other non-sequential collections, not forms, navigation, or ordered tasks.</p>
+          <p>Keep interactive regions aligned between DOM order (<code>&lt;header&gt;</code> → <code>&lt;nav&gt;</code> → <code>&lt;main&gt;</code>) and visual layout, paired with a Skip to content link so sighted keyboard focus never jumps backwards (WCAG 2.4.3).</p>
+          <p>Avoid visually reordering interactive navigation or forms across rails, and reserve <code>.og-grid--dense</code> for non-sequential galleries only.</p>
         </div>
       </div>
     </section>
