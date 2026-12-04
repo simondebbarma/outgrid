@@ -6,7 +6,7 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
 const properties = [
   ['--og-columns', 'Base grid tracks', '1fr'],
   ['--og-columns-md', 'Tracks from 768px', 'Recipe-specific'],
-  ['--og-columns-lg', 'Tracks from 1200px', '--og-columns-md or recipe-specific'],
+  ['--og-columns-lg', 'Tracks from 1200px (falls back to --og-columns-md)', '--og-columns-md or recipe-specific'],
   ['--og-rows', 'Base rows', 'auto'],
   ['--og-rows-md', 'Rows from 768px', 'Base rows or auto'],
   ['--og-rows-lg', 'Rows from 1200px', '--og-rows-md or auto'],
@@ -105,6 +105,7 @@ const properties = [
         </table>
       </div>
       <p class="contract-footnote">Public <code>--og-*</code> custom properties are registered with <code>@property</code> (<code>inherits: false</code>), so overrides stay scoped to the element you style and never bleed into nested <code>.og-layout</code> children.</p>
+      <p class="contract-footnote"><strong><code>--og-columns-md</code> / <code>--og-columns-lg</code> caveat:</strong> because <code>--og-columns-lg</code> falls back to <code>--og-columns-md</code>, overriding only <code>--og-columns-md</code> on recipes whose 1200px template changes column count (<code>holy-grail</code>, <code>master-detail</code>, <code>feed</code>, <code>bento</code>, <code>pricing</code>, <code>analytics</code>, <code>inbox</code>, <code>ide</code>) requires also supplying <code>--og-columns-lg</code> or <code>--og-template-lg</code>—see the <a class="underline" href="https://github.com/simondebbarma/outgrid/blob/master/docs/layout-contract.md#responsive-behavior">layout contract</a>.</p>
     </section>
 
     <section class="contract-section" aria-labelledby="order-title">

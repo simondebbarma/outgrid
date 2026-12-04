@@ -65,7 +65,7 @@ For full customization rules, see [How Outgrid layouts work](docs/layout-contrac
 | --- | --- | --- |
 | `--og-columns` | Grid tracks | `1fr` |
 | `--og-columns-md` | Grid tracks from 768px | Recipe-specific |
-| `--og-columns-lg` | Grid tracks from 1200px | `--og-columns-md`, `--og-columns`, or recipe-specific |
+| `--og-columns-lg` | Grid tracks from 1200px (falls back to `--og-columns-md`; see note below) | `--og-columns-md`, `--og-columns`, or recipe-specific |
 | `--og-rows` | Grid rows | `auto` |
 | `--og-rows-md` | Grid rows from 768px | `--og-rows` or `auto` |
 | `--og-rows-lg` | Grid rows from 1200px | `--og-rows-md`, `--og-rows`, or `auto` |
@@ -77,6 +77,8 @@ For full customization rules, see [How Outgrid layouts work](docs/layout-contrac
 | `--og-min-track` | Auto-fit/auto-fill minimum | `12rem`, `15rem`, `16rem`, or `17rem` |
 | `--og-sticky-top` | Sticky top offset (`.og-sticky`) | `1rem` |
 | `--og-ratio` | Custom aspect ratio (`.og-ratio`) | `16 / 9` |
+
+> **1200px override caveat:** `--og-columns-lg` falls back to `--og-columns-md`, so when overriding `--og-columns-md` on recipes whose 1200px template changes column count (`holy-grail`, `master-detail`, `feed`, `bento`, `pricing`, `analytics`, `inbox`, `ide`), also supply `--og-columns-lg` or `--og-template-lg` (see [Responsive behavior](docs/layout-contract.md#responsive-behavior)).
 
 ## Local development
 
