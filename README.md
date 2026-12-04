@@ -1,6 +1,6 @@
 # Outgrid
 
-> Ready-made, semantic CSS Grid page layouts with zero JavaScript—2.6 KB gzipped (`1 KB = 1000 bytes`).
+> Ready-made, semantic CSS Grid page layouts with zero JavaScript—2.7 KB gzipped (`1 KB = 1000 bytes`).
 
 Started in 2020 as an indie Sass grid experiment and modernized into a clean CSS Grid contract, Outgrid gives dashboards, checkouts, docs, galleries, and editorial pages named regions (`main`, `sidebar`, `purchase`) instead of brittle column math.
 
@@ -11,22 +11,19 @@ Started in 2020 as an indie Sass grid experiment and modernized into a clean CSS
 
 ## Quick start
 
-Install from npm:
-
-```sh
-npm install @simondebbarma/outgrid
-```
-
-Or drop the lean core stylesheet directly into `<head>` (the GitHub Pages `<link>` below is for **prototype only**; zero reset, zero JS):
+Download [`outgrid-core.min.css`](css/outgrid-core.min.css) and host it with your application (zero reset, zero JS).
+For a pinned CDN snapshot, use:
 
 ```html
-<link rel="stylesheet" href="https://simondebbarma.github.io/outgrid/css/outgrid-core.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/simondebbarma/outgrid@68a020bbbbdafb600e64c8e2a4933017c60d9769/css/outgrid-core.min.css" />
 ```
+
+This snapshot predates the `@layer outgrid`, `.og-contents`, and subgrid-axis helpers documented below. Self-host the current build to use them; a versioned npm release is not yet available.
 
 | Bundle | Includes | Raw (`1 KB = 1000 bytes`) | Gzipped (`gzip -9`) |
 | --- | --- | --- | --- |
-| [`css/outgrid-core.min.css`](css/outgrid-core.min.css) ([`outgrid-core.css`](css/outgrid-core.css)) | 50 layouts, 5 primitives, opt-in container queries, grid/area helpers (no reset) | `17.4 KB` (`19.3 KB` unmin) | **`2.6 KB`** (`2.7 KB` unmin) |
-| [`css/outgrid.css`](css/outgrid.css) ([`outgrid.min.css`](css/outgrid.min.css)) | Core + preserved 2020 Archive utilities & reset (time capsule) | `51.4 KB` (`40.5 KB` min) | **`8.9 KB`** (`8.2 KB` min) |
+| [`css/outgrid-core.min.css`](css/outgrid-core.min.css) ([`outgrid-core.css`](css/outgrid-core.css)) | 50 layouts, 5 primitives, opt-in container queries, grid/area helpers (no reset) | `17.7 KB` (`20.8 KB` unmin) | **`2.7 KB`** (`2.8 KB` unmin) |
+| [`css/outgrid.css`](css/outgrid.css) ([`outgrid.min.css`](css/outgrid.min.css)) | Core + preserved 2020 Archive utilities & reset (time capsule) | `51.7 KB` (`40.7 KB` min) | **`8.8 KB`** (`8.2 KB` min) |
 
 ## Before / after checkout example
 
@@ -61,7 +58,7 @@ With Outgrid:
 
 Plus 5 zero-JS structural primitives in core: `.og-frame`, `.og-sticky`, `.og-scroll`, `.og-ratio` (`--16x9`, `--4x3`, `--1x1`), and `.og-cluster`.
 
-Every recipe stacks in its mobile source order below `768px`, enters its named template at `768px`, and refines wide tracks or three-column templates at `1200px`. DOM order follows the recipe's mobile order; four recipes (`blog`, `upsell`, `pricing`, `inbox`) reorder visually at wider breakpoints—see [Recipes that reorder visually](docs/layout-contract.md#recipes-that-reorder-visually). Wrap nested widgets in `.og-container` (`container-type: inline-size`; also aliased as `.og-layout--container`) to switch breakpoints at `32rem` (`512px`) and `48rem` (`768px`) container widths instead of viewport widths.
+Choose your breakpoint model: by default recipes respond to the viewport at `768px` and `1200px`; wrap a layout in `.og-container` (`container-type: inline-size`; also aliased as `.og-layout--container`) to respond to available container width at `32rem` and `48rem` instead. These container thresholds are fixed in the compiled CSS. DOM order follows each recipe's mobile order; four recipes reorder visually at wider breakpoints—see [Recipes that reorder visually](docs/layout-contract.md#recipes-that-reorder-visually).
 
 For full customization rules, see [How Outgrid layouts work](docs/layout-contract.md).
 

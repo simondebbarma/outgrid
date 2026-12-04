@@ -1,9 +1,13 @@
-@use "areas";
-@use "core/engine";
-@use "core/primitives";
-@use "layouts/editorial";
-@use "layouts/commerce";
-@use "layouts/dashboards";
-@use "layouts/media";
-@use "layouts/applications";
-@use "layouts/structural";
+@use "sass:meta";
+
+@layer outgrid {
+  @include meta.load-css("areas");
+  @include meta.load-css("core/engine");
+  @include meta.load-css("core/primitives");
+  @include meta.load-css("layouts/editorial");
+  @include meta.load-css("layouts/commerce");
+  @include meta.load-css("layouts/dashboards");
+  @include meta.load-css("layouts/media");
+  @include meta.load-css("layouts/applications");
+  @include meta.load-css("layouts/structural");
+}
