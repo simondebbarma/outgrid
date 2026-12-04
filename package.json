@@ -3,11 +3,15 @@
   "version": "0.1.0",
   "description": "Responsive CSS Grid page layouts with semantic sections",
   "type": "module",
-  "style": "css/outgrid-core.css",
+  "main": "css/outgrid-core.min.css",
+  "style": "css/outgrid-core.min.css",
   "exports": {
-    ".": "./css/outgrid-core.css",
+    ".": "./css/outgrid-core.min.css",
+    "./core": "./css/outgrid-core.css",
     "./core.css": "./css/outgrid-core.css",
     "./core.min.css": "./css/outgrid-core.min.css",
+    "./archive": "./css/outgrid.css",
+    "./archive.min.css": "./css/outgrid.min.css",
     "./full.css": "./css/outgrid.css",
     "./full.min.css": "./css/outgrid.min.css",
     "./sass/core": "./sass/core.scss",
@@ -16,7 +20,7 @@
   "files": [
     "css/",
     "sass/",
-    "docs/",
+    "docs/layout-contract.md",
     "README.md",
     "LICENSE"
   ],
@@ -36,6 +40,16 @@
   },
   "author": "Santiago, Simon",
   "license": "MIT",
+  "keywords": [
+    "css",
+    "css-grid",
+    "layout",
+    "grid",
+    "sass",
+    "scss",
+    "responsive",
+    "zero-js"
+  ],
   "bugs": {
     "url": "https://github.com/simondebbarma/outgrid/issues"
   },
