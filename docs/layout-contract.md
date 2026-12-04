@@ -55,6 +55,19 @@ While CSS Grid `grid-template-areas` *can* reposition regions visually across br
 
 The dense grid modifier is intended for galleries and other collections whose visual reading order does not change the meaning of the content. Do not use `.og-grid--dense` for ordered processes, forms, navigation, or tasks whose sequence matters.
 
+### Recipes that reorder visually
+
+DOM order follows each recipe's mobile stack order. Four recipes intentionally reorder regions visually at wider breakpoints to keep primary content first on narrow screens or highlight a featured tier:
+
+| Recipe | DOM (= mobile) order | What moves | Breakpoint |
+| --- | --- | --- | --- |
+| `blog` | `main`, `left`, `right` | `main` moves after `left` (content first on mobile) | `md`, `lg` |
+| `upsell` | `main`, `media`, `purchase` | `main` moves after `media` | `md`, `lg` |
+| `pricing` | `header`, `left`, `main`, `right`, `footer` | `main` (featured plan) moves before `left` | `md` only |
+| `inbox` | `navigation`, `toolbar`, `sidebar`, `main` | `sidebar` moves before `toolbar` | `lg` only |
+
+For these four recipes, keyboard focus order differs from visual reading order at those breakpoints. Authors who need strict DOM-to-visual order at every width should pick a different recipe or override `--og-template`, `--og-template-md`, or `--og-template-lg`.
+
 ## Responsive behavior
 
 The default contract is:

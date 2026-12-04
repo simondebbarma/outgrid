@@ -55,7 +55,7 @@ With Outgrid:
 
 Plus 5 zero-JS structural primitives in core: `.og-frame`, `.og-sticky`, `.og-scroll`, `.og-ratio` (`--16x9`, `--4x3`, `--1x1`), and `.og-cluster`.
 
-Every recipe stacks in source order below `768px`, enters its named template at `768px`, and refines wide tracks or three-column templates at `1200px`. Wrap nested widgets in `.og-container` (`container-type: inline-size`; also aliased as `.og-layout--container`) to switch breakpoints at `32rem` (`512px`) and `48rem` (`768px`) container widths instead of viewport widths.
+Every recipe stacks in its mobile source order below `768px`, enters its named template at `768px`, and refines wide tracks or three-column templates at `1200px`. DOM order follows the recipe's mobile order; four recipes (`blog`, `upsell`, `pricing`, `inbox`) reorder visually at wider breakpoints—see [Recipes that reorder visually](docs/layout-contract.md#recipes-that-reorder-visually). Wrap nested widgets in `.og-container` (`container-type: inline-size`; also aliased as `.og-layout--container`) to switch breakpoints at `32rem` (`512px`) and `48rem` (`768px`) container widths instead of viewport widths.
 
 For full customization rules, see [How Outgrid layouts work](docs/layout-contract.md).
 

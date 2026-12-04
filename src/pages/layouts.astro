@@ -305,7 +305,7 @@ const extraLabSnippets = Object.fromEntries(
           searchText="feed stream .og-layout--feed editorial header main navigation sidebar"
           eyebrow="04 / Editorial"
           title="Feed & stream"
-          description="Keep the main timeline right after the header on mobile, share a rail at 768px, and expand to three tracks at 1200px."
+          description="Stack header, channel navigation, timeline, and trending rail in consistent reading order from mobile through 1200px."
           preview
         >
           <section class="demo-frame og-layout og-layout--feed og-layout--tight overflow-hidden">
@@ -313,21 +313,21 @@ const extraLabSnippets = Object.fromEntries(
               <strong>Dispatch</strong>
               <span>Following · Latest</span>
             </header>
+            <nav class="og-area og-area--navigation feed-nav d-flex flex-col gg-1" aria-label="Feed channels">
+              <p class="demo-label">.og-area--navigation</p>
+              <span>Home</span><span>Explore</span><span>Saved</span>
+            </nav>
             <div class="og-area og-area--main og-layout og-layout--stack og-layout--tight">
               <article class="demo-region demo-region--feature">
                 <p class="demo-label">.og-area--main</p>
                 <h3>Release notes v1.2</h3>
-                <p>Primary stream stays first after header on narrow screens.</p>
+                <p>Primary stream sits beside channel navigation from 768px up.</p>
               </article>
               <article class="demo-region">
                 <p class="demo-label">Post 02</p>
                 <p>Subgrid card alignment ships in core CSS.</p>
               </article>
             </div>
-            <nav class="og-area og-area--navigation feed-nav d-flex flex-col gg-1" aria-label="Feed channels">
-              <p class="demo-label">.og-area--navigation</p>
-              <span>Home</span><span>Explore</span><span>Saved</span>
-            </nav>
             <aside class="og-area og-area--sidebar feed-aside d-flex flex-col gg-1">
               <p class="demo-label">.og-area--sidebar</p>
               <strong>Trending topics</strong>
@@ -336,8 +336,8 @@ const extraLabSnippets = Object.fromEntries(
           </section>
           <CodeSample slot="code" code={`<div class="og-layout og-layout--feed">
   <header class="og-area og-area--header">Header</header>
-  <main class="og-area og-area--main">Timeline</main>
   <nav class="og-area og-area--navigation">Channels</nav>
+  <main class="og-area og-area--main">Timeline</main>
   <aside class="og-area og-area--sidebar">Trends</aside>
 </div>`} />
         </ShowcaseCard>
@@ -749,7 +749,7 @@ const extraLabSnippets = Object.fromEntries(
           searchText="holy-grail .og-layout--holy-grail header main navigation sidebar footer"
           eyebrow="36 / Application"
           title="Holy grail"
-          description="Classic 5-region page shell where main follows header in source order, shifts beside nav at 768px, and opens 3 columns at 1200px."
+          description="Classic 5-region page shell where navigation follows header in source order, shifts beside main at 768px, and opens 3 columns at 1200px."
           preview
         >
           <section class="demo-frame og-layout og-layout--holy-grail og-layout--tight overflow-hidden">
@@ -757,15 +757,6 @@ const extraLabSnippets = Object.fromEntries(
               <strong>.og-area--header</strong>
               <span>Global top navigation · Account</span>
             </header>
-            <section class="og-area og-area--main demo-region demo-region--feature" aria-label="Primary content">
-              <p class="demo-label">.og-area--main (first after header in DOM)</p>
-              <h3>Main workspace</h3>
-              <p>Renders 2nd on mobile, beside nav at 768px, and centered between both rails at 1200px+.</p>
-              <div class="og-grid og-grid--fixed-2 og-layout--tight demo-mini-cards">
-                <div class="demo-mini-card demo-mini-card--paper"><strong>Active Tasks</strong><span>12 assigned</span></div>
-                <div class="demo-mini-card demo-mini-card--blue"><strong>Deployments</strong><span>99.9% healthy</span></div>
-              </div>
-            </section>
             <nav class="og-area og-area--navigation demo-region demo-region--acid" aria-label="Holy grail navigation">
               <p class="demo-label">.og-area--navigation</p>
               <div class="demo-list">
@@ -774,6 +765,15 @@ const extraLabSnippets = Object.fromEntries(
                 <div class="demo-list__row"><span>Settings</span></div>
               </div>
             </nav>
+            <section class="og-area og-area--main demo-region demo-region--feature" aria-label="Primary content">
+              <p class="demo-label">.og-area--main</p>
+              <h3>Main workspace</h3>
+              <p>Renders beside nav at 768px and centered between both rails at 1200px+.</p>
+              <div class="og-grid og-grid--fixed-2 og-layout--tight demo-mini-cards">
+                <div class="demo-mini-card demo-mini-card--paper"><strong>Active Tasks</strong><span>12 assigned</span></div>
+                <div class="demo-mini-card demo-mini-card--blue"><strong>Deployments</strong><span>99.9% healthy</span></div>
+              </div>
+            </section>
             <aside class="og-area og-area--sidebar demo-region demo-region--coral">
               <p class="demo-label">.og-area--sidebar</p>
               <div class="demo-kv">
@@ -785,8 +785,8 @@ const extraLabSnippets = Object.fromEntries(
           </section>
           <CodeSample slot="code" code={`<div class="og-layout og-layout--holy-grail">
   <header class="og-area og-area--header">Header</header>
-  <main class="og-area og-area--main">Main content</main>
   <nav class="og-area og-area--navigation">Nav</nav>
+  <main class="og-area og-area--main">Main content</main>
   <aside class="og-area og-area--sidebar">Sidebar</aside>
   <footer class="og-area og-area--footer">Footer</footer>
 </div>`} />
@@ -2051,8 +2051,8 @@ const extraLabSnippets = Object.fromEntries(
     </section>`,
     feed: `<div class="og-layout og-layout--feed">
       <header class="og-area og-area--header box ink"><strong>.og-area--header</strong></header>
-      <main class="og-area og-area--main box panel"><strong>.og-area--main</strong><p>Stream first after header on mobile.</p></main>
       <nav class="og-area og-area--navigation box acid"><strong>.og-area--navigation</strong><p>Channels</p></nav>
+      <main class="og-area og-area--main box panel"><strong>.og-area--main</strong><p>Stream beside navigation at 768px+.</p></main>
       <aside class="og-area og-area--sidebar box coral"><strong>.og-area--sidebar</strong><p>Trends</p></aside>
     </div>`,
     product: `<section class="og-layout og-layout--product">
@@ -2111,8 +2111,8 @@ const extraLabSnippets = Object.fromEntries(
     </main>`,
     'holy-grail': `<div class="og-layout og-layout--holy-grail">
       <header class="og-area og-area--header box ink"><strong>.og-area--header</strong></header>
-      <main class="og-area og-area--main box panel"><strong>.og-area--main</strong><p>Main comes right after header in DOM</p></main>
       <nav class="og-area og-area--navigation box acid"><strong>.og-area--navigation</strong></nav>
+      <main class="og-area og-area--main box panel"><strong>.og-area--main</strong><p>Workspace beside nav at 768px+.</p></main>
       <aside class="og-area og-area--sidebar box coral"><strong>.og-area--sidebar</strong></aside>
       <footer class="og-area og-area--footer box"><strong>.og-area--footer</strong></footer>
     </div>`,

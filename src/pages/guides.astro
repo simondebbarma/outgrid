@@ -229,16 +229,15 @@ const archiveSnippet = `<!-- 2020 Archive (outgrid.css, 8.6 KB gzipped): preserv
         <article class="pattern-card og-layout og-layout--split og-layout--items-start">
           <div class="og-area og-area--left">
             <p class="demo-label">Pattern C · Accessibility</p>
-            <h3>Match DOM order to visual focus order</h3>
+            <h3>Keep DOM order predictable across breakpoints</h3>
             <p class="guide-copy">
-              Keep your document structure aligned with left-to-right, top-to-bottom visual reading order
+              DOM order follows each recipe’s mobile order. Keep your document structure aligned with left-to-right, top-to-bottom visual reading order
               (<code>&lt;header&gt;</code> → <code>&lt;nav&gt;</code> → <code>&lt;main&gt;</code>) using layouts such as
               <code>.og-layout--dashboard</code>, <code>.og-layout--settings</code>, or <code>.og-layout--docs</code>, paired
               with a visually hidden <strong>Skip to content</strong> link—matching what this Outgrid site itself uses.
             </p>
             <p class="guide-copy">
-              While CSS Grid <em>can</em> visually reorder regions via <code>grid-template-areas</code>, avoid placing
-              interactive navigation or forms out of visual order so sighted keyboard focus stays predictable (WCAG 2.4.3).
+              Four recipes (<code>blog</code>, <code>upsell</code>, <code>pricing</code> at <code>md</code>, and <code>inbox</code> at <code>lg</code>) intentionally reorder visually at wider breakpoints (see <a class="underline" href={`${base}how-it-works/#order-title`}>source order rules</a>). Avoid placing interactive navigation or forms out of visual order so sighted keyboard focus stays predictable (WCAG 2.4.3).
             </p>
           </div>
           <div class="og-area og-area--right min-w-0">

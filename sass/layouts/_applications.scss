@@ -20,7 +20,7 @@
 
 @include og-recipe(
   holy-grail,
-  $tpl: "header" "main" "navigation" "sidebar" "footer",
+  $tpl: "header" "navigation" "main" "sidebar" "footer",
   $tpl-md: "header header" "navigation main" "sidebar sidebar" "footer footer",
   $cols-md: minmax(11rem, 1fr) minmax(0, 3.5fr),
   $tpl-lg: "header header header" "navigation main sidebar" "footer footer footer",

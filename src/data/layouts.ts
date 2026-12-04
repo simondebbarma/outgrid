@@ -771,7 +771,7 @@ export const newRecipes: NewRecipeSpec[] = [
     description:
       'Mini-month & calendar toggles (.og-area--sidebar) beside the view switcher (.og-area--toolbar) and main schedule canvas.',
     regions: 'header, sidebar, toolbar, main',
-    mobileSummary: 'header → toolbar → sidebar → main',
+    mobileSummary: 'header → sidebar → toolbar → main',
     mediumSummary: 'header / sidebar toolbar / sidebar main',
     wideSummary: '15–18rem sidebar + schedule grid',
     previewRegions: [
@@ -817,8 +817,8 @@ export const newRecipes: NewRecipeSpec[] = [
     ],
     code: `<section class="og-layout og-layout--calendar">
   <header class="og-area og-area--header">Calendar</header>
-  <div class="og-area og-area--toolbar">View controls</div>
   <aside class="og-area og-area--sidebar">Mini month</aside>
+  <div class="og-area og-area--toolbar">View controls</div>
   <main class="og-area og-area--main">Week grid</main>
 </section>`,
   },
@@ -1604,7 +1604,7 @@ export const existingMatrixRows: [string, string, string, string, string, string
   ['Editorial', '.og-layout--blog', 'main, left, right', 'main → left → right', 'left main right', 'Widened 3-track'],
   ['Editorial', '.og-layout--split', 'left, right', 'left → right', 'left right (1:1)', '1.25fr : 1fr'],
   ['Editorial', '.og-layout--comparison', 'left, right, footer', 'left → right → footer', 'left right / footer', 'Supports --og-columns-lg'],
-  ['Editorial', '.og-layout--feed', 'header, main, navigation, sidebar', 'header → main → nav → sidebar', 'header / nav main / nav sidebar', '3-track: nav main sidebar'],
+  ['Editorial', '.og-layout--feed', 'header, navigation, main, sidebar', 'header → nav → main → sidebar', 'header / nav main / nav sidebar', '3-track: nav main sidebar'],
   ['Commerce', '.og-layout--product', 'media, details, purchase', 'media → details → purchase', 'media | details+purchase', 'Widened 2-track'],
   ['Commerce', '.og-layout--checkout', 'main, sidebar, purchase', 'main → sidebar → purchase', 'main | sidebar+purchase', 'Widened 2-track'],
   ['Commerce', '.og-layout--pricing', 'header, left, main, right, footer', 'header → left → main → right → footer', 'header / main / left right / footer', '3-track tiers: left main right'],
@@ -1615,7 +1615,7 @@ export const existingMatrixRows: [string, string, string, string, string, string
   ['Media', '.og-layout--bento', 'main, media, details, overlay', 'main → media → details → overlay', 'main media / details overlay', '3-track: main spans left, details right'],
   ['Applications', '.og-layout--shell', 'navigation, toolbar, main, status', 'navigation → toolbar → main → status', 'nav / toolbar main / status', 'Widened 2-track'],
   ['Applications', '.og-layout--docs', 'navigation, main, sidebar', 'navigation → main → sidebar', 'navigation main sidebar', 'Widened 3-track'],
-  ['Applications', '.og-layout--holy-grail', 'header, main, navigation, sidebar, footer', 'header → main → nav → sidebar → footer', 'header / nav main / sidebar / footer', '3-track: nav main sidebar'],
+  ['Applications', '.og-layout--holy-grail', 'header, navigation, main, sidebar, footer', 'header → nav → main → sidebar → footer', 'header / nav main / sidebar / footer', '3-track: nav main sidebar'],
   ['Applications', '.og-layout--settings', 'header, navigation, main, footer', 'header → navigation → main → footer', 'header / nav main / footer', 'Nav spans beside main + footer'],
   ['Structural', '.og-layout--bar', 'left, main, right', 'left → main → right', 'auto | 1fr | auto (centered)', 'Supports --og-columns-lg'],
   ['Structural', '.og-layout--band', 'left, right', 'left → right', '0.75fr | 1.25fr (centered)', 'Supports --og-columns-lg'],
