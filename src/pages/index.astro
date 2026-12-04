@@ -34,6 +34,13 @@ const cssSample = `.documentation {
   --og-gap: 1.5rem;
   --og-columns-lg: 12rem minmax(0, 52rem) 14rem;
 }`;
+const validateSample = `# 1. Give your LLM or coding agent the compact contract:
+#    https://simondebbarma.github.io/outgrid/llms.txt      (12-layout core, 14 regions, 4 examples)
+#    https://simondebbarma.github.io/outgrid/layouts.json  (manifest of all 50 recipes)
+
+# 2. Validate generated HTML against layouts.json:
+npx outgrid-validate page.html
+cat snippet.html | npx outgrid-validate --stdin`;
 ---
 
 <SiteLayout title="Overview" active="home">
@@ -216,6 +223,56 @@ const cssSample = `.documentation {
         <h3>Tweak locally</h3>
         <pre class="overflow-x-auto"><code>{cssSample}</code></pre>
       </article>
+    </div>
+  </section>
+
+  <section class="section use-cases-band page-shell" id="llm-ready" aria-labelledby="llm-ready-title">
+    <div class="section-heading og-layout og-layout--split og-layout--items-end">
+      <div class="og-area og-area--left">
+        <p class="eyebrow">For LLMs &amp; coding agents</p>
+        <h2 id="llm-ready-title">Constrain generation. Validate the HTML.</h2>
+      </div>
+      <p class="og-area og-area--right">
+        Models already know CSS Grid, but they invent <code>.og-area--*</code> names without a reference.
+        Give your agent the compact context file and check its output mechanically against the manifest.
+      </p>
+    </div>
+    <div class="use-case-grid og-grid og-grid--cols-3 mb-3">
+      <article class="use-case-card og-area d-flex flex-col jcsb">
+        <span class="use-case-card__tag">01 · Prompt context</span>
+        <div>
+          <h3>Start with <code>llms.txt</code> &amp; <code>AGENTS.md</code>.</h3>
+          <p>
+            Lists the 12-layout core, the 14 valid <code>.og-area--*</code> regions, the direct-children rule,
+            <code>--og-*</code> variables, and 4 canonical examples.
+          </p>
+        </div>
+      </article>
+      <article class="use-case-card og-area d-flex flex-col jcsb">
+        <span class="use-case-card__tag">02 · Generated manifest</span>
+        <div>
+          <h3>Look up all 50 recipes in <code>layouts.json</code>.</h3>
+          <p>
+            Built directly from <code>css/outgrid-core.css</code> and the contract—each recipe’s name,
+            category, valid regions, and one-line usage note.
+          </p>
+        </div>
+      </article>
+      <article class="use-case-card og-area d-flex flex-col jcsb">
+        <span class="use-case-card__tag">03 · Mechanical check</span>
+        <div>
+          <h3>Validate HTML with <code>outgrid-validate</code>.</h3>
+          <p>
+            Catches invented regions, missing <code>.og-layout</code> / <code>.og-area</code> classes,
+            wrapper divs breaking direct children, and invalid regions per recipe.
+          </p>
+        </div>
+      </article>
+    </div>
+    <CodeSample label="LLM context files &amp; CLI validation" code={validateSample} />
+    <div class="button-row d-flex flex-wrap aic gg-2">
+      <a class="site-button site-button--primary d-inflex aic jcc" href={`${base}llms.txt`}>Read llms.txt</a>
+      <a class="site-button site-button--secondary d-inflex aic jcc" href={`${base}layouts.json`}>Open layouts.json</a>
     </div>
   </section>
 
