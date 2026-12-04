@@ -93,13 +93,13 @@ function insertImpliedParents(stack, incomingTag) {
   const top = stack[stack.length - 1]?.tag;
   if (top === 'table') {
     if (incomingTag === 'tr') {
-      stack.push({ tag: 'tbody', isLayout: false, isGrid: false, recipe: null });
+      stack.push({ tag: 'tbody', isLayout: false, recipe: null });
     } else if (incomingTag === 'td' || incomingTag === 'th') {
-      stack.push({ tag: 'tbody', isLayout: false, isGrid: false, recipe: null });
-      stack.push({ tag: 'tr', isLayout: false, isGrid: false, recipe: null });
+      stack.push({ tag: 'tbody', isLayout: false, recipe: null });
+      stack.push({ tag: 'tr', isLayout: false, recipe: null });
     }
   } else if ((top === 'tbody' || top === 'thead' || top === 'tfoot') && (incomingTag === 'td' || incomingTag === 'th')) {
-    stack.push({ tag: 'tr', isLayout: false, isGrid: false, recipe: null });
+    stack.push({ tag: 'tr', isLayout: false, recipe: null });
   }
 }
 
@@ -250,7 +250,6 @@ export function validateHtml(html, manifest = loadManifest()) {
     const classSet = new Set(classes);
 
     const hasBaseLayout = classSet.has(manifest.rules.containerClass);
-    const hasGrid = classSet.has('og-grid');
     const layoutPrefixed = classes.filter((cls) => cls.startsWith(manifest.rules.recipePrefix));
     const recipeClasses = [];
 
@@ -298,6 +297,7 @@ export function validateHtml(html, manifest = loadManifest()) {
     const hasBaseArea = classSet.has(manifest.rules.areaClass);
     const areaPrefixed = classes.filter((cls) => cls.startsWith(manifest.rules.regionPrefix));
     const namedRegionsOnEl = [];
+    let hasUnknownRegion = false;
 
     for (const cls of areaPrefixed) {
       if (validAreaHelpers.has(cls)) continue;
@@ -306,6 +306,7 @@ export function validateHtml(html, manifest = loadManifest()) {
       if (validRegions.has(resolved)) {
         namedRegionsOnEl.push({ cls, rawRegion, resolved });
       } else {
+        hasUnknownRegion = true;
         errors.push({
           line,
           code: 'unknown-region',
@@ -316,16 +317,15 @@ export function validateHtml(html, manifest = loadManifest()) {
     }
 
     if (hasBaseArea || areaPrefixed.length > 0) {
-      const parentIsGridContainer = Boolean(parent && (parent.isLayout || parent.isGrid));
-      if (!parentIsGridContainer) {
+      if (!parent || !parent.isLayout) {
         errors.push({
           line,
           code: 'area-not-direct-child',
           classes: areaPrefixed.length > 0 ? areaPrefixed : [manifest.rules.areaClass],
           message: `Line ${line} <${tag}>: ".og-area" elements must be direct children of ".og-layout" (found inside <${parent?.tag ?? 'document root'}>).`,
         });
-      } else if (parent.isLayout && namedRegionsOnEl.length > 0) {
-        if (!hasBaseArea) {
+      } else {
+        if (!hasBaseArea && namedRegionsOnEl.length > 0) {
           errors.push({
             line,
             code: 'missing-og-area',
@@ -337,6 +337,16 @@ export function validateHtml(html, manifest = loadManifest()) {
         if (parent.recipe) {
           const recipeSpec = recipesByName.get(parent.recipe);
           if (recipeSpec) {
+            if (recipeSpec.type !== 'auto' && namedRegionsOnEl.length === 0 && !hasUnknownRegion) {
+              errors.push({
+                line,
+                code: 'unnamed-area-in-template-layout',
+                recipe: recipeSpec.name,
+                classes: areaPrefixed.length > 0 ? areaPrefixed : [manifest.rules.areaClass],
+                message: `Line ${line} <${tag}>: Template recipe ".og-layout--${recipeSpec.name}" requires a named region (.og-area--<region>). Allowed regions: ${recipeSpec.regions.join(', ')}.`,
+              });
+            }
+
             for (const { cls, resolved } of namedRegionsOnEl) {
               if (recipeSpec.type === 'auto') {
                 errors.push({
@@ -365,7 +375,6 @@ export function validateHtml(html, manifest = loadManifest()) {
       stack.push({
         tag,
         isLayout: hasBaseLayout,
-        isGrid: hasGrid,
         recipe: recipeClasses[0] ?? null,
       });
     }

@@ -77,6 +77,18 @@ test('validateHtml catches hallucinated recipes, invalid regions, nesting violat
       '<div class="og-layout og-layout--dashboard"><div class="wrapper"><main class="og-area og-area--main">Body</main></div></div>',
     ],
     [
+      'area-not-direct-child',
+      '<div class="og-grid"><div class="og-area">Item</div></div>',
+    ],
+    [
+      'unnamed-area-in-template-layout',
+      '<section class="og-layout og-layout--checkout"><div class="og-area">Unplaced</div></section>',
+    ],
+    [
+      'unnamed-area-in-template-layout',
+      '<section class="og-layout og-layout--checkout"><div class="og-area og-area--span-2">Span only</div></section>',
+    ],
+    [
       'multiple-recipes',
       '<div class="og-layout og-layout--split og-layout--blog"><div class="og-area og-area--left">A</div></div>',
     ],
