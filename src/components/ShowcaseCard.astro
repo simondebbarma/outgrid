@@ -57,35 +57,94 @@ const breakpoints = [
     </div>
   )}
   <div class="showcase-card__demo min-w-0">
-    <div class="min-w-0" data-preview-stage={preview ? '' : undefined} data-preview-bp={preview ? 'auto' : undefined}>
-      <slot />
+    <div class="preview-stage min-w-0" data-preview-stage={preview ? '' : undefined}>
+      <div
+        class="preview-frame min-w-0"
+        data-preview-frame={preview ? '' : undefined}
+        data-preview-bp={preview ? 'auto' : undefined}
+      >
+        <slot />
+      </div>
     </div>
   </div>
   <slot name="code" />
 </article>
 
 <script>
+  const simulatedWidths: Record<string, number> = {
+    mobile: 375,
+    medium: 820,
+    wide: 1280,
+  };
+
   const statusLabels: Record<string, string> = {
     auto: 'Live viewport',
-    mobile: 'Simulated mobile (< 768px)',
-    medium: 'Simulated medium (768px+)',
-    wide: 'Simulated wide (1200px+)',
+    mobile: '375px (< 768px)',
+    medium: '820px (768px+)',
+    wide: '1280px (1200px+)',
+  };
+
+  const formatTracks = (frame: HTMLElement): string => {
+    const layoutEl = frame.querySelector<HTMLElement>('.og-layout, .og-grid');
+    if (!layoutEl) return '';
+    const raw = getComputedStyle(layoutEl).gridTemplateColumns.trim();
+    if (!raw || raw === 'none') return '';
+    const tracks = raw.split(/\s+/).map((val) => {
+      const num = parseFloat(val);
+      return Number.isFinite(num) ? `${Math.round(num)}px` : val;
+    });
+    return `${tracks.length} col${tracks.length === 1 ? '' : 's'} (${tracks.join(' ')})`;
   };
 
   const applyCardBp = (card: Element, bp: string) => {
     const stage = card.querySelector<HTMLElement>('[data-preview-stage]');
-    if (!stage) return;
+    const frame = card.querySelector<HTMLElement>('[data-preview-frame]');
+    if (!stage || !frame) return;
 
-    stage.dataset.previewBp = bp;
+    frame.dataset.previewBp = bp;
+    const targetWidth = simulatedWidths[bp];
+
+    if (!targetWidth) {
+      frame.style.width = '';
+      frame.style.transform = '';
+      frame.style.transformOrigin = '';
+      frame.style.marginInline = '';
+      stage.style.height = '';
+      stage.style.overflow = '';
+    } else {
+      const available = Math.max(200, stage.clientWidth);
+      const scale = Math.min(1, available / targetWidth);
+      frame.style.width = `${targetWidth}px`;
+      frame.style.transformOrigin = 'top left';
+      frame.style.marginInline = scale === 1 && targetWidth < available ? 'auto' : '';
+      frame.style.transform = scale < 1 ? `scale(${scale})` : '';
+      stage.style.overflow = 'hidden';
+      stage.style.height = scale < 1 ? `${Math.ceil(frame.offsetHeight * scale)}px` : '';
+    }
+
     const status = card.querySelector<HTMLElement>('[data-bp-status]');
     if (status) {
-      status.textContent = statusLabels[bp] ?? 'Live viewport';
+      const label = statusLabels[bp] ?? 'Live viewport';
+      const trackInfo = formatTracks(frame);
+      status.textContent = trackInfo ? `${label} · ${trackInfo}` : label;
     }
 
     card.querySelectorAll<HTMLButtonElement>('[data-bp]').forEach((button) => {
       button.setAttribute('aria-pressed', button.dataset.bp === bp ? 'true' : 'false');
     });
   };
+
+  let resizeRaf = 0;
+  window.addEventListener('resize', () => {
+    if (resizeRaf) cancelAnimationFrame(resizeRaf);
+    resizeRaf = requestAnimationFrame(() => {
+      document.querySelectorAll('.showcase-card').forEach((card) => {
+        const frame = card.querySelector<HTMLElement>('[data-preview-frame]');
+        const bp = frame?.dataset.previewBp;
+        if (bp && bp !== 'auto') applyCardBp(card, bp);
+      });
+    });
+  });
 
   document.addEventListener('click', (event) => {
     const target = event.target as HTMLElement | null;

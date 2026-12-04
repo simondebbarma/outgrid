@@ -5,8 +5,7 @@
  */
 
 [data-preview-bp="mobile"] {
-  max-width: 24rem;
-  margin-inline: auto;
+  box-sizing: border-box;
   padding: 0.75rem;
   border: 1px dashed var(--line);
   background: rgb(245 244 238 / 65%);
@@ -49,7 +48,10 @@
 
 [data-preview-bp="medium"],
 [data-preview-bp="wide"] {
-  overflow-x: auto;
+  box-sizing: border-box;
+  padding: 0.75rem;
+  border: 1px dashed var(--line);
+  background: rgb(245 244 238 / 45%);
 }
 
 [data-preview-bp="medium"] .og-grid--cols-2,
@@ -108,11 +110,7 @@
 
 [data-preview-bp="medium"] .og-layout--gallery,
 [data-preview-bp="medium"] .og-layout--cards,
-[data-preview-bp="medium"] .og-layout--mosaic {
-  max-width: 48rem;
-  margin-inline: auto;
-}
-
+[data-preview-bp="medium"] .og-layout--mosaic,
 [data-preview-bp="wide"] .og-layout--gallery,
 [data-preview-bp="wide"] .og-layout--cards,
 [data-preview-bp="wide"] .og-layout--mosaic {

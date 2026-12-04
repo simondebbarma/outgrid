@@ -140,6 +140,7 @@ const extraLabSnippets = Object.fromEntries(
         <button class="bp-toggle" type="button" data-lab-width="375" aria-pressed="false">Mobile 375px</button>
         <button class="bp-toggle" type="button" data-lab-width="820" aria-pressed="true">Medium 820px</button>
         <button class="bp-toggle" type="button" data-lab-width="1240" aria-pressed="false">Wide 1240px</button>
+        <button class="bp-toggle" type="button" data-lab-compare aria-pressed="false">Compare 768 vs 1200</button>
       </div>
 
       <label class="viewport-lab__slider og-grid og-layout--tight flex-1">
@@ -156,6 +157,28 @@ const extraLabSnippets = Object.fromEntries(
           data-lab-iframe
         ></iframe>
       </div>
+      <div class="viewport-lab__compare og-layout og-layout--split" data-lab-compare-stage hidden>
+        <div class="og-area og-area--left min-w-0">
+          <p class="demo-label mb-1">Medium · 820px (≥768px)</p>
+          <div class="viewport-lab__frame-wrap overflow-hidden" data-lab-compare-wrap="820">
+            <iframe
+              class="viewport-lab__iframe"
+              title="Outgrid 820px medium breakpoint comparison"
+              data-lab-compare-iframe="820"
+            ></iframe>
+          </div>
+        </div>
+        <div class="og-area og-area--right min-w-0">
+          <p class="demo-label mb-1">Wide · 1240px (≥1200px)</p>
+          <div class="viewport-lab__frame-wrap overflow-hidden" data-lab-compare-wrap="1240">
+            <iframe
+              class="viewport-lab__iframe"
+              title="Outgrid 1240px wide breakpoint comparison"
+              data-lab-compare-iframe="1240"
+            ></iframe>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -169,6 +192,9 @@ const extraLabSnippets = Object.fromEntries(
               {cat.label} ({cat.count})
             </button>
           ))}
+          <button class="bp-toggle" type="button" data-filter-category="wide-change" aria-pressed="false">
+            1200px Template (9)
+          </button>
         </div>
         <div class="catalog-filter__search-wrap d-flex aic gg-2">
           <label class="catalog-filter__search-label" for="catalog-search">Search</label>
@@ -1866,6 +1892,11 @@ const extraLabSnippets = Object.fromEntries(
     background: var(--paper);
   }
 
+  .viewport-lab__frame-wrap[hidden],
+  .viewport-lab__compare[hidden] {
+    display: none;
+  }
+
   .primitive-split--spaced {
     margin-top: 1rem;
   }
@@ -2166,6 +2197,17 @@ const extraLabSnippets = Object.fromEntries(
   const filterReset = document.querySelector<HTMLButtonElement>('[data-filter-reset]');
   const recipeCards = Array.from(document.querySelectorAll<HTMLElement>('.showcase-card[data-category]'));
   const categorySections = Array.from(document.querySelectorAll<HTMLElement>('[data-category-section]'));
+  const wideTemplateIds = new Set([
+    'analytics',
+    'bento',
+    'feed',
+    'holy-grail',
+    'ide',
+    'inbox',
+    'master-detail',
+    'pricing',
+    'settings',
+  ]);
   let activeCategory = 'all';
 
   const applyCatalogFilter = () => {
@@ -2175,7 +2217,9 @@ const extraLabSnippets = Object.fromEntries(
     recipeCards.forEach((card) => {
       const cat = card.dataset.category ?? '';
       const haystack = card.dataset.search ?? '';
-      const matchesCategory = activeCategory === 'all' || cat === activeCategory;
+      const matchesCategory =
+        activeCategory === 'all' ||
+        (activeCategory === 'wide-change' ? wideTemplateIds.has(card.id) : cat === activeCategory);
       const matchesQuery = !query || haystack.includes(query);
       const visible = matchesCategory && matchesQuery;
       card.hidden = !visible;
@@ -2209,14 +2253,20 @@ const extraLabSnippets = Object.fromEntries(
     applyCatalogFilter();
   });
 
+  const compareButton = document.querySelector<HTMLButtonElement>('[data-lab-compare]');
+  const compareStage = document.querySelector<HTMLElement>('[data-lab-compare-stage]');
+  const comparePairs = [820, 1240].map((width) => ({
+    width,
+    wrap: document.querySelector<HTMLElement>(`[data-lab-compare-wrap="${width}"]`),
+    iframe: document.querySelector<HTMLIFrameElement>(`[data-lab-compare-iframe="${width}"]`),
+  }));
+
   if (labRoot && recipeSelect && rangeInput && readout && stage && frameWrap && iframe) {
     const coreCssHref = labRoot.dataset.coreCss ?? '/outgrid/css/outgrid-core.min.css';
     let currentWidth = Number(rangeInput.value || 820);
+    let compareMode = false;
 
-    const renderIframe = () => {
-      const recipeKey = recipeSelect.value;
-      const bodyHtml = recipeSnippets[recipeKey] ?? recipeSnippets.dashboard;
-      iframe.srcdoc = `<!doctype html>
+    const buildSrcDoc = (bodyHtml: string) => `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -2237,20 +2287,49 @@ const extraLabSnippets = Object.fromEntries(
 </head>
 <body>${bodyHtml}</body>
 </html>`;
+
+    const scaleIframe = (targetIframe: HTMLIFrameElement, targetWrap: HTMLElement, targetWidth: number, containerWidth: number) => {
+      const available = Math.max(200, containerWidth);
+      const scale = Math.min(1, available / targetWidth);
+      const minHeight = targetWidth < 768 ? 540 : targetWidth < 1200 ? 400 : 360;
+      targetIframe.style.width = `${targetWidth}px`;
+      targetIframe.style.height = `${minHeight}px`;
+      const docHeight = targetIframe.contentDocument?.body?.scrollHeight ?? 0;
+      const rawHeight = docHeight > 0 ? Math.min(680, Math.max(minHeight, docHeight + 16)) : minHeight;
+      targetIframe.style.height = `${rawHeight}px`;
+      targetIframe.style.transform = `scale(${scale})`;
+      targetWrap.style.width = `${Math.round(targetWidth * scale)}px`;
+      targetWrap.style.height = `${Math.round(rawHeight * scale)}px`;
+    };
+
+    const renderIframe = () => {
+      const recipeKey = recipeSelect.value;
+      const bodyHtml = recipeSnippets[recipeKey] ?? recipeSnippets.dashboard;
+      const srcdoc = buildSrcDoc(bodyHtml);
+      iframe.srcdoc = srcdoc;
+      comparePairs.forEach((pair) => {
+        if (pair.iframe) pair.iframe.srcdoc = srcdoc;
+      });
     };
 
     const updateFrameScale = () => {
-      const available = Math.max(240, stage.clientWidth - 32);
-      const scale = Math.min(1, available / currentWidth);
-      const minHeight = currentWidth < 768 ? 540 : currentWidth < 1200 ? 420 : 380;
-      iframe.style.width = `${currentWidth}px`;
-      iframe.style.height = `${minHeight}px`;
-      const docHeight = iframe.contentDocument?.body?.scrollHeight ?? 0;
-      const rawHeight = docHeight > 0 ? Math.min(680, Math.max(minHeight, docHeight + 16)) : minHeight;
-      iframe.style.height = `${rawHeight}px`;
-      iframe.style.transform = `scale(${scale})`;
-      frameWrap.style.width = `${Math.round(currentWidth * scale)}px`;
-      frameWrap.style.height = `${Math.round(rawHeight * scale)}px`;
+      frameWrap.hidden = compareMode;
+      if (compareStage) compareStage.hidden = !compareMode;
+      compareButton?.setAttribute('aria-pressed', compareMode ? 'true' : 'false');
+
+      if (compareMode) {
+        comparePairs.forEach((pair) => {
+          if (pair.iframe && pair.wrap) {
+            const colWidth = pair.wrap.parentElement?.clientWidth ?? (stage.clientWidth - 32) / 2;
+            scaleIframe(pair.iframe, pair.wrap, pair.width, colWidth);
+          }
+        });
+        readout.textContent = '820px vs 1240px';
+        presetButtons.forEach((btn) => btn.setAttribute('aria-pressed', 'false'));
+        return;
+      }
+
+      scaleIframe(iframe, frameWrap, currentWidth, stage.clientWidth - 32);
 
       const bpText =
         currentWidth >= 1200
@@ -2266,16 +2345,23 @@ const extraLabSnippets = Object.fromEntries(
     };
 
     iframe.addEventListener('load', updateFrameScale);
+    comparePairs.forEach((pair) => pair.iframe?.addEventListener('load', updateFrameScale));
     recipeSelect.addEventListener('change', renderIframe);
     rangeInput.addEventListener('input', () => {
+      compareMode = false;
       currentWidth = Number(rangeInput.value);
       updateFrameScale();
     });
     presetButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
+        compareMode = false;
         currentWidth = Number(btn.dataset.labWidth ?? 820);
         updateFrameScale();
       });
+    });
+    compareButton?.addEventListener('click', () => {
+      compareMode = !compareMode;
+      updateFrameScale();
     });
     window.addEventListener('resize', updateFrameScale);
 
