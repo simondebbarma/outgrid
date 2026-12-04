@@ -123,6 +123,7 @@ Every recipe is also an ordinary `.og-layout`, so recipes may nest:
 ```html
 <main class="og-layout og-layout--shell">
   <nav class="og-area og-area--navigation">...</nav>
+  <aside class="og-area og-area--toolbar">Tools</aside>
   <section class="og-area og-area--main og-layout og-layout--master-detail">
     <div class="og-area og-area--sidebar">Items</div>
     <article class="og-area og-area--main">Selection</article>
