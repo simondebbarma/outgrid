@@ -96,7 +96,7 @@ All public `--og-*` properties below are registered with `@property` (`inherits:
 | `--og-template-md` | Medium-breakpoint named areas | Recipe-specific |
 | `--og-template-lg` | Wide-breakpoint named areas (`holy-grail`, `bento`, `pricing`, `feed`, `settings`, `master-detail`, `analytics`, `inbox`, `ide`) | Recipe-specific |
 | `--og-gap` | Row and column gap | `1rem` |
-| `--og-auto-flow` | Automatic item placement flow (`dense` on `mosaic` or `gallery`) | `row` |
+| `--og-auto-flow` | Automatic item placement flow (`dense` on `mosaic`) | `row` |
 | `--og-min-track` | Minimum gallery, card, or auto-grid track | `12rem`, `15rem`, `16rem`, or `17rem` |
 | `--og-sticky-top` | Top offset for `.og-sticky` | `1rem` |
 | `--og-ratio` | Custom aspect ratio for `.og-ratio` | `16 / 9` |

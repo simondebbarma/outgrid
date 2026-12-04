@@ -73,7 +73,7 @@ For full customization rules, see [How Outgrid layouts work](docs/layout-contrac
 | `--og-template-md` | Named areas from 768px | Recipe-specific |
 | `--og-template-lg` | Named areas from 1200px | Recipe-specific |
 | `--og-gap` | Row and column gap | `1rem` |
-| `--og-auto-flow` | Item placement flow (`dense` on `gallery`/`mosaic`) | `row` |
+| `--og-auto-flow` | Item placement flow (`dense` on `mosaic`) | `row` |
 | `--og-min-track` | Auto-fit/auto-fill minimum | `12rem`, `15rem`, `16rem`, or `17rem` |
 | `--og-sticky-top` | Sticky top offset (`.og-sticky`) | `1rem` |
 | `--og-ratio` | Custom aspect ratio (`.og-ratio`) | `16 / 9` |
