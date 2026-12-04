@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { readFileSync, realpathSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -21,6 +21,73 @@ const VOID_TAGS = new Set([
   'track',
   'wbr',
 ]);
+
+const P_CLOSERS = new Set([
+  'address',
+  'article',
+  'aside',
+  'blockquote',
+  'details',
+  'div',
+  'dl',
+  'fieldset',
+  'figcaption',
+  'figure',
+  'footer',
+  'form',
+  'h1',
+  'h2',
+  'h3',
+  'h4',
+  'h5',
+  'h6',
+  'header',
+  'hgroup',
+  'hr',
+  'main',
+  'menu',
+  'nav',
+  'ol',
+  'p',
+  'pre',
+  'search',
+  'section',
+  'table',
+  'ul',
+]);
+
+function closeImpliedTags(stack, incomingTag) {
+  while (stack.length > 0) {
+    const top = stack[stack.length - 1].tag;
+    if (
+      top === 'p' &&
+      (P_CLOSERS.has(incomingTag) || incomingTag === 'li' || incomingTag === 'dt' || incomingTag === 'dd')
+    ) {
+      stack.pop();
+    } else if (top === 'li' && incomingTag === 'li') {
+      stack.pop();
+    } else if ((top === 'dt' || top === 'dd') && (incomingTag === 'dt' || incomingTag === 'dd')) {
+      stack.pop();
+    } else if (
+      (top === 'td' || top === 'th') &&
+      (incomingTag === 'td' || incomingTag === 'th' || incomingTag === 'tr' || incomingTag === 'tbody' || incomingTag === 'tfoot')
+    ) {
+      stack.pop();
+    } else if (top === 'tr' && (incomingTag === 'tr' || incomingTag === 'tbody' || incomingTag === 'tfoot')) {
+      stack.pop();
+    } else if ((top === 'thead' || top === 'tbody') && (incomingTag === 'tbody' || incomingTag === 'tfoot')) {
+      stack.pop();
+    } else if (top === 'option' && (incomingTag === 'option' || incomingTag === 'optgroup')) {
+      stack.pop();
+    } else if (top === 'optgroup' && incomingTag === 'optgroup') {
+      stack.pop();
+    } else if ((top === 'rt' || top === 'rp') && (incomingTag === 'rt' || incomingTag === 'rp')) {
+      stack.pop();
+    } else {
+      break;
+    }
+  }
+}
 
 let cachedManifest = null;
 export function loadManifest(manifestPath = join(root, 'layouts.json')) {
@@ -163,6 +230,7 @@ export function validateHtml(html, manifest = loadManifest()) {
     }
 
     const { tag, classes, line, selfClosing } = token;
+    closeImpliedTags(stack, tag);
     const parent = stack[stack.length - 1] ?? null;
     const classSet = new Set(classes);
 
@@ -327,6 +395,15 @@ function runCli() {
   process.exit(hadErrors ? 1 : 0);
 }
 
-if (process.argv[1] && new URL(`file://${process.argv[1].replace(/\\/g, '/')}`).href === import.meta.url) {
+export function isDirectExecution(entryPath = process.argv[1], moduleUrl = import.meta.url) {
+  if (!entryPath) return false;
+  try {
+    return realpathSync(entryPath) === realpathSync(fileURLToPath(moduleUrl));
+  } catch {
+    return resolve(entryPath) === resolve(fileURLToPath(moduleUrl));
+  }
+}
+
+if (isDirectExecution()) {
   runCli();
 }

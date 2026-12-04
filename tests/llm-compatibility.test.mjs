@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, symlinkSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
 import test from 'node:test';
 import { buildManifest, CURATED_CORE } from '../scripts/build-manifest.mjs';
 import { parseRecipes, parseTopLevelRules } from '../scripts/lib/core-css.mjs';
-import { validateHtml } from '../scripts/validate-html.mjs';
+import { isDirectExecution, validateHtml } from '../scripts/validate-html.mjs';
 
 const root = new URL('../', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const manifest = JSON.parse(readFileSync(join(root, 'layouts.json'), 'utf8'));
@@ -133,4 +135,67 @@ test('validateHtml passes canonical examples, nested recipes, and documented HTM
   `;
   const nestedResult = validateHtml(validNestedWithVoid, manifest);
   assert.equal(nestedResult.valid, true, JSON.stringify(nestedResult.errors));
+});
+
+test('validateHtml respects HTML implied end tags for lists, definitions, paragraphs, and tables', () => {
+  const validOmittedEndTags = [
+    '<ul class="og-layout og-layout--cards"><li class="og-area">A<li class="og-area">B</ul>',
+    '<ul class="og-layout og-layout--cards"><li class="og-area"><p>Intro<li class="og-area">B</ul>',
+    '<dl class="og-layout og-layout--stack"><dt class="og-area">One<dd class="og-area">Desc<dt class="og-area">Two<dd class="og-area">Desc 2</dl>',
+    '<div class="og-layout og-layout--stack"><p class="og-area">First<p class="og-area">Second</div>',
+    '<table class="og-layout og-layout--stack"><tr class="og-area"><td>A<td>B<tr class="og-area"><td>C<td>D</table>',
+  ];
+
+  for (const html of validOmittedEndTags) {
+    const result = validateHtml(html, manifest);
+    assert.equal(result.valid, true, `Omitted end-tag HTML failed:\n${html}\nErrors: ${JSON.stringify(result.errors)}`);
+  }
+
+  const invalidNestedInLi = validateHtml(
+    '<ul class="og-layout og-layout--cards"><li><div class="og-area">Bad</div></ul>',
+    manifest,
+  );
+  assert.equal(invalidNestedInLi.valid, false);
+  assert.equal(invalidNestedInLi.errors[0].code, 'area-not-direct-child');
+});
+
+test('validateHtml CLI entrypoint resolves symlinks and relative paths', () => {
+  const scriptPath = join(root, 'scripts/validate-html.mjs');
+  const scriptUrl = new URL('../scripts/validate-html.mjs', import.meta.url).href;
+
+  assert.equal(isDirectExecution(scriptPath, scriptUrl), true);
+  assert.equal(isDirectExecution(join(root, 'scripts/../scripts/validate-html.mjs'), scriptUrl), true);
+  assert.equal(isDirectExecution(join(root, 'scripts/build-manifest.mjs'), scriptUrl), false);
+  assert.equal(isDirectExecution(undefined, scriptUrl), false);
+
+  const tempDir = mkdtempSync(join(tmpdir(), 'outgrid-cli-'));
+  try {
+    const linkPath = join(tempDir, 'outgrid-validate.mjs');
+    let symlinkCreated = false;
+    try {
+      symlinkSync(scriptPath, linkPath, 'file');
+      symlinkCreated = true;
+    } catch {
+      // Windows without Developer Mode may forbid file symlinks for non-admin users.
+    }
+
+    if (symlinkCreated) {
+      assert.equal(isDirectExecution(linkPath, scriptUrl), true);
+      const res = spawnSync(process.execPath, [linkPath, '--stdin'], {
+        input: '<div class="og-layout og-layout--checkout"><footer class="og-area og-area--footer">X</footer></div>',
+        encoding: 'utf8',
+      });
+      assert.equal(res.status, 1);
+      assert.match(res.stderr, /invalid-region-for-recipe/);
+    } else {
+      const res = spawnSync(process.execPath, [scriptPath, '--stdin'], {
+        input: '<div class="og-layout og-layout--checkout"><footer class="og-area og-area--footer">X</footer></div>',
+        encoding: 'utf8',
+      });
+      assert.equal(res.status, 1);
+      assert.match(res.stderr, /invalid-region-for-recipe/);
+    }
+  } finally {
+    rmSync(tempDir, { recursive: true, force: true });
+  }
 });
