@@ -89,6 +89,20 @@ function closeImpliedTags(stack, incomingTag) {
   }
 }
 
+function insertImpliedParents(stack, incomingTag) {
+  const top = stack[stack.length - 1]?.tag;
+  if (top === 'table') {
+    if (incomingTag === 'tr') {
+      stack.push({ tag: 'tbody', isLayout: false, isGrid: false, recipe: null });
+    } else if (incomingTag === 'td' || incomingTag === 'th') {
+      stack.push({ tag: 'tbody', isLayout: false, isGrid: false, recipe: null });
+      stack.push({ tag: 'tr', isLayout: false, isGrid: false, recipe: null });
+    }
+  } else if ((top === 'tbody' || top === 'thead' || top === 'tfoot') && (incomingTag === 'td' || incomingTag === 'th')) {
+    stack.push({ tag: 'tr', isLayout: false, isGrid: false, recipe: null });
+  }
+}
+
 let cachedManifest = null;
 export function loadManifest(manifestPath = join(root, 'layouts.json')) {
   if (!cachedManifest || manifestPath !== join(root, 'layouts.json')) {
@@ -231,6 +245,7 @@ export function validateHtml(html, manifest = loadManifest()) {
 
     const { tag, classes, line, selfClosing } = token;
     closeImpliedTags(stack, tag);
+    insertImpliedParents(stack, tag);
     const parent = stack[stack.length - 1] ?? null;
     const classSet = new Set(classes);
 

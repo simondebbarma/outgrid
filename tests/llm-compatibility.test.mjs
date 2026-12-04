@@ -137,19 +137,26 @@ test('validateHtml passes canonical examples, nested recipes, and documented HTM
   assert.equal(nestedResult.valid, true, JSON.stringify(nestedResult.errors));
 });
 
-test('validateHtml respects HTML implied end tags for lists, definitions, paragraphs, and tables', () => {
+test('validateHtml respects HTML implied end tags and implicit tbody browser semantics', () => {
   const validOmittedEndTags = [
     '<ul class="og-layout og-layout--cards"><li class="og-area">A<li class="og-area">B</ul>',
     '<ul class="og-layout og-layout--cards"><li class="og-area"><p>Intro<li class="og-area">B</ul>',
     '<dl class="og-layout og-layout--stack"><dt class="og-area">One<dd class="og-area">Desc<dt class="og-area">Two<dd class="og-area">Desc 2</dl>',
     '<div class="og-layout og-layout--stack"><p class="og-area">First<p class="og-area">Second</div>',
-    '<table class="og-layout og-layout--stack"><tr class="og-area"><td>A<td>B<tr class="og-area"><td>C<td>D</table>',
+    '<table><tbody class="og-layout og-layout--stack"><tr class="og-area"><td>A<td>B<tr class="og-area"><td>C<td>D</tbody></table>',
   ];
 
   for (const html of validOmittedEndTags) {
     const result = validateHtml(html, manifest);
     assert.equal(result.valid, true, `Omitted end-tag HTML failed:\n${html}\nErrors: ${JSON.stringify(result.errors)}`);
   }
+
+  const invalidImplicitTbody = validateHtml(
+    '<table class="og-layout og-layout--stack"><tr class="og-area"><td>A<td>B</table>',
+    manifest,
+  );
+  assert.equal(invalidImplicitTbody.valid, false);
+  assert.equal(invalidImplicitTbody.errors[0].code, 'area-not-direct-child');
 
   const invalidNestedInLi = validateHtml(
     '<ul class="og-layout og-layout--cards"><li><div class="og-area">Bad</div></ul>',
