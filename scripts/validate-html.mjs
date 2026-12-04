@@ -185,7 +185,7 @@ export function validateHtml(html, manifest = loadManifest()) {
       }
     }
 
-    if (layoutPrefixed.length > 0 && !hasBaseLayout) {
+    if (recipeClasses.length > 0 && !hasBaseLayout) {
       errors.push({
         line,
         code: 'missing-og-layout',
