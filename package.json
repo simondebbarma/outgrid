@@ -1,6 +1,9 @@
 {
-  "name": "outgrid",
+  "name": "@simondebbarma/outgrid",
   "version": "0.1.0",
+  "publishConfig": {
+    "access": "public"
+  },
   "description": "Responsive CSS Grid page layouts with semantic sections",
   "type": "module",
   "main": "css/outgrid-core.min.css",

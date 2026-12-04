@@ -11,6 +11,7 @@ const zeroBuildTemplate = `<!doctype html>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Admin Console</title>
+  <!-- Prototype-only GitHub Pages link; install @simondebbarma/outgrid or host CSS locally for production -->
   <link rel="stylesheet" href="${coreUrl}" />
   <style>
     body { margin: 0; font-family: system-ui, sans-serif; color: #11130f; background: #f5f4ee; }
@@ -84,7 +85,7 @@ const accessibleDomSnippet = `<!-- Align DOM & visual order (header -> nav -> ma
   <footer class="og-area og-area--footer">Footer</footer>
 </div>`;
 
-const archiveSnippet = `<!-- 2020 Archive (outgrid.css, 8.6 KB gzipped): preserved Meyer reset + unprefixed 2020 utilities -->
+const archiveSnippet = `<!-- 2020 Archive (outgrid.css, 8.6 KB gzipped): preserved Meyer reset + unprefixed 2020 utilities (prototype-only link) -->
 <link rel="stylesheet" href="https://simondebbarma.github.io/outgrid/css/outgrid.css" />
 
 <nav class="nav-3 p-2 background-white border">
@@ -269,7 +270,7 @@ const archiveSnippet = `<!-- 2020 Archive (outgrid.css, 8.6 KB gzipped): preserv
             </p>
           </div>
           <p class="guide-hint mt-2">
-            <a class="underline" href={`${base}#install`}>Copy the CDN &lt;link&gt; or download core →</a>
+            <a class="underline" href={`${base}#install`}>Copy the prototype &lt;link&gt; or download core →</a>
           </p>
         </article>
 

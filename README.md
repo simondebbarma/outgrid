@@ -11,7 +11,13 @@ Started in 2020 as an indie Sass grid experiment and modernized into a clean CSS
 
 ## Quick start
 
-Drop the lean core stylesheet directly into `<head>` for instant prototyping (zero reset, zero JS):
+Install from npm:
+
+```sh
+npm install @simondebbarma/outgrid
+```
+
+Or drop the lean core stylesheet directly into `<head>` (the GitHub Pages `<link>` below is for **prototype only**; zero reset, zero JS):
 
 ```html
 <link rel="stylesheet" href="https://simondebbarma.github.io/outgrid/css/outgrid-core.min.css" />
