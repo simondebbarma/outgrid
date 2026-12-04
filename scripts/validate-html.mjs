@@ -194,6 +194,15 @@ export function validateHtml(html, manifest = loadManifest()) {
       });
     }
 
+    if (hasBaseLayout && recipeClasses.length === 0) {
+      errors.push({
+        line,
+        code: 'missing-recipe',
+        classes: [manifest.rules.containerClass],
+        message: `Line ${line} <${tag}>: ".og-layout" requires exactly one .og-layout--* recipe.`,
+      });
+    }
+
     if (recipeClasses.length > 1) {
       errors.push({
         line,
