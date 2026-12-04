@@ -17,7 +17,7 @@ The following are supported public APIs:
 - **Applications & Docs (9):** `.og-layout--shell`, `--docs`, `--holy-grail`, `--settings`, `--auth`, `--inbox`, `--wizard`, `--ide`, `--chat`
 - **Structural & Composition (8):** `.og-layout--bar`, `--band`, `--cards`, `--stack`, `--center`, `--footer`, `--sidebar-right`, `--mosaic`
 - `.og-grid--auto-fit`, `.og-grid--auto-fill`, `.og-grid--dense`, `.og-grid--cols-2/3/4`, `.og-grid--fixed-2/3/4`
-- `.og-layout--flush`, `--tight`, `--relaxed`, `--items-start`, `--items-center`, `--items-end`, `--center`
+- `.og-layout--flush`, `--tight`, `--relaxed`, `--items-start`, `--items-center`, `--items-end`, `--place-center`
 - `.og-area`, the named `.og-area--*` region classes, `.og-area--start/--center/--end/--stretch`, `.og-area--justify-start/--justify-center/--justify-end`, and `.og-area--span-2/--span-full/--row-span-2/--row-span-3`
 - The documented `--og-*` custom properties
 

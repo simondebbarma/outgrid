@@ -163,7 +163,7 @@ test('exports the bounded region vocabulary, subgrid, alignment helpers, and 5 p
     '.og-layout--relaxed',
     '.og-layout--items-center',
     '.og-layout--items-end',
-    '.og-layout--center',
+    '.og-layout--place-center',
     '.og-area--start',
     '.og-area--center',
     '.og-area--end',
