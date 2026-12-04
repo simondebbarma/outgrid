@@ -1,0 +1,93 @@
+# Outgrid (@simondebbarma/outgrid)
+
+> Constrained, zero-JS CSS Grid page layout contract (2.6 KB gzipped core, 50 recipes, 14 semantic regions).
+
+## Strict Generation Rules
+
+1. Put `.og-layout` and **exactly one** `.og-layout--<recipe>` on the layout container.
+2. **Direct children only:** every `.og-area.og-area--<region>` MUST be a direct child of `.og-layout`. Never wrap regions in extra `<div>` elements.
+3. **Never invent region names.** Only these 14 `.og-area--*` region classes exist:
+   `left`, `right`, `main`, `content` (alias for `main`), `media`, `details`, `purchase`, `header`, `sidebar`, `footer`, `navigation`, `toolbar`, `status`, `overlay`.
+   Common invalid names to avoid: `--nav`, `--hero`, `--aside`, `--body`, `--cta`, `--content-area`.
+4. **Auto-fit recipes (`cards`, `gallery`, `mosaic`, `stack`)** have no named template regions—use plain `.og-area` direct children (with optional `.og-area--span-2` / `--row-span-2`).
+5. **Nesting:** a direct child `.og-area.og-area--<region>` may also be a nested `.og-layout.og-layout--<recipe>` container for its own direct children.
+
+## Curated Core (12 Layouts)
+
+Use these 12 layouts by default; see [layouts.json](layouts.json) for all 50 recipes.
+
+- `dashboard`: `header`, `sidebar`, `main`, `footer` — Admin/app workspace with top bar, sidebar, main content, and footer.
+- `shell`: `navigation`, `toolbar`, `main`, `status` — Full-viewport (`100dvh`) application chrome.
+- `docs`: `navigation`, `main`, `sidebar` — Three-column documentation shell with left nav and right TOC.
+- `master-detail`: `sidebar`, `main`, `toolbar` — Item list, workspace, and inspector (promotes to 3 tracks at 1200px).
+- `split`: `left`, `right` — Two equal columns at 768px (`1.25fr : 1fr` at 1200px).
+- `blog`: `main`, `left`, `right` — Article first in DOM, flanked by left/right rails at 768px+.
+- `feed`: `header`, `navigation`, `main`, `sidebar` — Stream/social feed with channel nav and trending sidebar.
+- `product`: `media`, `details`, `purchase` — Product media beside specs and purchase action.
+- `checkout`: `main`, `sidebar`, `purchase` — Checkout form beside order summary and purchase CTA.
+- `cards`: `.og-area` children — Responsive auto-fit card grid (`17rem` min track).
+- `stack`: `.og-area` children — Single-column vertical stack.
+- `center`: `main` — Centered `44rem` reading/form measure.
+
+## Modifiers, Helpers & Variables
+
+- **Layout modifiers:** `.og-layout--flush`, `.og-layout--tight`, `.og-layout--relaxed`, `.og-layout--items-start`, `.og-layout--items-center`, `.og-layout--items-end`, `.og-layout--place-center`
+- **Container queries:** wrap nested widgets in `.og-container` (switches at `32rem` and `48rem`)
+- **Area helpers:** `.og-area--start`, `--center`, `--end`, `--stretch`, `--justify-start`, `--justify-center`, `--justify-end`, `--span-2`, `--span-full`, `--row-span-2`, `--row-span-3`
+- **Primitives & grids:** `.og-frame`, `.og-sticky`, `.og-scroll`, `.og-ratio` (`--16x9`, `--4x3`, `--1x1`), `.og-cluster`, `.og-grid` (`--cols-2/3/4`, `--fixed-2/3/4`, `--auto-fit`, `--auto-fill`, `--dense`), `.og-subgrid`
+- **CSS variables (`inherits: false`):** `--og-columns`, `--og-columns-md`, `--og-columns-lg`, `--og-rows`, `--og-rows-md`, `--og-rows-lg`, `--og-template`, `--og-template-md`, `--og-template-lg`, `--og-gap`, `--og-auto-flow` (`dense` on `mosaic` only), `--og-min-track`, `--og-sticky-top`, `--og-ratio`
+- **1200px caveat:** `--og-columns-lg` falls back to `--og-columns-md`. On `holy-grail`, `master-detail`, `feed`, `bento`, `pricing`, `analytics`, `inbox`, and `ide`, overriding `--og-columns-md` also requires `--og-columns-lg` or `--og-template-lg`.
+
+## Canonical Examples
+
+### 1. Dashboard
+
+```html
+<div class="og-layout og-layout--dashboard">
+  <header class="og-area og-area--header">Header</header>
+  <nav class="og-area og-area--sidebar" aria-label="Sidebar">Nav</nav>
+  <main class="og-area og-area--main">Workspace</main>
+  <footer class="og-area og-area--footer">Footer</footer>
+</div>
+```
+
+### 2. Checkout
+
+```html
+<section class="og-layout og-layout--checkout">
+  <form class="og-area og-area--main">Shipping &amp; payment</form>
+  <aside class="og-area og-area--sidebar">Order summary</aside>
+  <div class="og-area og-area--purchase"><button type="submit">Place order</button></div>
+</section>
+```
+
+### 3. Docs
+
+```html
+<div class="og-layout og-layout--docs">
+  <nav class="og-area og-area--navigation" aria-label="Docs">Sections</nav>
+  <main class="og-area og-area--main">Documentation</main>
+  <aside class="og-area og-area--sidebar">On this page</aside>
+</div>
+```
+
+### 4. Nested Shell + Cards
+
+```html
+<div class="og-layout og-layout--shell">
+  <nav class="og-area og-area--navigation" aria-label="Primary">Workspace</nav>
+  <aside class="og-area og-area--toolbar">Filters</aside>
+  <main class="og-area og-area--main og-layout og-layout--cards">
+    <article class="og-area">Card 1</article>
+    <article class="og-area">Card 2</article>
+    <article class="og-area">Card 3</article>
+  </main>
+  <footer class="og-area og-area--status">Ready</footer>
+</div>
+```
+
+## Validation & Docs
+
+- Machine-readable manifest (all 50 recipes): `layouts.json`
+- Layout contract: `docs/layout-contract.md`
+- Validate generated HTML: `node scripts/validate-html.mjs <file.html>`

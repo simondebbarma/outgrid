@@ -1,0 +1,1050 @@
+{
+  "package": "@simondebbarma/outgrid",
+  "version": "0.1.0",
+  "totalRecipes": 50,
+  "rules": {
+    "containerClass": "og-layout",
+    "areaClass": "og-area",
+    "directChildrenOnly": true,
+    "oneRecipePerContainer": true,
+    "recipePrefix": "og-layout--",
+    "regionPrefix": "og-area--"
+  },
+  "regions": [
+    "left",
+    "right",
+    "main",
+    "media",
+    "details",
+    "purchase",
+    "header",
+    "sidebar",
+    "footer",
+    "navigation",
+    "toolbar",
+    "status",
+    "overlay"
+  ],
+  "regionAliases": {
+    "content": "main"
+  },
+  "modifiers": [
+    "og-layout--flush",
+    "og-layout--tight",
+    "og-layout--relaxed",
+    "og-layout--items-start",
+    "og-layout--items-center",
+    "og-layout--items-end",
+    "og-layout--place-center",
+    "og-layout--container"
+  ],
+  "areaHelpers": [
+    "og-area--start",
+    "og-area--center",
+    "og-area--end",
+    "og-area--stretch",
+    "og-area--justify-start",
+    "og-area--justify-center",
+    "og-area--justify-end",
+    "og-area--span-2",
+    "og-area--span-full",
+    "og-area--row-span-2",
+    "og-area--row-span-3"
+  ],
+  "variables": [
+    "--og-columns",
+    "--og-columns-md",
+    "--og-columns-lg",
+    "--og-rows",
+    "--og-rows-md",
+    "--og-rows-lg",
+    "--og-template",
+    "--og-template-md",
+    "--og-template-lg",
+    "--og-gap",
+    "--og-auto-flow",
+    "--og-min-track",
+    "--og-sticky-top",
+    "--og-ratio"
+  ],
+  "curatedCore": [
+    "dashboard",
+    "shell",
+    "docs",
+    "master-detail",
+    "split",
+    "blog",
+    "feed",
+    "product",
+    "checkout",
+    "cards",
+    "stack",
+    "center"
+  ],
+  "layouts": [
+    {
+      "name": "blog",
+      "className": "og-layout--blog",
+      "category": "Editorial & Content",
+      "type": "template",
+      "regions": [
+        "main",
+        "left",
+        "right"
+      ],
+      "whenToUse": "A readable primary article with optional left and right rails. The content remains first in the document.",
+      "tiers": {
+        "base": "\"main\" \"left\" \"right\"",
+        "md": "\"left main right\"",
+        "lg": null
+      },
+      "visualReorder": [
+        "md",
+        "lg"
+      ],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "split",
+      "className": "og-layout--split",
+      "category": "Editorial & Content",
+      "type": "template",
+      "regions": [
+        "left",
+        "right"
+      ],
+      "whenToUse": "Equal columns at 768px, weighted 1.25fr / 1fr at 1200px, or tuned via --og-columns-lg.",
+      "tiers": {
+        "base": "\"left\" \"right\"",
+        "md": "\"left right\"",
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "comparison",
+      "className": "og-layout--comparison",
+      "category": "Editorial & Content",
+      "type": "template",
+      "regions": [
+        "left",
+        "right",
+        "footer"
+      ],
+      "whenToUse": "Evaluate two alternatives with a shared conclusion while retaining a useful stacked reading order.",
+      "tiers": {
+        "base": "\"left\" \"right\" \"footer\"",
+        "md": "\"left right\" \"footer footer\"",
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "feed",
+      "className": "og-layout--feed",
+      "category": "Editorial & Content",
+      "type": "template",
+      "regions": [
+        "header",
+        "navigation",
+        "main",
+        "sidebar"
+      ],
+      "whenToUse": "Stack header, channel navigation, timeline, and trending rail in consistent reading order from mobile through 1200px.",
+      "tiers": {
+        "base": "\"header\" \"navigation\" \"main\" \"sidebar\"",
+        "md": "\"header header\" \"navigation main\" \"navigation sidebar\"",
+        "lg": "\"header header header\" \"navigation main sidebar\""
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": true
+    },
+    {
+      "name": "changelog",
+      "className": "og-layout--changelog",
+      "category": "Editorial & Content",
+      "type": "template",
+      "regions": [
+        "left",
+        "main"
+      ],
+      "whenToUse": "Narrow date and version rail (.og-area--left, 10rem–14rem) beside wide release notes (.og-area--main).",
+      "tiers": {
+        "base": "\"left\" \"main\"",
+        "md": "\"left main\"",
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "magazine",
+      "className": "og-layout--magazine",
+      "category": "Editorial & Content",
+      "type": "template",
+      "regions": [
+        "header",
+        "main",
+        "sidebar",
+        "left",
+        "right"
+      ],
+      "whenToUse": "Full-width masthead above a lead story and sidebar, followed by a balanced two-column secondary spread.",
+      "tiers": {
+        "base": "\"header\" \"main\" \"sidebar\" \"left\" \"right\"",
+        "md": "\"header header\" \"main sidebar\" \"left right\"",
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "newsletter",
+      "className": "og-layout--newsletter",
+      "category": "Editorial & Content",
+      "type": "template",
+      "regions": [
+        "header",
+        "main",
+        "footer"
+      ],
+      "whenToUse": "Centered 42rem reading measure flanked by fluid outer gutters from 768px up, with distinct header and footer.",
+      "tiers": {
+        "base": "\"header\" \"main\" \"footer\"",
+        "md": "\". header .\" \". main .\" \". footer .\"",
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "glossary",
+      "className": "og-layout--glossary",
+      "category": "Editorial & Content",
+      "type": "template",
+      "regions": [
+        "navigation",
+        "main"
+      ],
+      "whenToUse": "Compact A–Z index rail (12rem–14rem) paired beside a scrollable or anchored definition list.",
+      "tiers": {
+        "base": "\"navigation\" \"main\"",
+        "md": "\"navigation main\"",
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "case-study",
+      "className": "og-layout--case-study",
+      "category": "Editorial & Content",
+      "type": "template",
+      "regions": [
+        "header",
+        "details",
+        "main",
+        "media"
+      ],
+      "whenToUse": "Full-width header, project specs rail (.og-area--details) beside narrative (.og-area--main), and wide media showcase.",
+      "tiers": {
+        "base": "\"header\" \"details\" \"main\" \"media\"",
+        "md": "\"header header\" \"details main\" \"media media\"",
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "product",
+      "className": "og-layout--product",
+      "category": "Commerce & Conversion",
+      "type": "template",
+      "regions": [
+        "media",
+        "details",
+        "purchase"
+      ],
+      "whenToUse": "Media, details, and purchase decisions become distinct regions that adapt from compact card to full page.",
+      "tiers": {
+        "base": "\"media\" \"details\" \"purchase\"",
+        "md": "\"media details\" \"media purchase\"",
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "checkout",
+      "className": "og-layout--checkout",
+      "category": "Commerce & Conversion",
+      "type": "template",
+      "regions": [
+        "main",
+        "sidebar",
+        "purchase"
+      ],
+      "whenToUse": "Keep the form first in source order, then summarize the order and place the final purchase action beside it.",
+      "tiers": {
+        "base": "\"main\" \"sidebar\" \"purchase\"",
+        "md": "\"main sidebar\" \"main purchase\"",
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "pricing",
+      "className": "og-layout--pricing",
+      "category": "Commerce & Conversion",
+      "type": "template",
+      "regions": [
+        "header",
+        "left",
+        "main",
+        "right",
+        "footer"
+      ],
+      "whenToUse": "Highlight the recommended tier full-width at 768px above two secondary plans, then align all three side-by-side at 1200px.",
+      "tiers": {
+        "base": "\"header\" \"left\" \"main\" \"right\" \"footer\"",
+        "md": "\"header header\" \"main main\" \"left right\" \"footer footer\"",
+        "lg": "\"header header header\" \"left main right\" \"footer footer footer\""
+      },
+      "visualReorder": [
+        "md"
+      ],
+      "columnsMdNeedsLg": true
+    },
+    {
+      "name": "catalog",
+      "className": "og-layout--catalog",
+      "category": "Commerce & Conversion",
+      "type": "template",
+      "regions": [
+        "header",
+        "sidebar",
+        "main",
+        "footer"
+      ],
+      "whenToUse": "Storefront template: sort header, filter facets rail (.og-area--sidebar), product grid (.og-area--main), and pagination footer.",
+      "tiers": {
+        "base": "\"header\" \"sidebar\" \"main\" \"footer\"",
+        "md": "\"header header\" \"sidebar main\" \"sidebar footer\"",
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "cart",
+      "className": "og-layout--cart",
+      "category": "Commerce & Conversion",
+      "type": "template",
+      "regions": [
+        "header",
+        "main",
+        "sidebar",
+        "purchase"
+      ],
+      "whenToUse": "Shopping bag header, line items list (.og-area--main) beside summary (.og-area--sidebar) stacked over purchase CTA.",
+      "tiers": {
+        "base": "\"header\" \"main\" \"sidebar\" \"purchase\"",
+        "md": "\"header header\" \"main sidebar\" \"main purchase\"",
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "order-status",
+      "className": "og-layout--order-status",
+      "category": "Commerce & Conversion",
+      "type": "template",
+      "regions": [
+        "header",
+        "main",
+        "details",
+        "footer"
+      ],
+      "whenToUse": "Post-purchase confirmation: delivery timeline (.og-area--main) paired beside shipping and receipt summary (.og-area--details).",
+      "tiers": {
+        "base": "\"header\" \"main\" \"details\" \"footer\"",
+        "md": "\"header header\" \"main details\" \"footer footer\"",
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "upsell",
+      "className": "og-layout--upsell",
+      "category": "Commerce & Conversion",
+      "type": "template",
+      "regions": [
+        "main",
+        "media",
+        "purchase"
+      ],
+      "whenToUse": "Compact promo banner placing copy first in DOM (.og-area--main), thumbnail left at 768px+, and vertically centered CTA.",
+      "tiers": {
+        "base": "\"main\" \"media\" \"purchase\"",
+        "md": "\"media main purchase\"",
+        "lg": null
+      },
+      "visualReorder": [
+        "md",
+        "lg"
+      ],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "storefront",
+      "className": "og-layout--storefront",
+      "category": "Commerce & Conversion",
+      "type": "template",
+      "regions": [
+        "header",
+        "media",
+        "sidebar",
+        "main",
+        "footer"
+      ],
+      "whenToUse": "Full-width promo banner (.og-area--media) above department links (.og-area--sidebar) and featured collections (.og-area--main).",
+      "tiers": {
+        "base": "\"header\" \"media\" \"sidebar\" \"main\" \"footer\"",
+        "md": "\"header header\" \"media media\" \"sidebar main\" \"footer footer\"",
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "dashboard",
+      "className": "og-layout--dashboard",
+      "category": "Dashboards & Workspaces",
+      "type": "template",
+      "regions": [
+        "header",
+        "sidebar",
+        "main",
+        "footer"
+      ],
+      "whenToUse": "A header, persistent navigation, flexible workspace, and footer share one named template.",
+      "tiers": {
+        "base": "\"header\" \"sidebar\" \"main\" \"footer\"",
+        "md": "\"header header\" \"sidebar main\" \"footer footer\"",
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "master-detail",
+      "className": "og-layout--master-detail",
+      "category": "Dashboards & Workspaces",
+      "type": "template",
+      "regions": [
+        "sidebar",
+        "main",
+        "toolbar"
+      ],
+      "whenToUse": "Keep a list, selected workspace, and inspector distinct. At 1200px the inspector promotes into a third track.",
+      "tiers": {
+        "base": "\"sidebar\" \"main\" \"toolbar\"",
+        "md": "\"sidebar main\" \"toolbar toolbar\"",
+        "lg": "\"sidebar main toolbar\""
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": true
+    },
+    {
+      "name": "analytics",
+      "className": "og-layout--analytics",
+      "category": "Dashboards & Workspaces",
+      "type": "template",
+      "regions": [
+        "header",
+        "toolbar",
+        "main",
+        "sidebar"
+      ],
+      "whenToUse": "Header and KPI strip (.og-area--toolbar) above charts (.og-area--main), with breakdown sidebar promoting beside main at 1200px+.",
+      "tiers": {
+        "base": "\"header\" \"toolbar\" \"main\" \"sidebar\"",
+        "md": "\"header\" \"toolbar\" \"main\" \"sidebar\"",
+        "lg": "\"header header\" \"toolbar toolbar\" \"main sidebar\""
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": true
+    },
+    {
+      "name": "kanban",
+      "className": "og-layout--kanban",
+      "category": "Dashboards & Workspaces",
+      "type": "template",
+      "regions": [
+        "header",
+        "toolbar",
+        "main"
+      ],
+      "whenToUse": "Header and filter bar locking above a full-width flexible 1fr workspace row (.og-area--main) for horizontal columns.",
+      "tiers": {
+        "base": "\"header\" \"toolbar\" \"main\"",
+        "md": "\"header\" \"toolbar\" \"main\"",
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "monitor",
+      "className": "og-layout--monitor",
+      "category": "Dashboards & Workspaces",
+      "type": "template",
+      "regions": [
+        "header",
+        "main",
+        "status",
+        "footer"
+      ],
+      "whenToUse": "Telemetry and ops layout pairing wide live charts (.og-area--main) beside a dedicated alert/health rail (.og-area--status).",
+      "tiers": {
+        "base": "\"header\" \"main\" \"status\" \"footer\"",
+        "md": "\"header header\" \"main status\" \"footer footer\"",
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "calendar",
+      "className": "og-layout--calendar",
+      "category": "Dashboards & Workspaces",
+      "type": "template",
+      "regions": [
+        "header",
+        "sidebar",
+        "toolbar",
+        "main"
+      ],
+      "whenToUse": "Mini-month & calendar toggles (.og-area--sidebar) beside the view switcher (.og-area--toolbar) and main schedule canvas.",
+      "tiers": {
+        "base": "\"header\" \"sidebar\" \"toolbar\" \"main\"",
+        "md": "\"header header\" \"sidebar toolbar\" \"sidebar main\"",
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "table-view",
+      "className": "og-layout--table-view",
+      "category": "Dashboards & Workspaces",
+      "type": "template",
+      "regions": [
+        "header",
+        "toolbar",
+        "main",
+        "footer"
+      ],
+      "whenToUse": "CRUD workspace pairing page heading (.og-area--header) and search/actions (.og-area--toolbar) over full-width table and pagination.",
+      "tiers": {
+        "base": "\"header\" \"toolbar\" \"main\" \"footer\"",
+        "md": "\"header toolbar\" \"main main\" \"footer footer\"",
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "overview",
+      "className": "og-layout--overview",
+      "category": "Dashboards & Workspaces",
+      "type": "template",
+      "regions": [
+        "header",
+        "left",
+        "right",
+        "main"
+      ],
+      "whenToUse": "Two balanced top summary cards (.og-area--left, .og-area--right) above a full-width detail or activity feed (.og-area--main).",
+      "tiers": {
+        "base": "\"header\" \"left\" \"right\" \"main\"",
+        "md": "\"header header\" \"left right\" \"main main\"",
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "hero",
+      "className": "og-layout--hero",
+      "category": "Media & Showcase",
+      "type": "template",
+      "regions": [
+        "main",
+        "media",
+        "overlay"
+      ],
+      "whenToUse": "Keep accessible copy beside independent visual media, with an optional overlay area for scene controls or captions.",
+      "tiers": {
+        "base": "\"main\" \"media\" \"overlay\"",
+        "md": "\"main media\" \"overlay media\"",
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "gallery",
+      "className": "og-layout--gallery",
+      "category": "Media & Showcase",
+      "type": "auto",
+      "regions": [],
+      "whenToUse": "Auto-fit tracks choose their own count. Minimum track size and dense placement are available as custom properties.",
+      "tiers": {
+        "base": "repeat(auto-fit, minmax(min(100%, var(--og-min-track, 15rem)), 1fr))",
+        "md": null,
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "bento",
+      "className": "og-layout--bento",
+      "category": "Media & Showcase",
+      "type": "template",
+      "regions": [
+        "main",
+        "media",
+        "details",
+        "overlay"
+      ],
+      "whenToUse": "A 2×2 showcase at 768px that expands into an asymmetric 3-column bento composition at 1200px.",
+      "tiers": {
+        "base": "\"main\" \"media\" \"details\" \"overlay\"",
+        "md": "\"main media\" \"details overlay\"",
+        "lg": "\"main media details\" \"main overlay details\""
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": true
+    },
+    {
+      "name": "video",
+      "className": "og-layout--video",
+      "category": "Media & Showcase",
+      "type": "template",
+      "regions": [
+        "media",
+        "details",
+        "sidebar"
+      ],
+      "whenToUse": "Watch page stacking player (.og-area--media) above notes (.og-area--details) beside an up-next playlist (.og-area--sidebar).",
+      "tiers": {
+        "base": "\"media\" \"details\" \"sidebar\"",
+        "md": "\"media sidebar\" \"details sidebar\"",
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "profile",
+      "className": "og-layout--profile",
+      "category": "Media & Showcase",
+      "type": "template",
+      "regions": [
+        "header",
+        "sidebar",
+        "main"
+      ],
+      "whenToUse": "Creator or team page: wide cover header above a bio/stats rail (.og-area--sidebar) and work stream (.og-area--main).",
+      "tiers": {
+        "base": "\"header\" \"sidebar\" \"main\"",
+        "md": "\"header header\" \"sidebar main\"",
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "portfolio",
+      "className": "og-layout--portfolio",
+      "category": "Media & Showcase",
+      "type": "template",
+      "regions": [
+        "left",
+        "media",
+        "details"
+      ],
+      "whenToUse": "Asymmetric creative spread stacking title (.og-area--left) and credits (.og-area--details) beside hero visual (.og-area--media).",
+      "tiers": {
+        "base": "\"left\" \"media\" \"details\"",
+        "md": "\"left media\" \"details media\"",
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "audio",
+      "className": "og-layout--audio",
+      "category": "Media & Showcase",
+      "type": "template",
+      "regions": [
+        "media",
+        "main",
+        "toolbar"
+      ],
+      "whenToUse": "Podcast or album showcase: cover art (.og-area--media) beside tracklist (.og-area--main) above persistent player controls (.og-area--toolbar).",
+      "tiers": {
+        "base": "\"media\" \"main\" \"toolbar\"",
+        "md": "\"media main\" \"toolbar toolbar\"",
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "lightbox",
+      "className": "og-layout--lightbox",
+      "category": "Media & Showcase",
+      "type": "template",
+      "regions": [
+        "toolbar",
+        "media",
+        "details"
+      ],
+      "whenToUse": "Stage-focused asset viewer: top action bar (.og-area--toolbar) above large stage (.og-area--media) and inspector (.og-area--details).",
+      "tiers": {
+        "base": "\"toolbar\" \"media\" \"details\"",
+        "md": "\"toolbar toolbar\" \"media details\"",
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "shell",
+      "className": "og-layout--shell",
+      "category": "Applications & Docs",
+      "type": "template",
+      "regions": [
+        "navigation",
+        "toolbar",
+        "main",
+        "status"
+      ],
+      "whenToUse": "Brand navigation, toolbar, main workspace, and status form a full-height responsive application frame.",
+      "tiers": {
+        "base": "\"navigation\" \"toolbar\" \"main\" \"status\"",
+        "md": "\"navigation navigation\" \"toolbar main\" \"status status\"",
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "docs",
+      "className": "og-layout--docs",
+      "category": "Applications & Docs",
+      "type": "template",
+      "regions": [
+        "navigation",
+        "main",
+        "sidebar"
+      ],
+      "whenToUse": "A local table of contents, readable article, and on-page outline remain separate landmarks at every width.",
+      "tiers": {
+        "base": "\"navigation\" \"main\" \"sidebar\"",
+        "md": "\"navigation main sidebar\"",
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "holy-grail",
+      "className": "og-layout--holy-grail",
+      "category": "Applications & Docs",
+      "type": "template",
+      "regions": [
+        "header",
+        "navigation",
+        "main",
+        "sidebar",
+        "footer"
+      ],
+      "whenToUse": "Classic 5-region page shell where navigation follows header in source order, shifts beside main at 768px, and opens 3 columns at 1200px.",
+      "tiers": {
+        "base": "\"header\" \"navigation\" \"main\" \"sidebar\" \"footer\"",
+        "md": "\"header header\" \"navigation main\" \"sidebar sidebar\" \"footer footer\"",
+        "lg": "\"header header header\" \"navigation main sidebar\" \"footer footer footer\""
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": true
+    },
+    {
+      "name": "settings",
+      "className": "og-layout--settings",
+      "category": "Applications & Docs",
+      "type": "template",
+      "regions": [
+        "header",
+        "navigation",
+        "main",
+        "footer"
+      ],
+      "whenToUse": "Header, vertical section navigation, preferences body, and a save footer aligned beneath main at 1200px.",
+      "tiers": {
+        "base": "\"header\" \"navigation\" \"main\" \"footer\"",
+        "md": "\"header header\" \"navigation main\" \"footer footer\"",
+        "lg": "\"header header\" \"navigation main\" \"navigation footer\""
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "auth",
+      "className": "og-layout--auth",
+      "category": "Applications & Docs",
+      "type": "template",
+      "regions": [
+        "main",
+        "media",
+        "footer"
+      ],
+      "whenToUse": "Split login or onboarding screen keeping the form (.og-area--main) first in DOM beside visual panel (.og-area--media).",
+      "tiers": {
+        "base": "\"main\" \"media\" \"footer\"",
+        "md": "\"main media\" \"footer media\"",
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "inbox",
+      "className": "og-layout--inbox",
+      "category": "Applications & Docs",
+      "type": "template",
+      "regions": [
+        "navigation",
+        "toolbar",
+        "sidebar",
+        "main"
+      ],
+      "whenToUse": "Support desk or mail client: 2-pane at 768px expanding cleanly to a 3-pane workspace (navigation | sidebar | toolbar+main) at 1200px+.",
+      "tiers": {
+        "base": "\"navigation\" \"toolbar\" \"sidebar\" \"main\"",
+        "md": "\"navigation toolbar\" \"navigation sidebar\" \"navigation main\"",
+        "lg": "\"navigation sidebar toolbar\" \"navigation sidebar main\""
+      },
+      "visualReorder": [
+        "lg"
+      ],
+      "columnsMdNeedsLg": true
+    },
+    {
+      "name": "wizard",
+      "className": "og-layout--wizard",
+      "category": "Applications & Docs",
+      "type": "template",
+      "regions": [
+        "header",
+        "main",
+        "sidebar",
+        "footer"
+      ],
+      "whenToUse": "Multi-step setup flow: progress stepper (.og-area--header), active step form, live preview sidebar, and back/next bar.",
+      "tiers": {
+        "base": "\"header\" \"main\" \"sidebar\" \"footer\"",
+        "md": "\"header header\" \"main sidebar\" \"footer sidebar\"",
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "ide",
+      "className": "og-layout--ide",
+      "category": "Applications & Docs",
+      "type": "template",
+      "regions": [
+        "navigation",
+        "main",
+        "sidebar",
+        "status"
+      ],
+      "whenToUse": "Code workbench: explorer rail (.og-area--navigation), editor (.og-area--main), inspector (.og-area--sidebar), and bottom status strip.",
+      "tiers": {
+        "base": "\"navigation\" \"main\" \"sidebar\" \"status\"",
+        "md": "\"navigation main\" \"sidebar sidebar\" \"status status\"",
+        "lg": "\"navigation main sidebar\" \"status status status\""
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": true
+    },
+    {
+      "name": "chat",
+      "className": "og-layout--chat",
+      "category": "Applications & Docs",
+      "type": "template",
+      "regions": [
+        "sidebar",
+        "header",
+        "main",
+        "footer"
+      ],
+      "whenToUse": "Team messaging frame: full-height channels rail (.og-area--sidebar) beside room header, scrollable stream, and composer footer.",
+      "tiers": {
+        "base": "\"sidebar\" \"header\" \"main\" \"footer\"",
+        "md": "\"sidebar header\" \"sidebar main\" \"sidebar footer\"",
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "bar",
+      "className": "og-layout--bar",
+      "category": "Structural & Composition",
+      "type": "template",
+      "regions": [
+        "left",
+        "main",
+        "right"
+      ],
+      "whenToUse": "Three-slot horizontal bar (auto | 1fr | auto) at 768px+ for footers, headers, and action strips; stacks cleanly on mobile.",
+      "tiers": {
+        "base": "\"left\" \"main\" \"right\"",
+        "md": "\"left main right\"",
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "band",
+      "className": "og-layout--band",
+      "category": "Structural & Composition",
+      "type": "template",
+      "regions": [
+        "left",
+        "right"
+      ],
+      "whenToUse": "Asymmetric 0.75fr / 1.25fr feature band centered vertically at 768px+—ideal for pairing a headline with code, media, or specs.",
+      "tiers": {
+        "base": "\"left\" \"right\"",
+        "md": "\"left right\"",
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "cards",
+      "className": "og-layout--cards",
+      "category": "Structural & Composition",
+      "type": "auto",
+      "regions": [],
+      "whenToUse": "Fluid auto-fit card grid (17rem minimum track, clamped to 100% on narrow mobile) for feature lists and catalog grids.",
+      "tiers": {
+        "base": "repeat(auto-fit, minmax(min(100%, var(--og-min-track, 17rem)), 1fr))",
+        "md": null,
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "stack",
+      "className": "og-layout--stack",
+      "category": "Structural & Composition",
+      "type": "auto",
+      "regions": [],
+      "whenToUse": "Single-column CSS Grid stack controlled by --og-gap, .og-layout--tight, or .og-layout--relaxed.",
+      "tiers": {
+        "base": "minmax(0, 1fr)",
+        "md": null,
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "center",
+      "className": "og-layout--center",
+      "category": "Structural & Composition",
+      "type": "template",
+      "regions": [
+        "main"
+      ],
+      "whenToUse": "Pure fluid gutters flanking a centered 44rem measure (.og-area--main) for focused prose, forms, or confirmation screens.",
+      "tiers": {
+        "base": "\"main\"",
+        "md": "\". main .\"",
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "footer",
+      "className": "og-layout--footer",
+      "category": "Structural & Composition",
+      "type": "template",
+      "regions": [
+        "left",
+        "main",
+        "right",
+        "footer"
+      ],
+      "whenToUse": "Site footer scaffold combining three balanced columns (.og-area--left, --main, --right) above a full-width legal bottom bar.",
+      "tiers": {
+        "base": "\"left\" \"main\" \"right\" \"footer\"",
+        "md": "\"left main right\" \"footer footer footer\"",
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "sidebar-right",
+      "className": "og-layout--sidebar-right",
+      "category": "Structural & Composition",
+      "type": "template",
+      "regions": [
+        "main",
+        "sidebar"
+      ],
+      "whenToUse": "Minimal two-track content and right rail (.og-area--main, .og-area--sidebar) with zero header or footer boilerplate.",
+      "tiers": {
+        "base": "\"main\" \"sidebar\"",
+        "md": "\"main sidebar\"",
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    },
+    {
+      "name": "mosaic",
+      "className": "og-layout--mosaic",
+      "category": "Structural & Composition",
+      "type": "auto",
+      "regions": [],
+      "whenToUse": "Dense auto-placement tile grid (--og-auto-flow: dense, auto-fit 12rem+ minimum) pairing naturally with .og-area--span-2 and .og-area--row-span-2.",
+      "tiers": {
+        "base": "repeat(auto-fit, minmax(min(100%, var(--og-min-track, 12rem)), 1fr))",
+        "md": null,
+        "lg": null
+      },
+      "visualReorder": [],
+      "columnsMdNeedsLg": false
+    }
+  ]
+}

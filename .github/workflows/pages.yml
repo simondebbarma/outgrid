@@ -28,8 +28,8 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
-      - name: Verify compiled CSS is in sync with Sass
-        run: npm run build:css && git diff --exit-code -- css public/css
+      - name: Verify compiled CSS and manifest are in sync with source
+        run: npm run build:css && npm run build:manifest && git diff --exit-code -- css public/css layouts.json public/layouts.json
       - name: Test and build showcase
         run: npm test
       - name: Upload Pages artifact

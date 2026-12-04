@@ -8,6 +8,9 @@
   "type": "module",
   "main": "css/outgrid-core.min.css",
   "style": "css/outgrid-core.min.css",
+  "bin": {
+    "outgrid-validate": "./scripts/validate-html.mjs"
+  },
   "exports": {
     ".": "./css/outgrid-core.min.css",
     "./core": "./css/outgrid-core.css",
@@ -18,12 +21,18 @@
     "./full.css": "./css/outgrid.css",
     "./full.min.css": "./css/outgrid.min.css",
     "./sass/core": "./sass/core.scss",
-    "./sass": "./sass/main.scss"
+    "./sass": "./sass/main.scss",
+    "./layouts.json": "./layouts.json",
+    "./llms.txt": "./llms.txt"
   },
   "files": [
     "css/",
     "sass/",
     "docs/layout-contract.md",
+    "layouts.json",
+    "llms.txt",
+    "AGENTS.md",
+    "scripts/validate-html.mjs",
     "README.md",
     "LICENSE"
   ],
@@ -34,6 +43,8 @@
     "test": "npm run build && node --test tests/*.test.mjs",
     "test:contract": "node --test tests/layout-contract.test.mjs",
     "test:layout": "node --test tests/layout-order.browser.mjs",
+    "validate:html": "node scripts/validate-html.mjs",
+    "build:manifest": "node scripts/build-manifest.mjs",
     "preview": "astro preview",
     "build:css": "sass sass/main.scss:css/outgrid.css sass/core.scss:css/outgrid-core.css --style=expanded --no-source-map && sass sass/main.scss:css/outgrid.min.css sass/core.scss:css/outgrid-core.min.css --style=compressed --no-source-map && node -e \"import('node:fs').then(fs=>{fs.mkdirSync('public/css',{recursive:true});for(const f of ['outgrid.css','outgrid.min.css','outgrid-core.css','outgrid-core.min.css'])fs.copyFileSync('css/'+f,'public/css/'+f);})\""
   },

@@ -1,0 +1,319 @@
+#!/usr/bin/env node
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const root = new URL('../', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
+
+const VOID_TAGS = new Set([
+  'area',
+  'base',
+  'br',
+  'col',
+  'embed',
+  'hr',
+  'img',
+  'input',
+  'link',
+  'meta',
+  'param',
+  'source',
+  'track',
+  'wbr',
+]);
+
+let cachedManifest = null;
+export function loadManifest(manifestPath = join(root, 'layouts.json')) {
+  if (!cachedManifest || manifestPath !== join(root, 'layouts.json')) {
+    const parsed = JSON.parse(readFileSync(manifestPath, 'utf8'));
+    if (manifestPath === join(root, 'layouts.json')) cachedManifest = parsed;
+    return parsed;
+  }
+  return cachedManifest;
+}
+
+function countNewlines(str) {
+  let count = 0;
+  for (let i = 0; i < str.length; i++) {
+    if (str[i] === '\n') count++;
+  }
+  return count;
+}
+
+function extractClassList(attrsText) {
+  const match = attrsText.match(/\bclass\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
+  if (!match) return [];
+  const raw = match[1] ?? match[2] ?? '';
+  return raw.trim().split(/\s+/).filter(Boolean);
+}
+
+function readTagEnd(html, startIdx) {
+  let quote = null;
+  for (let i = startIdx; i < html.length; i++) {
+    const ch = html[i];
+    if (quote) {
+      if (ch === quote) quote = null;
+    } else if (ch === '"' || ch === "'") {
+      quote = ch;
+    } else if (ch === '>') {
+      return i;
+    }
+  }
+  return -1;
+}
+
+function tokenizeHtml(html) {
+  const tokens = [];
+  let i = 0;
+  let line = 1;
+
+  while (i < html.length) {
+    const lt = html.indexOf('<', i);
+    if (lt === -1) break;
+
+    line += countNewlines(html.slice(i, lt));
+
+    if (html.startsWith('<!--', lt)) {
+      const end = html.indexOf('-->', lt + 4);
+      const stop = end === -1 ? html.length : end + 3;
+      line += countNewlines(html.slice(lt, stop));
+      i = stop;
+      continue;
+    }
+
+    if (html[lt + 1] === '!' || html[lt + 1] === '?') {
+      const gt = html.indexOf('>', lt + 2);
+      const stop = gt === -1 ? html.length : gt + 1;
+      line += countNewlines(html.slice(lt, stop));
+      i = stop;
+      continue;
+    }
+
+    const gt = readTagEnd(html, lt + 1);
+    if (gt === -1) break;
+
+    const rawTag = html.slice(lt + 1, gt);
+    const tagLine = line;
+    line += countNewlines(rawTag);
+
+    if (rawTag.startsWith('/')) {
+      const closeName = rawTag.slice(1).trim().split(/\s+/)[0].toLowerCase();
+      tokens.push({ type: 'close', tag: closeName, line: tagLine });
+      i = gt + 1;
+      continue;
+    }
+
+    const selfClosing = rawTag.endsWith('/');
+    const cleanedTag = selfClosing ? rawTag.slice(0, -1).trim() : rawTag.trim();
+    const spaceIdx = cleanedTag.search(/\s/);
+    const tag = (spaceIdx === -1 ? cleanedTag : cleanedTag.slice(0, spaceIdx)).toLowerCase();
+    const attrs = spaceIdx === -1 ? '' : cleanedTag.slice(spaceIdx + 1);
+
+    tokens.push({
+      type: 'open',
+      tag,
+      classes: extractClassList(attrs),
+      selfClosing: selfClosing || VOID_TAGS.has(tag),
+      line: tagLine,
+    });
+
+    if (!selfClosing && (tag === 'script' || tag === 'style')) {
+      const closeRe = new RegExp(`</${tag}\\s*>`, 'i');
+      const closeMatch = closeRe.exec(html.slice(gt + 1));
+      if (closeMatch) {
+        const innerEnd = gt + 1 + closeMatch.index + closeMatch[0].length;
+        line += countNewlines(html.slice(gt + 1, innerEnd));
+        tokens.push({ type: 'close', tag, line });
+        i = innerEnd;
+        continue;
+      }
+    }
+
+    i = gt + 1;
+  }
+
+  return tokens;
+}
+
+/**
+ * Validates generated HTML against Outgrid's `layouts.json` manifest.
+ */
+export function validateHtml(html, manifest = loadManifest()) {
+  const recipesByName = new Map(manifest.layouts.map((l) => [l.name, l]));
+  const validModifiers = new Set(manifest.modifiers);
+  const validRegions = new Set(manifest.regions);
+  const regionAliases = manifest.regionAliases ?? {};
+  const validAreaHelpers = new Set(manifest.areaHelpers);
+
+  const errors = [];
+  const stack = [];
+
+  for (const token of tokenizeHtml(html)) {
+    if (token.type === 'close') {
+      for (let idx = stack.length - 1; idx >= 0; idx--) {
+        if (stack[idx].tag === token.tag) {
+          stack.length = idx;
+          break;
+        }
+      }
+      continue;
+    }
+
+    const { tag, classes, line, selfClosing } = token;
+    const parent = stack[stack.length - 1] ?? null;
+    const classSet = new Set(classes);
+
+    const hasBaseLayout = classSet.has(manifest.rules.containerClass);
+    const hasGrid = classSet.has('og-grid');
+    const layoutPrefixed = classes.filter((cls) => cls.startsWith(manifest.rules.recipePrefix));
+    const recipeClasses = [];
+
+    for (const cls of layoutPrefixed) {
+      const suffix = cls.slice(manifest.rules.recipePrefix.length);
+      if (recipesByName.has(suffix)) {
+        recipeClasses.push(suffix);
+      } else if (!validModifiers.has(cls)) {
+        errors.push({
+          line,
+          code: 'unknown-recipe',
+          classes: [cls],
+          message: `Line ${line} <${tag}>: Unknown layout class ".${cls}". Check layouts.json for valid .og-layout--* recipes.`,
+        });
+      }
+    }
+
+    if (layoutPrefixed.length > 0 && !hasBaseLayout) {
+      errors.push({
+        line,
+        code: 'missing-og-layout',
+        classes: layoutPrefixed,
+        message: `Line ${line} <${tag}>: Uses ".${layoutPrefixed[0]}" without the required base ".og-layout" class.`,
+      });
+    }
+
+    if (recipeClasses.length > 1) {
+      errors.push({
+        line,
+        code: 'multiple-recipes',
+        classes: recipeClasses.map((r) => `og-layout--${r}`),
+        message: `Line ${line} <${tag}>: Multiple recipes (${recipeClasses.map((r) => `.og-layout--${r}`).join(', ')}) on one container. Use exactly one recipe per .og-layout.`,
+      });
+    }
+
+    const hasBaseArea = classSet.has(manifest.rules.areaClass);
+    const areaPrefixed = classes.filter((cls) => cls.startsWith(manifest.rules.regionPrefix));
+    const namedRegionsOnEl = [];
+
+    for (const cls of areaPrefixed) {
+      if (validAreaHelpers.has(cls)) continue;
+      const rawRegion = cls.slice(manifest.rules.regionPrefix.length);
+      const resolved = regionAliases[rawRegion] ?? rawRegion;
+      if (validRegions.has(resolved)) {
+        namedRegionsOnEl.push({ cls, rawRegion, resolved });
+      } else {
+        errors.push({
+          line,
+          code: 'unknown-region',
+          classes: [cls],
+          message: `Line ${line} <${tag}>: Unknown region ".${cls}". Valid regions: ${manifest.regions.join(', ')} (alias: content).`,
+        });
+      }
+    }
+
+    if (hasBaseArea || areaPrefixed.length > 0) {
+      const parentIsGridContainer = Boolean(parent && (parent.isLayout || parent.isGrid));
+      if (!parentIsGridContainer) {
+        errors.push({
+          line,
+          code: 'area-not-direct-child',
+          classes: areaPrefixed.length > 0 ? areaPrefixed : [manifest.rules.areaClass],
+          message: `Line ${line} <${tag}>: ".og-area" elements must be direct children of ".og-layout" (found inside <${parent?.tag ?? 'document root'}>).`,
+        });
+      } else if (parent.isLayout && namedRegionsOnEl.length > 0) {
+        if (!hasBaseArea) {
+          errors.push({
+            line,
+            code: 'missing-og-area',
+            classes: namedRegionsOnEl.map((r) => r.cls),
+            message: `Line ${line} <${tag}>: Uses ".${namedRegionsOnEl[0].cls}" without the base ".og-area" class.`,
+          });
+        }
+
+        if (parent.recipe) {
+          const recipeSpec = recipesByName.get(parent.recipe);
+          if (recipeSpec) {
+            for (const { cls, resolved } of namedRegionsOnEl) {
+              if (recipeSpec.type === 'auto') {
+                errors.push({
+                  line,
+                  code: 'named-region-in-auto-layout',
+                  recipe: recipeSpec.name,
+                  classes: [cls],
+                  message: `Line ${line} <${tag}>: Auto-fit recipe ".og-layout--${recipeSpec.name}" does not accept named region ".${cls}". Use plain ".og-area" children.`,
+                });
+              } else if (!recipeSpec.regions.includes(resolved)) {
+                errors.push({
+                  line,
+                  code: 'invalid-region-for-recipe',
+                  recipe: recipeSpec.name,
+                  classes: [cls],
+                  message: `Line ${line} <${tag}>: Region ".${cls}" is not valid for ".og-layout--${recipeSpec.name}". Allowed regions: ${recipeSpec.regions.join(', ')}.`,
+                });
+              }
+            }
+          }
+        }
+      }
+    }
+
+    if (!selfClosing) {
+      stack.push({
+        tag,
+        isLayout: hasBaseLayout,
+        isGrid: hasGrid,
+        recipe: recipeClasses[0] ?? null,
+      });
+    }
+  }
+
+  return { valid: errors.length === 0, errors };
+}
+
+function runCli() {
+  const args = process.argv.slice(2);
+  if (args.length === 0 || args.includes('--help') || args.includes('-h')) {
+    console.log('Usage: node scripts/validate-html.mjs <file.html...> | --stdin');
+    process.exit(args.length === 0 ? 1 : 0);
+  }
+
+  const manifest = loadManifest();
+  let hadErrors = false;
+
+  const checkSource = (label, html) => {
+    const result = validateHtml(html, manifest);
+    if (result.valid) {
+      console.log(`PASS ${label}`);
+    } else {
+      hadErrors = true;
+      console.error(`FAIL ${label} (${result.errors.length} error${result.errors.length === 1 ? '' : 's'}):`);
+      for (const err of result.errors) {
+        console.error(`  - [${err.code}] ${err.message}`);
+      }
+    }
+  };
+
+  if (args.includes('--stdin') || args.includes('-')) {
+    const html = readFileSync(0, 'utf8');
+    checkSource('<stdin>', html);
+  } else {
+    for (const filePath of args) {
+      const html = readFileSync(filePath, 'utf8');
+      checkSource(filePath, html);
+    }
+  }
+
+  process.exit(hadErrors ? 1 : 0);
+}
+
+if (process.argv[1] && new URL(`file://${process.argv[1].replace(/\\/g, '/')}`).href === import.meta.url) {
+  runCli();
+}
