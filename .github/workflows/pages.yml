@@ -29,7 +29,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Verify compiled CSS and manifest are in sync with source
-        run: npm run build:css && npm run build:manifest && git diff --exit-code -- css public/css layouts.json public/layouts.json
+        run: npm run build:css && npm run build:manifest && git diff --exit-code -- css public/css layouts.json public/layouts.json public/llms.txt
       - name: Test and build showcase
         run: npm test
       - name: Upload Pages artifact
