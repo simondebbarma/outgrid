@@ -41,10 +41,13 @@ function countNewlines(str) {
 }
 
 function extractClassList(attrsText) {
-  const match = attrsText.match(/\bclass\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
-  if (!match) return [];
-  const raw = match[1] ?? match[2] ?? '';
-  return raw.trim().split(/\s+/).filter(Boolean);
+  const attributes = attrsText.matchAll(/([^\s"'<>/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g);
+  for (const match of attributes) {
+    if (match[1].toLowerCase() !== 'class') continue;
+    const raw = match[2] ?? match[3] ?? match[4] ?? '';
+    return raw.trim().split(/\s+/).filter(Boolean);
+  }
+  return [];
 }
 
 function readTagEnd(html, startIdx) {
