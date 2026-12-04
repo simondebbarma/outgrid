@@ -111,7 +111,7 @@ export const newRecipes: NewRecipeSpec[] = [
         text: 'Refactored all 50 recipes onto scoped @property tokens and added 5 structural primitives.',
         tone: 'panel',
         list: [
-          { label: '+ 50 semantic layout recipes', meta: '2.6 KB gz', active: true },
+          { label: '+ 50 semantic layout recipes', meta: '2.7 KB gz', active: true },
           { label: '+ .og-frame, .og-sticky, .og-scroll, .og-ratio, .og-cluster', meta: 'Primitives' },
         ],
       },
@@ -293,7 +293,7 @@ export const newRecipes: NewRecipeSpec[] = [
         tone: 'coral',
         kv: [
           { label: 'Timeline', value: '6 weeks' },
-          { label: 'Core CSS', value: '2.6 KB' },
+          { label: 'Core CSS', value: '2.7 KB' },
           { label: 'Runtime JS', value: '0 KB' },
         ],
       },
@@ -920,7 +920,7 @@ export const newRecipes: NewRecipeSpec[] = [
         text: 'Full-width activity & audit log',
         tone: 'panel',
         list: [
-          { label: 'Production CSS bundle published (2.6 KB gz)', meta: '12m ago', active: true },
+          { label: 'Production CSS bundle published (2.7 KB gz)', meta: '12m ago', active: true },
           { label: 'Added API token "ci-deploy-bot"', meta: '2h ago' },
         ],
       },
@@ -957,7 +957,7 @@ export const newRecipes: NewRecipeSpec[] = [
       {
         areaClass: 'og-area--details',
         label: '.og-area--details',
-        heading: 'Building 50 layouts in 2.6 KB',
+        heading: 'Building 50 layouts in 2.7 KB',
         text: 'Chapter markers & key takeaways below the player.',
         tone: 'panel',
         pills: [{ label: '00:00 Tokens' }, { label: '03:40 Mixins', active: true }, { label: '08:15 Containers' }],
@@ -1193,7 +1193,7 @@ export const newRecipes: NewRecipeSpec[] = [
         areaClass: 'og-area--media',
         label: '.og-area--media',
         heading: 'Zero-build layout contracts.',
-        text: '50 semantic CSS Grid recipes shipped in 2.6 KB.',
+        text: '50 semantic CSS Grid recipes shipped in 2.7 KB.',
         tone: 'acid',
         mediaKind: 'artwork',
       },
@@ -1369,7 +1369,7 @@ export const newRecipes: NewRecipeSpec[] = [
         text: '3rd track inspector (1200px+)',
         tone: 'coral',
         kv: [
-          { label: 'Bundle', value: '2.6 KB gz' },
+          { label: 'Bundle', value: '2.7 KB gz' },
           { label: 'Checks', value: '14 / 14 pass' },
         ],
       },

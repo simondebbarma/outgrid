@@ -433,6 +433,37 @@ a {
   line-height: 0.95;
 }
 
+.home-preview {
+  margin-top: 3rem;
+}
+
+.home-preview__controls {
+  margin-block: 1.5rem;
+}
+
+.home-preview__controls label,
+.home-preview__controls input {
+  display: block;
+  width: 100%;
+}
+
+.home-preview__controls input {
+  margin-top: 0.5rem;
+}
+
+.home-preview__stage {
+  overflow-x: auto;
+  padding: 1rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.home-preview__region {
+  min-height: 6rem;
+  padding: 1rem;
+  background: var(--acid);
+}
+
 .install-section {
   overflow-x: clip;
   scroll-margin-top: 6rem;

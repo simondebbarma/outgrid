@@ -248,6 +248,7 @@ export function validateHtml(html, manifest = loadManifest()) {
     insertImpliedParents(stack, tag);
     const parent = stack[stack.length - 1] ?? null;
     const classSet = new Set(classes);
+    const layoutParent = stack.findLast((ancestor) => !ancestor.isContents) ?? null;
 
     const hasBaseLayout = classSet.has(manifest.rules.containerClass);
     const layoutPrefixed = classes.filter((cls) => cls.startsWith(manifest.rules.recipePrefix));
@@ -317,7 +318,7 @@ export function validateHtml(html, manifest = loadManifest()) {
     }
 
     if (hasBaseArea || areaPrefixed.length > 0) {
-      if (!parent || !parent.isLayout) {
+      if (!layoutParent?.isLayout) {
         errors.push({
           line,
           code: 'area-not-direct-child',
@@ -334,8 +335,8 @@ export function validateHtml(html, manifest = loadManifest()) {
           });
         }
 
-        if (parent.recipe) {
-          const recipeSpec = recipesByName.get(parent.recipe);
+        if (layoutParent.recipe) {
+          const recipeSpec = recipesByName.get(layoutParent.recipe);
           if (recipeSpec) {
             if (recipeSpec.type !== 'auto' && namedRegionsOnEl.length === 0 && !hasUnknownRegion) {
               errors.push({
@@ -375,6 +376,7 @@ export function validateHtml(html, manifest = loadManifest()) {
       stack.push({
         tag,
         isLayout: hasBaseLayout,
+        isContents: classSet.has('og-contents'),
         recipe: recipeClasses[0] ?? null,
       });
     }

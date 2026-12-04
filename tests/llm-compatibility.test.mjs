@@ -147,6 +147,12 @@ test('validateHtml passes canonical examples, nested recipes, and documented HTM
   `;
   const nestedResult = validateHtml(validNestedWithVoid, manifest);
   assert.equal(nestedResult.valid, true, JSON.stringify(nestedResult.errors));
+
+  const displayContentsResult = validateHtml(
+    '<section class="og-layout og-layout--split"><div class="og-contents"><article class="og-area og-area--left">Left</article></div><aside class="og-area og-area--right">Right</aside></section>',
+    manifest,
+  );
+  assert.equal(displayContentsResult.valid, true, JSON.stringify(displayContentsResult.errors));
 });
 
 test('validateHtml respects HTML implied end tags and implicit tbody browser semantics', () => {

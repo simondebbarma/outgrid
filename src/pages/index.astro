@@ -3,9 +3,8 @@ import CodeSample from '../components/CodeSample.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 
 const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
-const hostedCoreUrl = 'https://simondebbarma.github.io/outgrid/css/outgrid-core.min.css';
+const hostedCoreUrl = 'https://cdn.jsdelivr.net/gh/simondebbarma/outgrid@68a020bbbbdafb600e64c8e2a4933017c60d9769/css/outgrid-core.min.css';
 const coreStylesheetUrl = `${base}css/outgrid-core.min.css`;
-const fullStylesheetUrl = `${base}css/outgrid.css`;
 const beforeCheckout = `<section class="grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(18rem,1fr)]">
   <form class="lg:row-span-2">Checkout</form>
   <aside class="lg:col-start-2">Summary</aside>
@@ -93,7 +92,7 @@ cat snippet.html | npx outgrid-validate --stdin`;
   </section>
 
   <div class="page-shell metric-strip og-grid og-grid--cols-4 og-layout--flush" aria-label="Framework highlights">
-    <div class="metric og-area"><strong>2.6 KB</strong><span>Gzipped core CSS (1 KB = 1000 B)</span></div>
+    <div class="metric og-area"><strong>2.7 KB</strong><span>Gzipped core CSS (1 KB = 1000 B)</span></div>
     <div class="metric og-area"><strong>50</strong><span>Organized layouts</span></div>
     <div class="metric og-area"><strong>6</strong><span>Layout categories</span></div>
     <div class="metric og-area"><strong>0</strong><span>Runtime dependencies</span></div>
@@ -150,7 +149,7 @@ cat snippet.html | npx outgrid-validate --stdin`;
         <span class="use-case-card__tag">01 · Zero-build &amp; SSR</span>
         <div>
           <h3>Rails, Django, HTMX, static HTML.</h3>
-          <p>Drop in one <code>2.6 KB</code> stylesheet tag instead of wiring up a CSS pipeline just for page structure.</p>
+          <p>Drop in one <code>2.7 KB</code> stylesheet tag instead of wiring up a CSS pipeline just for page structure.</p>
         </div>
       </article>
       <article class="use-case-card og-area d-flex flex-col jcsb">
@@ -190,6 +189,30 @@ cat snippet.html | npx outgrid-validate --stdin`;
         <CodeSample code={dashboardSample} />
       </div>
     </div>
+    <div class="page-shell home-preview" data-home-preview>
+      <h3>Try a container layout</h3>
+      <p>Resize the container, then change the gap and wide-screen column proportions. The demo uses JavaScript; Outgrid itself does not.</p>
+      <div class="home-preview__controls og-grid og-grid--cols-3">
+        <label for="preview-width">Container width: <output data-width-output>800px</output>
+          <input id="preview-width" type="range" min="320" max="960" step="10" value="800" data-width />
+        </label>
+        <label for="preview-gap"><code>--og-gap</code>: <output data-gap-output>1rem</output>
+          <input id="preview-gap" type="range" min="0" max="3" step="0.25" value="1" data-gap />
+        </label>
+        <label for="preview-columns"><code>--og-columns-lg</code>: <output data-columns-output>2fr 1fr</output>
+          <input id="preview-columns" type="range" min="1" max="4" step="0.5" value="2" data-columns />
+        </label>
+      </div>
+      <p>Scroll horizontally on narrow screens. Container tiers: below 32rem, 32rem, and 48rem.</p>
+      <div class="home-preview__stage">
+        <div class="og-container home-preview__container" data-preview-container style="width: 800px">
+          <div class="og-layout og-layout--split" data-preview-layout style="--og-gap: 1rem; --og-columns-lg: minmax(0, 2fr) minmax(0, 1fr)">
+            <div class="og-area og-area--left home-preview__region">Main content</div>
+            <div class="og-area og-area--right home-preview__region">Supporting content</div>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="install-section page-shell" id="install" aria-labelledby="install-title">
@@ -198,19 +221,18 @@ cat snippet.html | npx outgrid-validate --stdin`;
         <p class="eyebrow">Get started</p>
         <h2 id="install-title">Drop in one stylesheet or build from Sass.</h2>
       </div>
-      <p class="og-area og-area--right">Outgrid is a CSS framework with zero JavaScript runtime. Install <code>@simondebbarma/outgrid</code> from npm, host the compiled CSS locally, or link from GitHub Pages (prototype only).</p>
+      <p class="og-area og-area--right">Outgrid is a CSS framework with zero JavaScript runtime. Download the current core stylesheet to self-host, or use the pinned CDN snapshot below.</p>
     </div>
     <div class="mb-3">
-      <CodeSample label="GitHub Pages <link> (prototype only · 2.6 KB gzipped)" code={linkSample} />
+      <CodeSample label="jsDelivr <link> (pinned commit snapshot)" code={linkSample} />
+      <p>This snapshot predates the layer, contents, and subgrid-axis helpers. Download the current core below for those features; an npm release is not yet available.</p>
     </div>
     <div class="install-steps og-grid og-grid--cols-3 og-layout--flush">
       <article class="og-area">
         <span>01</span>
         <h3>Add the CSS</h3>
         <p>
-          <a href={coreStylesheetUrl} download="outgrid-core.min.css">outgrid-core.min.css</a> (<code>17.4 KB</code> raw · <code>2.6 KB</code> gzip, layouts &amp; primitives only, no reset; unminified <code>19.3 KB</code> raw · <code>2.7 KB</code> gzip) or{' '}
-          <a href={fullStylesheetUrl} download="outgrid.css">outgrid.css</a> (<code>51.4 KB</code> raw · <code>8.9 KB</code> gzip; minified <code>40.5 KB</code> raw · <code>8.2 KB</code> gzip, includes the 2020 Archive &amp; reset), run{' '}
-          <code>npm install @simondebbarma/outgrid</code>, or run <code>npm run build:css</code> (<code>1 KB = 1000 bytes</code>).
+          <a href={coreStylesheetUrl} download="outgrid-core.min.css">outgrid-core.min.css</a> (<code>17.7 KB</code> raw · <code>2.7 KB</code> gzip, layouts &amp; primitives only, no reset), or compile from Sass with <code>npm run build:css</code> (<code>1 KB = 1000 bytes</code>).
         </p>
       </article>
       <article class="og-area">
@@ -297,3 +319,28 @@ cat snippet.html | npx outgrid-validate --stdin`;
     </div>
   </section>
 </SiteLayout>
+
+<script>
+  const preview = document.querySelector<HTMLElement>('[data-home-preview]');
+  const width = preview?.querySelector<HTMLInputElement>('[data-width]');
+  const gap = preview?.querySelector<HTMLInputElement>('[data-gap]');
+  const columns = preview?.querySelector<HTMLInputElement>('[data-columns]');
+  const container = preview?.querySelector<HTMLElement>('[data-preview-container]');
+  const layout = preview?.querySelector<HTMLElement>('[data-preview-layout]');
+  const widthOutput = preview?.querySelector<HTMLOutputElement>('[data-width-output]');
+  const gapOutput = preview?.querySelector<HTMLOutputElement>('[data-gap-output]');
+  const columnsOutput = preview?.querySelector<HTMLOutputElement>('[data-columns-output]');
+
+  if (width && gap && columns && container && layout && widthOutput && gapOutput && columnsOutput) {
+    const update = () => {
+      container.style.width = `${width.valueAsNumber}px`;
+      layout.style.setProperty('--og-gap', `${gap.valueAsNumber}rem`);
+      layout.style.setProperty('--og-columns-lg', `minmax(0, ${columns.valueAsNumber}fr) minmax(0, 1fr)`);
+      widthOutput.value = `${width.valueAsNumber}px`;
+      gapOutput.value = `${gap.valueAsNumber}rem`;
+      columnsOutput.value = `${columns.valueAsNumber}fr 1fr`;
+    };
+    for (const input of [width, gap, columns]) input.addEventListener('input', update);
+    update();
+  }
+</script>
