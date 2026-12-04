@@ -1423,7 +1423,7 @@ export const newRecipes: NewRecipeSpec[] = [
         text: 'Scrollable message stream (.og-scroll)',
         tone: 'panel',
         list: [
-          { label: 'Maya: Core min CSS is down to 2,601 B gzipped!', meta: '09:14' },
+          { label: 'Maya: Core min CSS is down to 2,593 B gzipped!', meta: '09:14' },
           { label: 'Sam: Verified container queries at 32rem & 48rem.', meta: '09:16', active: true },
         ],
       },

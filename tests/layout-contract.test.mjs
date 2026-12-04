@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
+import { gzipSync } from 'node:zlib';
 import * as sass from 'sass';
 import {
   countCssTracks,
@@ -224,6 +225,28 @@ test('keeps core and full CSS lean without global reset bloat in core', () => {
   assert.ok(Buffer.byteLength(fullMinCss) > 0 && Buffer.byteLength(fullMinCss) < Buffer.byteLength(css));
   assert.ok(coreCss.includes('.og-container') && coreCss.includes('.og-layout--container') && coreCss.includes('@container og-layout'));
   assert.ok(css.includes('.og-container') && css.includes('.og-layout--container') && css.includes('@container og-layout'));
+
+  const measuredCoreGzipKb = gzipSync(coreMinCss, { level: 9 }).length / 1000;
+  const indexAstro = readFileSync(join(root, 'src/pages/index.astro'), 'utf8');
+  const guidesAstro = readFileSync(join(root, 'src/pages/guides.astro'), 'utf8');
+  const archiveAstro = readFileSync(join(root, 'src/pages/archive.astro'), 'utf8');
+  const documentedCoreGzipChecks = [
+    ['README.md lead', readmeMd.match(/zero JavaScript—([\d.]+)\s*KB gzipped/)],
+    ['README.md table', readmeMd.match(/\| \[`css\/outgrid-core\.min\.css`\][^\n]*\*\*`([\d.]+)\s*KB`\*\*/)],
+    ['index.astro metric', indexAstro.match(/<strong>([\d.]+)\s*KB<\/strong><span>Gzipped core CSS/)],
+    ['index.astro install', indexAstro.match(/outgrid-core\.min\.css<\/a> \([^)]*· <code>([\d.]+)\s*KB<\/code> gzip/)],
+    ['guides.astro link', guidesAstro.match(/One ([\d.]+)\s*KB link instead/)],
+    ['guides.astro card', guidesAstro.match(/outgrid-core\.min\.css<\/code> · ([\d.]+)\s*KB gzip/)],
+    ['archive.astro callout', archiveAstro.match(/outgrid-core\.min\.css<\/code> \(([\d.]+)\s*KB gzipped\)/)],
+  ];
+  for (const [label, match] of documentedCoreGzipChecks) {
+    assert.ok(match, `Missing documented core gzip size in ${label}`);
+    const documentedKb = Number(match[1]);
+    assert.ok(
+      Math.abs(documentedKb - measuredCoreGzipKb) <= 0.2,
+      `${label} claims ${documentedKb} KB gzipped, measured ${measuredCoreGzipKb.toFixed(3)} KB`,
+    );
+  }
 });
 
 test('compiled stylesheets match Sass sources without drift', () => {

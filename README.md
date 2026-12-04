@@ -1,6 +1,6 @@
 # Outgrid
 
-> Ready-made, semantic CSS Grid page layouts with zero JavaScript—2.5 KB gzipped.
+> Ready-made, semantic CSS Grid page layouts with zero JavaScript—2.6 KB gzipped (`1 KB = 1000 bytes`).
 
 Started in 2020 as an indie Sass grid experiment and modernized into a clean CSS Grid contract, Outgrid gives dashboards, checkouts, docs, galleries, and editorial pages named regions (`main`, `sidebar`, `purchase`) instead of brittle column math.
 
@@ -23,10 +23,10 @@ Or drop the lean core stylesheet directly into `<head>` (the GitHub Pages `<link
 <link rel="stylesheet" href="https://simondebbarma.github.io/outgrid/css/outgrid-core.min.css" />
 ```
 
-| Bundle | Includes | Raw | Gzipped |
+| Bundle | Includes | Raw (`1 KB = 1000 bytes`) | Gzipped (`gzip -9`) |
 | --- | --- | --- | --- |
-| [`css/outgrid-core.min.css`](css/outgrid-core.min.css) | 50 layouts, 5 primitives, opt-in container queries, grid/area helpers (no reset) | `16.3 KB` | **`2.5 KB`** |
-| [`css/outgrid.css`](css/outgrid.css) (`outgrid.min.css`) | Core + preserved 2020 Archive utilities & reset (time capsule) | `49.3 KB` (`38.9 KB` min) | **`8.6 KB`** (`7.9 KB` min) |
+| [`css/outgrid-core.min.css`](css/outgrid-core.min.css) ([`outgrid-core.css`](css/outgrid-core.css)) | 50 layouts, 5 primitives, opt-in container queries, grid/area helpers (no reset) | `17.4 KB` (`19.3 KB` unmin) | **`2.6 KB`** (`2.7 KB` unmin) |
+| [`css/outgrid.css`](css/outgrid.css) ([`outgrid.min.css`](css/outgrid.min.css)) | Core + preserved 2020 Archive utilities & reset (time capsule) | `51.4 KB` (`40.5 KB` min) | **`8.9 KB`** (`8.2 KB` min) |
 
 ## Before / after checkout example
 
