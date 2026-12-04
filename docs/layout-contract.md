@@ -49,7 +49,7 @@ A recipe always combines:
 
 ## Source order and accessibility
 
-Keep DOM order aligned with visual reading and focus order (`<header>` → `<nav>` → `<main>`) and provide a visually hidden "Skip to content" link—matching the Outgrid documentation site itself.
+Keep DOM order aligned with visual reading and focus order (`<header>` → `<nav>` → `<main>`) and provide a visually hidden "Skip to content" link—matching the Outgrid documentation site itself. Outgrid does not ship a skip-link utility, so authors supply their own visually hidden styling.
 
 While CSS Grid `grid-template-areas` *can* reposition regions visually across breakpoints, avoid reordering interactive navigation, buttons, or form controls out of visual sequence so sighted keyboard focus stays predictable (WCAG 2.4.3). Mobile layouts stack regions cleanly in source order, and Outgrid never injects ARIA roles or hides meaningful content.
 
@@ -73,7 +73,7 @@ For these four recipes, keyboard focus order differs from visual reading order a
 The default contract is:
 
 - Below 768px: one column or a one-dimensional auto-fit grid
-- At 768px: the recipe's first named multi-track template
+- At 768px: the recipe's first named template
 - At 1200px: wider columns and, where useful, an expanded three-track or asymmetric template
 
 Use `--og-columns-md` and `--og-columns-lg` to replace recipe tracks. `--og-columns-lg` falls back to `--og-columns-md` and then `--og-columns`, so a medium-breakpoint column override stays active at wide viewports unless overridden at 1200px. When overriding `--og-columns-md` on a recipe whose 1200px template changes column count (`holy-grail`, `master-detail`, `feed`, `bento`, `pricing`, `analytics`, `inbox`, `ide`), also supply `--og-columns-lg` or `--og-template-lg` so track counts stay aligned. Use `--og-template-md`, `--og-template-lg`, `--og-rows-md`, or `--og-rows-lg` only when the project intentionally replaces the documented template or row tracks.
@@ -115,6 +115,8 @@ Outgrid intentionally reuses a bounded vocabulary:
 - `overlay`: optional scene caption or control surface
 
 Regions are grid hooks, not ARIA roles. Authors remain responsible for `<main>`, `<nav>`, `<aside>`, headings, labels, and interactive behavior.
+
+Region names are positional hooks defined per recipe, and the same name can play different roles in different recipes (for example, `toolbar` is a left column in `shell` and `calendar`, a row in `analytics`, and the right column or bottom row in `master-detail`). `left` and `right` follow the writing direction: in RTL documents the first column renders on the right.
 
 ## Nesting
 
