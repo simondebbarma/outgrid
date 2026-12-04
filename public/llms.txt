@@ -55,9 +55,9 @@ Use these 12 layouts by default; see [layouts.json](layouts.json) for all 50 rec
 
 ```html
 <section class="og-layout og-layout--checkout">
-  <form class="og-area og-area--main">Shipping &amp; payment</form>
+  <form id="checkout-form" class="og-area og-area--main">Shipping &amp; payment</form>
   <aside class="og-area og-area--sidebar">Order summary</aside>
-  <div class="og-area og-area--purchase"><button type="submit">Place order</button></div>
+  <div class="og-area og-area--purchase"><button type="submit" form="checkout-form">Place order</button></div>
 </section>
 ```
 
