@@ -8,6 +8,7 @@ Started in 2020 as an indie Sass grid experiment and modernized into a clean CSS
 - **How it works (contract & custom properties):** [simondebbarma.github.io/outgrid/how-it-works/](https://simondebbarma.github.io/outgrid/how-it-works/)
 - **Guides & real-world patterns:** [simondebbarma.github.io/outgrid/guides/](https://simondebbarma.github.io/outgrid/guides/)
 - **2020 Archive (time capsule utilities):** [simondebbarma.github.io/outgrid/archive/](https://simondebbarma.github.io/outgrid/archive/)
+- **LLM & coding-agent reference:** [`llms.txt`](llms.txt) · [`layouts.json`](layouts.json) · [`AGENTS.md`](AGENTS.md)
 
 ## Quick start
 
@@ -86,15 +87,38 @@ For full customization rules, see [How Outgrid layouts work](docs/layout-contrac
 
 > **1200px override caveat:** `--og-columns-lg` falls back to `--og-columns-md`, so when overriding `--og-columns-md` on recipes whose 1200px template changes column count (`holy-grail`, `master-detail`, `feed`, `bento`, `pricing`, `analytics`, `inbox`, `ide`), also supply `--og-columns-lg` or `--og-template-lg` (see [Responsive behavior](docs/layout-contract.md#responsive-behavior)).
 
+## Using Outgrid with LLMs & coding agents
+
+LLMs know raw CSS Grid and Tailwind well, but will invent `.og-area--*` region names unless given Outgrid's bounded vocabulary and a validator check.
+
+1. **Load the compact prompt context:** give your model [`llms.txt`](llms.txt) ([hosted copy](https://simondebbarma.github.io/outgrid/llms.txt)) or [`AGENTS.md`](AGENTS.md). It lists a **curated 12-layout core**, the **14 valid `.og-area--*` regions**, the `--og-*` variables, and 4 canonical examples.
+2. **Look up all 50 recipes in [`layouts.json`](layouts.json)** ([hosted copy](https://simondebbarma.github.io/outgrid/layouts.json))—generated from `css/outgrid-core.css` and `docs/layout-contract.md` so names, valid regions, and usage notes cannot drift.
+3. **Follow the 4 generation rules:**
+   - Put `.og-layout` and **exactly one** `.og-layout--<recipe>` on each layout container.
+   - Keep `.og-area` / `.og-area--<region>` as **direct children** of `.og-layout` (never wrap regions in extra `<div>`s).
+   - Never invent `.og-area--*` names (`left`, `right`, `main`, `content`, `media`, `details`, `purchase`, `header`, `sidebar`, `footer`, `navigation`, `toolbar`, `status`, `overlay` only). Auto-fit recipes (`cards`, `gallery`, `mosaic`, `stack`) take plain `.og-area` children.
+   - Always pass a named `.og-area--<region>` on children of template recipes.
+4. **Validate generated HTML mechanically** against `layouts.json` before accepting output:
+
+```sh
+npx outgrid-validate page.html
+# or pipe generated markup via stdin:
+cat snippet.html | npx outgrid-validate --stdin
+```
+
+In Node scripts or agent loops, you can also import `validateHtml(html)` from [`scripts/validate-html.mjs`](scripts/validate-html.mjs).
+
 ## Local development
 
 Requires Node.js `>=22.23.4`.
 
 ```sh
 npm install
-npm run build:css   # Compile core & full CSS bundles into css/ and public/css/
-npm run dev         # Start Astro showcase locally
-npm test            # astro check + astro build + contract tests
+npm run build:css       # Compile core & full CSS bundles into css/ and public/css/
+npm run build:manifest  # Regenerate layouts.json, public/layouts.json, and public/llms.txt
+npm run validate:html -- <file.html>  # Check HTML against layouts.json
+npm run dev             # Start Astro showcase locally
+npm test                # astro check + astro build + contract tests
 ```
 
 ## License
