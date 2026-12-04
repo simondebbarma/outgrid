@@ -26,6 +26,7 @@
     "build": "astro check && astro build",
     "test": "npm run build && node --test tests/*.test.mjs",
     "test:contract": "node --test tests/layout-contract.test.mjs",
+    "test:layout": "node --test tests/layout-order.browser.mjs",
     "preview": "astro preview",
     "build:css": "sass sass/main.scss:css/outgrid.css sass/core.scss:css/outgrid-core.css --style=expanded --no-source-map && sass sass/main.scss:css/outgrid.min.css sass/core.scss:css/outgrid-core.min.css --style=compressed --no-source-map && node -e \"import('node:fs').then(fs=>{fs.mkdirSync('public/css',{recursive:true});for(const f of ['outgrid.css','outgrid.min.css','outgrid-core.css','outgrid-core.min.css'])fs.copyFileSync('css/'+f,'public/css/'+f);})\""
   },
@@ -45,6 +46,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "astro": "^7.4.14",
+    "playwright": "^1.65.2",
     "sass": "^1.108.2",
     "typescript": "^6.0.3"
   }

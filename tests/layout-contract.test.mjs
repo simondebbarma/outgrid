@@ -3,6 +3,14 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 import * as sass from 'sass';
+import {
+  countCssTracks,
+  getEffectiveTier,
+  parseAreaClasses,
+  parseRecipes,
+  parseTemplateRows,
+  parseTopLevelRules,
+} from './helpers/core-css.mjs';
 
 const root = new URL('../', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const css = readFileSync(join(root, 'css/outgrid.css'), 'utf8');
@@ -10,6 +18,9 @@ const coreCss = readFileSync(join(root, 'css/outgrid-core.css'), 'utf8');
 const coreMinCss = readFileSync(join(root, 'css/outgrid-core.min.css'), 'utf8');
 const fullMinCss = readFileSync(join(root, 'css/outgrid.min.css'), 'utf8');
 const engineScss = readFileSync(join(root, 'sass/core/_engine.scss'), 'utf8');
+const contractMd = readFileSync(join(root, 'docs/layout-contract.md'), 'utf8');
+const readmeMd = readFileSync(join(root, 'README.md'), 'utf8');
+const howItWorksAstro = readFileSync(join(root, 'src/pages/how-it-works.astro'), 'utf8');
 const previewCss = readFileSync(join(root, 'src/styles/preview-breakpoints.css'), 'utf8');
 const globalCss = readFileSync(join(root, 'src/styles/global.css'), 'utf8');
 
@@ -385,6 +396,148 @@ test('primary navigation avoids contract jargon', () => {
   assert.match(nav, />Install</);
   assert.match(nav, />How it works</);
   assert.doesNotMatch(nav, />Contract</);
+});
+
+test('has no duplicate standalone public selectors in compiled core CSS', () => {
+  const topLevelRules = parseTopLevelRules(coreCss);
+  const counts = new Map();
+
+  for (const rule of topLevelRules) {
+    for (const sel of rule.selectors) {
+      if (/^\.(og-(?:layout|area|grid|ratio)--[a-z0-9-]+)$/.test(sel)) {
+        counts.set(sel, (counts.get(sel) ?? 0) + 1);
+      }
+    }
+  }
+
+  const duplicates = [...counts.entries()].filter(([, count]) => count > 1);
+  assert.deepEqual(duplicates, [], `Duplicate public selectors found: ${JSON.stringify(duplicates)}`);
+});
+
+test('covers every template region name with a matching .og-area--* class', () => {
+  const topLevelRules = parseTopLevelRules(coreCss);
+  const areaClasses = parseAreaClasses(topLevelRules);
+  const parsedRecipes = parseRecipes(topLevelRules);
+
+  for (const recipe of parsedRecipes) {
+    for (const tpl of [recipe.tpl, recipe.tplMd, recipe.tplLg]) {
+      if (!tpl) continue;
+      for (const row of parseTemplateRows(tpl)) {
+        for (const cell of row) {
+          if (cell === '.') continue;
+          assert.equal(
+            areaClasses.get(cell),
+            cell,
+            `Recipe ${recipe.name} uses region "${cell}", missing matching .og-area--${cell}`,
+          );
+        }
+      }
+    }
+  }
+});
+
+test('matches track counts in --_og-cols* to template column counts at every tier', () => {
+  const topLevelRules = parseTopLevelRules(coreCss);
+  const parsedRecipes = parseRecipes(topLevelRules);
+  const templateRecipes = parsedRecipes.filter((r) => Boolean(r.tpl));
+  const autoRecipes = parsedRecipes.filter((r) => !r.tpl).map((r) => r.name).sort();
+
+  assert.equal(parsedRecipes.length, 50);
+  assert.equal(templateRecipes.length, 46);
+  assert.deepEqual(autoRecipes, ['cards', 'gallery', 'mosaic', 'stack']);
+
+  for (const recipe of templateRecipes) {
+    for (const tier of ['base', 'md', 'lg']) {
+      const { cols, tpl } = getEffectiveTier(recipe, tier);
+      const rows = parseTemplateRows(tpl);
+      assert.ok(rows.length > 0, `${recipe.name} (${tier}) should have template rows`);
+      const widths = rows.map((row) => row.length);
+      const maxCols = Math.max(...widths);
+      assert.ok(
+        widths.every((w) => w === maxCols),
+        `${recipe.name} (${tier}) has ragged template rows: ${JSON.stringify(widths)}`,
+      );
+      assert.equal(
+        countCssTracks(cols),
+        maxCols,
+        `${recipe.name} (${tier}) track count (${countCssTracks(cols)} from "${cols}") !== template columns (${maxCols})`,
+      );
+    }
+  }
+});
+
+test('keeps documented recipe lists in sync with compiled core CSS', () => {
+  const topLevelRules = parseTopLevelRules(coreCss);
+  const parsedRecipes = parseRecipes(topLevelRules);
+  const cssRecipeNames = parsedRecipes.map((r) => r.name).sort();
+
+  const getColCount = (tpl) => Math.max(...parseTemplateRows(tpl).map((r) => r.length));
+  const cssChangedColsAtLg = parsedRecipes
+    .filter((r) => r.tpl)
+    .filter((r) => {
+      const mdCols = getColCount(getEffectiveTier(r, 'md').tpl);
+      const lgCols = getColCount(getEffectiveTier(r, 'lg').tpl);
+      return mdCols !== lgCols;
+    })
+    .map((r) => r.name)
+    .sort();
+
+  const extractList = (source, regex) => {
+    const match = source.match(regex);
+    assert.ok(match, `Could not find list matching ${regex}`);
+    return match[1]
+      .replace(/<\/?code>/g, '')
+      .replace(/`/g, '')
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .sort();
+  };
+
+  assert.deepEqual(
+    extractList(contractMd, /changes column count \(([^)]+)\)/),
+    cssChangedColsAtLg,
+    'docs/layout-contract.md 1200px column-count-change list drifted',
+  );
+  assert.deepEqual(
+    extractList(readmeMd, /changes column count \(([^)]+)\)/),
+    cssChangedColsAtLg,
+    'README.md 1200px column-count-change list drifted',
+  );
+  assert.deepEqual(
+    extractList(howItWorksAstro, /changes column count \(([^)]+)\)/),
+    cssChangedColsAtLg,
+    'src/pages/how-it-works.astro 1200px column-count-change list drifted',
+  );
+
+  const cssTplLgRecipes = parsedRecipes
+    .filter((r) => r.tplLg !== null)
+    .map((r) => r.name)
+    .sort();
+
+  assert.deepEqual(
+    extractList(contractMd, /Wide-breakpoint named areas \(([^)]+)\)/),
+    cssTplLgRecipes,
+    'docs/layout-contract.md --og-template-lg list drifted',
+  );
+  assert.deepEqual(
+    extractList(howItWorksAstro, /Wide named areas \(([^)]+)\)/),
+    cssTplLgRecipes,
+    'src/pages/how-it-works.astro --og-template-lg list drifted',
+  );
+
+  const categoryMatches = [
+    ...contractMd.matchAll(/^- \*\*[^*]+\((\d+)\):\*\* (.+)$/gm),
+  ];
+  assert.equal(categoryMatches.length, 6, 'Expected 6 recipe categories in docs/layout-contract.md');
+  const documentedCategoryRecipes = [];
+  for (const [, countStr, listText] of categoryMatches) {
+    const names = [...listText.matchAll(/(?:\.og-layout)?--([a-z0-9-]+)/g)].map((m) => m[1]);
+    assert.equal(names.length, Number(countStr), `Category count mismatch in "${listText}"`);
+    documentedCategoryRecipes.push(...names);
+  }
+  assert.equal(documentedCategoryRecipes.length, 50);
+  assert.deepEqual(documentedCategoryRecipes.sort(), cssRecipeNames);
 });
 
 test('exposes contract measurements for regressions', () => {

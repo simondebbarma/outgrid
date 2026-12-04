@@ -1,0 +1,6 @@
+{
+  "blog": ["md", "lg"],
+  "upsell": ["md", "lg"],
+  "pricing": ["md"],
+  "inbox": ["lg"]
+}
