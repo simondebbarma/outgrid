@@ -136,6 +136,44 @@ after(async () => {
   if (browser) await browser.close();
 });
 
+test('layer overrides, contents wrappers, and subgrid helpers work in the browser', async () => {
+  const page = await browser.newPage({ viewport: { width: 900, height: 900 } });
+  try {
+    await page.setContent(`<style>${coreCss}
+      .override { gap: 37px; }
+      .parent { display: grid; grid-template: repeat(3, 40px) / repeat(2, 80px); }
+    </style>
+    <div class="og-layout og-layout--split override">
+      <div class="og-contents"><div class="og-area og-area--left" id="left">Left</div></div>
+      <div class="og-area og-area--right" id="right">Right</div>
+    </div>
+    <div class="parent"><div class="og-subgrid-rows" id="rows"></div></div>
+    <div class="parent"><div class="og-subgrid-cols" id="cols" style="--og-subgrid-span: 2"></div></div>`);
+    const result = await page.evaluate(() => {
+      const style = (selector) => getComputedStyle(document.querySelector(selector));
+      return {
+        gap: style('.override').gap,
+        wrapper: style('.og-contents').display,
+        left: document.querySelector('#left').getBoundingClientRect().left,
+        right: document.querySelector('#right').getBoundingClientRect().left,
+        rows: style('#rows').gridTemplateRows,
+        rowSpan: style('#rows').gridRowStart,
+        cols: style('#cols').gridTemplateColumns,
+        colSpan: style('#cols').gridColumnStart,
+      };
+    });
+    assert.equal(result.gap, '37px');
+    assert.equal(result.wrapper, 'contents');
+    assert.ok(result.left < result.right);
+    assert.match(result.rows, /^subgrid/);
+    assert.equal(result.rowSpan, 'span 3');
+    assert.match(result.cols, /^subgrid/);
+    assert.equal(result.colSpan, 'span 2');
+  } finally {
+    await page.close();
+  }
+});
+
 test('rendered visual order matches DOM order across viewport breakpoints (except documented allowlist)', async () => {
   const page = await browser.newPage();
   try {

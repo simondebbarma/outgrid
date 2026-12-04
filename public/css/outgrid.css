@@ -214,11 +214,25 @@ a {
   place-items: center;
 }
 
+.og-contents {
+  display: contents;
+}
+
 @supports (grid-template-columns: subgrid) {
   .og-subgrid {
     display: grid;
     grid-template-columns: subgrid;
     grid-template-rows: subgrid;
+  }
+  .og-subgrid-rows {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span var(--og-subgrid-span, 3);
+  }
+  .og-subgrid-cols {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: span var(--og-subgrid-span, 2);
   }
 }
 .og-area {

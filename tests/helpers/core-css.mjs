@@ -66,7 +66,7 @@ export function parseDeclarations(blockBody) {
 }
 
 /**
- * Extracts top-level style rules (excluding nested rules inside `@media`, `@supports`, `@container`, `@property`).
+ * Extracts top-level style rules, including those in cascade layers (but not conditional rules).
  */
 export function parseTopLevelRules(cssText) {
   const cleaned = stripCssComments(cssText);
@@ -126,7 +126,9 @@ export function parseTopLevelRules(cssText) {
     const endIdx = readUntilMatchingBrace(braceIdx + 1);
     const body = cleaned.slice(braceIdx + 1, endIdx - 1).trim();
 
-    if (!prelude.startsWith('@')) {
+    if (/^@layer(?:\s+[\w.-]+)?$/.test(prelude)) {
+      rules.push(...parseTopLevelRules(body));
+    } else if (!prelude.startsWith('@')) {
       const selectors = splitTopLevel(prelude, ',').filter(Boolean);
       const { entries, map } = parseDeclarations(body);
       rules.push({ selectors, declarations: map, entries });

@@ -156,6 +156,9 @@ test('exports the bounded region vocabulary, subgrid, alignment helpers, and 5 p
 
   for (const helper of [
     '.og-subgrid',
+    '.og-subgrid-rows',
+    '.og-subgrid-cols',
+    '.og-contents',
     '.og-frame',
     '.og-sticky',
     '.og-scroll',
@@ -187,6 +190,14 @@ test('exports the bounded region vocabulary, subgrid, alignment helpers, and 5 p
   ]) {
     assert.ok(coreCss.includes(helper), `core CSS should export ${helper}`);
   }
+});
+
+test('core rules live in the outgrid layer and expose the new helpers', () => {
+  assert.match(coreCss, /^\s*@layer outgrid\s*\{/);
+  assert.equal(parseRecipes(parseTopLevelRules(coreCss)).length, 50);
+  assert.match(coreCss, /\.og-contents\s*\{\s*display:\s*contents;/);
+  assert.match(coreCss, /\.og-subgrid-rows\s*\{[^}]*grid-template-rows:\s*subgrid;[^}]*grid-row:\s*span var\(--og-subgrid-span,\s*3\)/);
+  assert.match(coreCss, /\.og-subgrid-cols\s*\{[^}]*grid-template-columns:\s*subgrid;[^}]*grid-column:\s*span var\(--og-subgrid-span,\s*2\)/);
 });
 
 test('removes legacy 12-column, legacy blog, and motion classes from Sass and CSS', () => {
