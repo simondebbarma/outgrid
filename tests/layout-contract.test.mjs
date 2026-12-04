@@ -343,6 +343,13 @@ test('entire showcase site uses Outgrid layouts and grids without custom grid/fl
   const homepage = readFileSync(join(root, 'dist/index.html'), 'utf8');
   assert.match(homepage, /When to reach for Outgrid\./);
   assert.match(homepage, /href="\/outgrid\/guides\/"/);
+  for (const id of ['preview-width', 'preview-gap', 'preview-columns']) {
+    assert.match(homepage, new RegExp(`<label for="${id}"`));
+    assert.match(homepage, new RegExp(`<input id="${id}" type="range"`));
+  }
+  assert.match(homepage, /data-preview-container/);
+  assert.match(homepage, /pinned commit snapshot/);
+  assert.match(homepage, /not output from an available command/);
 });
 
 test('documents every stable recipe in the showcase', () => {

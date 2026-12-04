@@ -148,7 +148,8 @@ test('layer overrides, contents wrappers, and subgrid helpers work in the browse
       <div class="og-area og-area--right" id="right">Right</div>
     </div>
     <div class="parent"><div class="og-subgrid-rows" id="rows"></div></div>
-    <div class="parent"><div class="og-subgrid-cols" id="cols" style="--og-subgrid-span: 2"></div></div>`);
+    <div class="parent"><div class="og-subgrid-cols" id="cols" style="--og-subgrid-span: 2"></div></div>
+    <div class="og-layout" style="--og-gap: 3rem"><div class="og-layout" id="nested"></div></div>`);
     const result = await page.evaluate(() => {
       const style = (selector) => getComputedStyle(document.querySelector(selector));
       return {
@@ -160,6 +161,7 @@ test('layer overrides, contents wrappers, and subgrid helpers work in the browse
         rowSpan: style('#rows').gridRowStart,
         cols: style('#cols').gridTemplateColumns,
         colSpan: style('#cols').gridColumnStart,
+        nestedGap: style('#nested').gap,
       };
     });
     assert.equal(result.gap, '37px');
@@ -169,6 +171,7 @@ test('layer overrides, contents wrappers, and subgrid helpers work in the browse
     assert.equal(result.rowSpan, 'span 3');
     assert.match(result.cols, /^subgrid/);
     assert.equal(result.colSpan, 'span 2');
+    assert.equal(result.nestedGap, '16px');
   } finally {
     await page.close();
   }

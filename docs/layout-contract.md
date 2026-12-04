@@ -8,7 +8,7 @@ Outgrid's primary API is a small set of semantic layout contracts. A contract de
 
 The following are supported public APIs:
 
-- `.og-layout`, `.og-container` (opt-in `container-type: inline-size`; also aliased as `.og-layout--container`), `.og-grid`, and `.og-subgrid` (inside `@supports (grid-template-columns: subgrid)`)
+- `.og-layout`, `.og-container` (opt-in `container-type: inline-size`; also aliased as `.og-layout--container`), `.og-grid`, `.og-contents`, and `.og-subgrid`, `.og-subgrid-rows`, `.og-subgrid-cols` (inside `@supports (grid-template-columns: subgrid)`)
 - **5 structural primitives:** `.og-frame`, `.og-sticky`, `.og-scroll`, `.og-ratio` (`--16x9`, `--4x3`, `--1x1`), `.og-cluster`
 - **Editorial & Content (9):** `.og-layout--blog`, `--split`, `--comparison`, `--feed`, `--changelog`, `--magazine`, `--newsletter`, `--glossary`, `--case-study`
 - **Commerce & Conversion (8):** `.og-layout--product`, `--checkout`, `--pricing`, `--catalog`, `--cart`, `--order-status`, `--upsell`, `--storefront`
@@ -33,6 +33,8 @@ A recipe always combines:
 2. Direct children with `.og-area` and a region class understood by that recipe.
 3. Optional `--og-*` custom properties on a project-specific class.
 
+Core rules live in `@layer outgrid`, so normal unlayered project CSS takes precedence regardless of specificity or source order. The legacy full bundle remains unlayered. Normal declarations in other layers follow the project's layer order; `!important` reverses layer precedence.
+
 ```html
 <main class="og-layout og-layout--docs documentation">
   <nav class="og-area og-area--navigation">Sections</nav>
@@ -46,6 +48,19 @@ A recipe always combines:
   }
 </style>
 ```
+
+For framework-inserted wrappers, an ordinary non-semantic wrapper may use `.og-contents` so its children become grid items:
+
+```html
+<section class="og-layout og-layout--split">
+  <div class="og-contents"><article class="og-area og-area--left">Left</article></div>
+  <aside class="og-area og-area--right">Right</aside>
+</section>
+```
+
+`display: contents` removes the wrapper's box, not the element. Older browsers and screen-reader combinations can lose accessibility semantics; avoid it on landmarks or interactive elements such as `<nav>`, `<button>`, or `<table>`, and test with your supported assistive technology. Without support, use direct children instead.
+
+Use `.og-subgrid-rows` or `.og-subgrid-cols` on a grid item to inherit its parent's row or column tracks, respectively. They span three rows or two columns by default; set `--og-subgrid-span` on the item to change the span. These helpers apply only where subgrid is supported; provide a suitable fallback for older browsers. The existing `.og-subgrid` still inherits both axes.
 
 ## Source order and accessibility
 
@@ -78,7 +93,7 @@ The default contract is:
 
 Use `--og-columns-md` and `--og-columns-lg` to replace recipe tracks. `--og-columns-lg` falls back to `--og-columns-md` and then `--og-columns`, so a medium-breakpoint column override stays active at wide viewports unless overridden at 1200px. When overriding `--og-columns-md` on a recipe whose 1200px template changes column count (`holy-grail`, `master-detail`, `feed`, `bento`, `pricing`, `analytics`, `inbox`, `ide`), also supply `--og-columns-lg` or `--og-template-lg` so track counts stay aligned. Use `--og-template-md`, `--og-template-lg`, `--og-rows-md`, or `--og-rows-lg` only when the project intentionally replaces the documented template or row tracks.
 
-To make nested cards, sidebars, or embedded widgets respond to their parent container width instead of the viewport, wrap them in `.og-container` (also aliased as `.og-layout--container`, running `@container og-layout` at `32rem` / `512px` and `48rem` / `768px`). Existing viewport `@media` rules (`768px` and `1200px`) remain the untouched default.
+For a container-based breakpoint model, wrap any layout in `.og-container` (also aliased as `.og-layout--container`). Recipes then respond to available container width at `32rem` and `48rem` (512px and 768px at a 16px root font size), useful for page shells as well as cards and sidebars. Viewport `@media` rules remain the default and the fallback where container queries are unsupported. The thresholds are fixed in the compiled CSS.
 
 ## Custom-property boundary
 
@@ -100,6 +115,7 @@ All public `--og-*` properties below are registered with `@property` (`inherits:
 | `--og-min-track` | Minimum gallery, card, or auto-grid track | `12rem`, `15rem`, `16rem`, or `17rem` |
 | `--og-sticky-top` | Top offset for `.og-sticky` | `1rem` |
 | `--og-ratio` | Custom aspect ratio for `.og-ratio` | `16 / 9` |
+| `--og-subgrid-span` | Rows or columns spanned by the axis subgrid helper (inherits normally) | `3` rows / `2` columns |
 
 Project code should set custom properties on a local class. Avoid recreating a recipe with repeated `grid-template-*` overrides when the public custom properties express the change.
 
