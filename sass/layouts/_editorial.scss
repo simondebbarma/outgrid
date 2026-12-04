@@ -26,7 +26,7 @@
 
 @include og-recipe(
   feed,
-  $tpl: "header" "main" "navigation" "sidebar",
+  $tpl: "header" "navigation" "main" "sidebar",
   $tpl-md: "header header" "navigation main" "navigation sidebar",
   $cols-md: minmax(11rem, 1fr) minmax(0, 3fr),
   $tpl-lg: "header header header" "navigation main sidebar",

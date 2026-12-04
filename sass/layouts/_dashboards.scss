@@ -44,7 +44,7 @@
 
 @include og-recipe(
   calendar,
-  $tpl: "header" "toolbar" "sidebar" "main",
+  $tpl: "header" "sidebar" "toolbar" "main",
   $tpl-md: "header header" "sidebar toolbar" "sidebar main",
   $cols-md: minmax(14rem, 16rem) minmax(0, 1fr),
   $cols-lg: minmax(15rem, 18rem) minmax(0, 1fr)

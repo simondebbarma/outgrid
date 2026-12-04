@@ -1,13 +1,20 @@
 {
-  "name": "outgrid",
+  "name": "@simondebbarma/outgrid",
   "version": "0.1.0",
+  "publishConfig": {
+    "access": "public"
+  },
   "description": "Responsive CSS Grid page layouts with semantic sections",
   "type": "module",
-  "style": "css/outgrid-core.css",
+  "main": "css/outgrid-core.min.css",
+  "style": "css/outgrid-core.min.css",
   "exports": {
-    ".": "./css/outgrid-core.css",
+    ".": "./css/outgrid-core.min.css",
+    "./core": "./css/outgrid-core.css",
     "./core.css": "./css/outgrid-core.css",
     "./core.min.css": "./css/outgrid-core.min.css",
+    "./archive": "./css/outgrid.css",
+    "./archive.min.css": "./css/outgrid.min.css",
     "./full.css": "./css/outgrid.css",
     "./full.min.css": "./css/outgrid.min.css",
     "./sass/core": "./sass/core.scss",
@@ -16,7 +23,7 @@
   "files": [
     "css/",
     "sass/",
-    "docs/",
+    "docs/layout-contract.md",
     "README.md",
     "LICENSE"
   ],
@@ -26,6 +33,7 @@
     "build": "astro check && astro build",
     "test": "npm run build && node --test tests/*.test.mjs",
     "test:contract": "node --test tests/layout-contract.test.mjs",
+    "test:layout": "node --test tests/layout-order.browser.mjs",
     "preview": "astro preview",
     "build:css": "sass sass/main.scss:css/outgrid.css sass/core.scss:css/outgrid-core.css --style=expanded --no-source-map && sass sass/main.scss:css/outgrid.min.css sass/core.scss:css/outgrid-core.min.css --style=compressed --no-source-map && node -e \"import('node:fs').then(fs=>{fs.mkdirSync('public/css',{recursive:true});for(const f of ['outgrid.css','outgrid.min.css','outgrid-core.css','outgrid-core.min.css'])fs.copyFileSync('css/'+f,'public/css/'+f);})\""
   },
@@ -35,6 +43,16 @@
   },
   "author": "Santiago, Simon",
   "license": "MIT",
+  "keywords": [
+    "css",
+    "css-grid",
+    "layout",
+    "grid",
+    "sass",
+    "scss",
+    "responsive",
+    "zero-js"
+  ],
   "bugs": {
     "url": "https://github.com/simondebbarma/outgrid/issues"
   },
@@ -45,6 +63,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "astro": "^7.4.14",
+    "playwright": "^1.65.2",
     "sass": "^1.108.2",
     "typescript": "^6.0.3"
   }

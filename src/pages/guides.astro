@@ -11,6 +11,7 @@ const zeroBuildTemplate = `<!doctype html>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Admin Console</title>
+  <!-- Prototype-only GitHub Pages link; install @simondebbarma/outgrid or host CSS locally for production -->
   <link rel="stylesheet" href="${coreUrl}" />
   <style>
     body { margin: 0; font-family: system-ui, sans-serif; color: #11130f; background: #f5f4ee; }
@@ -84,7 +85,7 @@ const accessibleDomSnippet = `<!-- Align DOM & visual order (header -> nav -> ma
   <footer class="og-area og-area--footer">Footer</footer>
 </div>`;
 
-const archiveSnippet = `<!-- 2020 Archive (outgrid.css, 8.6 KB gzipped): preserved Meyer reset + unprefixed 2020 utilities -->
+const archiveSnippet = `<!-- 2020 Archive (outgrid.css, 8.9 KB gzipped; 1 KB = 1000 bytes): preserved Meyer reset + unprefixed 2020 utilities (prototype-only link) -->
 <link rel="stylesheet" href="https://simondebbarma.github.io/outgrid/css/outgrid.css" />
 
 <nav class="nav-3 p-2 background-white border">
@@ -125,13 +126,13 @@ const archiveSnippet = `<!-- 2020 Archive (outgrid.css, 8.6 KB gzipped): preserv
       <div class="guide-grid og-layout og-layout--band og-layout--items-start">
         <div class="og-area og-area--left">
           <p class="eyebrow">01 / Server-rendered &amp; zero-build apps</p>
-          <h2 id="guide-zero-build">One 2.5 KB link instead of a CSS build pipeline.</h2>
+          <h2 id="guide-zero-build">One 2.6 KB link instead of a CSS build pipeline.</h2>
           <p class="guide-copy">
             In Rails, Django, Laravel, Go templates with HTMX, or plain HTML tools, spinning up Node,
             PostCSS, and Tailwind just to arrange a header, sidebar, main pane, and footer adds real maintenance cost.
           </p>
           <p class="guide-copy">
-            Because <code>outgrid-core.min.css</code> is <code>2.5 KB</code> gzipped with zero JavaScript,
+            Because <code>outgrid-core.min.css</code> is <code>2.6 KB</code> gzipped (<code>1 KB = 1000 bytes</code>) with zero JavaScript,
             one stylesheet tag gives you fifty responsive templates immediately. Save the starter on the right as
             <code>index.html</code> and open it in a browser—no compiler required.
           </p>
@@ -229,16 +230,15 @@ const archiveSnippet = `<!-- 2020 Archive (outgrid.css, 8.6 KB gzipped): preserv
         <article class="pattern-card og-layout og-layout--split og-layout--items-start">
           <div class="og-area og-area--left">
             <p class="demo-label">Pattern C · Accessibility</p>
-            <h3>Match DOM order to visual focus order</h3>
+            <h3>Keep DOM order predictable across breakpoints</h3>
             <p class="guide-copy">
-              Keep your document structure aligned with left-to-right, top-to-bottom visual reading order
+              DOM order follows each recipe’s mobile order. Keep your document structure aligned with left-to-right, top-to-bottom visual reading order
               (<code>&lt;header&gt;</code> → <code>&lt;nav&gt;</code> → <code>&lt;main&gt;</code>) using layouts such as
               <code>.og-layout--dashboard</code>, <code>.og-layout--settings</code>, or <code>.og-layout--docs</code>, paired
               with a visually hidden <strong>Skip to content</strong> link—matching what this Outgrid site itself uses.
             </p>
             <p class="guide-copy">
-              While CSS Grid <em>can</em> visually reorder regions via <code>grid-template-areas</code>, avoid placing
-              interactive navigation or forms out of visual order so sighted keyboard focus stays predictable (WCAG 2.4.3).
+              Four recipes (<code>blog</code>, <code>upsell</code>, <code>pricing</code> at <code>md</code>, and <code>inbox</code> at <code>lg</code>) intentionally reorder visually at wider breakpoints (see <a class="underline" href={`${base}how-it-works/#order-title`}>source order rules</a>). Avoid placing interactive navigation or forms out of visual order so sighted keyboard focus stays predictable (WCAG 2.4.3).
             </p>
           </div>
           <div class="og-area og-area--right min-w-0">
@@ -263,21 +263,21 @@ const archiveSnippet = `<!-- 2020 Archive (outgrid.css, 8.6 KB gzipped): preserv
         <article class="bundle-card bundle-card--core og-area og-area--left d-flex flex-col jcsb">
           <div>
             <p class="demo-label">Modern core · Active recommendation</p>
-            <h3><code>outgrid-core.min.css</code> · 2.5 KB gzip</h3>
+            <h3><code>outgrid-core.min.css</code> · 2.6 KB gzip</h3>
             <p class="guide-copy">
               Ships the 50 recipes, 5 structural primitives, 14 named regions, <code>.og-grid</code> helpers, <code>.og-subgrid</code>, and
               <code>.og-container</code>. Zero reset, zero unprefixed classes—built for long-lived production codebases.
             </p>
           </div>
           <p class="guide-hint mt-2">
-            <a class="underline" href={`${base}#install`}>Copy the CDN &lt;link&gt; or download core →</a>
+            <a class="underline" href={`${base}#install`}>Copy the prototype &lt;link&gt; or download core →</a>
           </p>
         </article>
 
         <div class="og-area og-area--right min-w-0 og-layout og-layout--stack">
           <article class="bundle-card og-area">
             <p class="demo-label">2020 Archive · Time capsule</p>
-            <h3><code>outgrid.css</code> · 8.6 KB gzip</h3>
+            <h3><code>outgrid.css</code> · 8.9 KB gzip</h3>
             <p class="guide-copy">
               Preserves the original 2020 unprefixed utilities (<code>.nav-1..40</code>, <code>.btn</code>,
               <code>.d-flex</code>, <code>.p-*</code>, <code>.overlay-greydient</code>) and Meyer reset intact—kept as

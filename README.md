@@ -1,6 +1,6 @@
 # Outgrid
 
-> Ready-made, semantic CSS Grid page layouts with zero JavaScript—2.5 KB gzipped.
+> Ready-made, semantic CSS Grid page layouts with zero JavaScript—2.6 KB gzipped (`1 KB = 1000 bytes`).
 
 Started in 2020 as an indie Sass grid experiment and modernized into a clean CSS Grid contract, Outgrid gives dashboards, checkouts, docs, galleries, and editorial pages named regions (`main`, `sidebar`, `purchase`) instead of brittle column math.
 
@@ -11,16 +11,22 @@ Started in 2020 as an indie Sass grid experiment and modernized into a clean CSS
 
 ## Quick start
 
-Drop the lean core stylesheet directly into `<head>` for instant prototyping (zero reset, zero JS):
+Install from npm:
+
+```sh
+npm install @simondebbarma/outgrid
+```
+
+Or drop the lean core stylesheet directly into `<head>` (the GitHub Pages `<link>` below is for **prototype only**; zero reset, zero JS):
 
 ```html
 <link rel="stylesheet" href="https://simondebbarma.github.io/outgrid/css/outgrid-core.min.css" />
 ```
 
-| Bundle | Includes | Raw | Gzipped |
+| Bundle | Includes | Raw (`1 KB = 1000 bytes`) | Gzipped (`gzip -9`) |
 | --- | --- | --- | --- |
-| [`css/outgrid-core.min.css`](css/outgrid-core.min.css) | 50 layouts, 5 primitives, opt-in container queries, grid/area helpers (no reset) | `16.3 KB` | **`2.5 KB`** |
-| [`css/outgrid.css`](css/outgrid.css) (`outgrid.min.css`) | Core + preserved 2020 Archive utilities & reset (time capsule) | `49.3 KB` (`38.9 KB` min) | **`8.6 KB`** (`7.9 KB` min) |
+| [`css/outgrid-core.min.css`](css/outgrid-core.min.css) ([`outgrid-core.css`](css/outgrid-core.css)) | 50 layouts, 5 primitives, opt-in container queries, grid/area helpers (no reset) | `17.4 KB` (`19.3 KB` unmin) | **`2.6 KB`** (`2.7 KB` unmin) |
+| [`css/outgrid.css`](css/outgrid.css) ([`outgrid.min.css`](css/outgrid.min.css)) | Core + preserved 2020 Archive utilities & reset (time capsule) | `51.4 KB` (`40.5 KB` min) | **`8.9 KB`** (`8.2 KB` min) |
 
 ## Before / after checkout example
 
@@ -55,7 +61,7 @@ With Outgrid:
 
 Plus 5 zero-JS structural primitives in core: `.og-frame`, `.og-sticky`, `.og-scroll`, `.og-ratio` (`--16x9`, `--4x3`, `--1x1`), and `.og-cluster`.
 
-Every recipe stacks in source order below `768px`, enters its named template at `768px`, and refines wide tracks or three-column templates at `1200px`. Wrap nested widgets in `.og-container` (`container-type: inline-size`; also aliased as `.og-layout--container`) to switch breakpoints at `32rem` (`512px`) and `48rem` (`768px`) container widths instead of viewport widths.
+Every recipe stacks in its mobile source order below `768px`, enters its named template at `768px`, and refines wide tracks or three-column templates at `1200px`. DOM order follows the recipe's mobile order; four recipes (`blog`, `upsell`, `pricing`, `inbox`) reorder visually at wider breakpoints—see [Recipes that reorder visually](docs/layout-contract.md#recipes-that-reorder-visually). Wrap nested widgets in `.og-container` (`container-type: inline-size`; also aliased as `.og-layout--container`) to switch breakpoints at `32rem` (`512px`) and `48rem` (`768px`) container widths instead of viewport widths.
 
 For full customization rules, see [How Outgrid layouts work](docs/layout-contract.md).
 
@@ -65,7 +71,7 @@ For full customization rules, see [How Outgrid layouts work](docs/layout-contrac
 | --- | --- | --- |
 | `--og-columns` | Grid tracks | `1fr` |
 | `--og-columns-md` | Grid tracks from 768px | Recipe-specific |
-| `--og-columns-lg` | Grid tracks from 1200px | `--og-columns-md`, `--og-columns`, or recipe-specific |
+| `--og-columns-lg` | Grid tracks from 1200px (falls back to `--og-columns-md`; see note below) | `--og-columns-md`, `--og-columns`, or recipe-specific |
 | `--og-rows` | Grid rows | `auto` |
 | `--og-rows-md` | Grid rows from 768px | `--og-rows` or `auto` |
 | `--og-rows-lg` | Grid rows from 1200px | `--og-rows-md`, `--og-rows`, or `auto` |
@@ -73,10 +79,12 @@ For full customization rules, see [How Outgrid layouts work](docs/layout-contrac
 | `--og-template-md` | Named areas from 768px | Recipe-specific |
 | `--og-template-lg` | Named areas from 1200px | Recipe-specific |
 | `--og-gap` | Row and column gap | `1rem` |
-| `--og-auto-flow` | Item placement flow (`dense` on `gallery`/`mosaic`) | `row` |
+| `--og-auto-flow` | Item placement flow (`dense` on `mosaic`) | `row` |
 | `--og-min-track` | Auto-fit/auto-fill minimum | `12rem`, `15rem`, `16rem`, or `17rem` |
 | `--og-sticky-top` | Sticky top offset (`.og-sticky`) | `1rem` |
 | `--og-ratio` | Custom aspect ratio (`.og-ratio`) | `16 / 9` |
+
+> **1200px override caveat:** `--og-columns-lg` falls back to `--og-columns-md`, so when overriding `--og-columns-md` on recipes whose 1200px template changes column count (`holy-grail`, `master-detail`, `feed`, `bento`, `pricing`, `analytics`, `inbox`, `ide`), also supply `--og-columns-lg` or `--og-template-lg` (see [Responsive behavior](docs/layout-contract.md#responsive-behavior)).
 
 ## Local development
 

@@ -18,7 +18,7 @@ const tallCropSvg = `data:image/svg+xml;utf8,${encodeURIComponent(
 const utilityGroups = [
   [
     'Core Engine, Primitives, Grid & Areas (_engine.scss, _primitives.scss, _areas.scss)',
-    '.og-layout, .og-container (.og-layout--container alias), .og-frame, .og-sticky, .og-scroll, .og-ratio, .og-ratio--16x9, .og-ratio--4x3, .og-ratio--1x1, .og-cluster · .og-grid, .og-grid--auto-fit, .og-grid--auto-fill, .og-grid--dense, .og-grid--cols-2, .og-grid--cols-3, .og-grid--cols-4, .og-grid--fixed-2, .og-grid--fixed-3, .og-grid--fixed-4 · .og-layout--flush, .og-layout--tight, .og-layout--relaxed · .og-layout--items-start, .og-layout--items-center, .og-layout--items-end, .og-layout--center · .og-subgrid · .og-area, .og-area--start, .og-area--center, .og-area--end, .og-area--stretch, .og-area--justify-start, .og-area--justify-center, .og-area--justify-end, .og-area--span-2, .og-area--span-full, .og-area--row-span-2, .og-area--row-span-3, .og-area--content + all 14 named regions',
+    '.og-layout, .og-container (.og-layout--container alias), .og-frame, .og-sticky, .og-scroll, .og-ratio, .og-ratio--16x9, .og-ratio--4x3, .og-ratio--1x1, .og-cluster · .og-grid, .og-grid--auto-fit, .og-grid--auto-fill, .og-grid--dense, .og-grid--cols-2, .og-grid--cols-3, .og-grid--cols-4, .og-grid--fixed-2, .og-grid--fixed-3, .og-grid--fixed-4 · .og-layout--flush, .og-layout--tight, .og-layout--relaxed · .og-layout--items-start, .og-layout--items-center, .og-layout--items-end, .og-layout--place-center · .og-subgrid · .og-area, .og-area--start, .og-area--center, .og-area--end, .og-area--stretch, .og-area--justify-start, .og-area--justify-center, .og-area--justify-end, .og-area--span-2, .og-area--span-full, .og-area--row-span-2, .og-area--row-span-3, .og-area--content + all 14 named regions',
   ],
   [
     'Buttons, Borders & Overflow (_button.scss, _styling.scss)',
@@ -67,14 +67,14 @@ const utilityGroups = [
     </div>
     <div class="og-area og-area--right">
       <p class="page-intro__aside">
-        Outgrid's original 2020 unprefixed Sass toolkit (<code>outgrid.css</code>, 8.6 KB gzipped)—preserved intact to document how the project grew into today’s <code>.og-*</code> layout contract.
+        Outgrid's original 2020 unprefixed Sass toolkit (<code>outgrid.css</code>, 8.9 KB gzipped; <code>40.5 KB</code> raw / <code>8.2 KB</code> gzip minified, <code>1 KB = 1000 bytes</code>)—preserved intact to document how the project grew into today’s <code>.og-*</code> layout contract.
       </p>
       <div class="classic-callout" role="note">
         <strong>Preserved 2020 Time Capsule vs. Modern Core</strong>
         <p>
           These unprefixed 2020 utilities and Meyer reset are kept verbatim in <code>outgrid.css</code> for posterity.
           For active apps or integrating with Tailwind/Bootstrap without class collisions, use{' '}
-          <a href={`${base}#install`}><code>outgrid-core.min.css</code> (2.5 KB gzipped)</a>.
+          <a href={`${base}#install`}><code>outgrid-core.min.css</code> (2.6 KB gzipped)</a>.
         </p>
       </div>
     </div>
@@ -212,7 +212,7 @@ const utilityGroups = [
       id="grid"
       eyebrow="05 / Core Grid & Helpers"
       title="Column helpers, modifiers, subgrid, and area span/alignment"
-      description="Responsive .og-grid--cols-2/3/4, fixed .og-grid--fixed-2/3/4, gap modifiers (.og-layout--flush/tight/relaxed), container alignment (.og-layout--items-*/--center), and area span/self-alignment helpers."
+      description="Responsive .og-grid--cols-2/3/4, fixed .og-grid--fixed-2/3/4, gap modifiers (.og-layout--flush/tight/relaxed), container alignment (.og-layout--items-*/--place-center), and area span/self-alignment helpers."
       preview
     >
       <div class="og-layout og-layout--split og-layout--relaxed">

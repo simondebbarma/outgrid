@@ -17,7 +17,7 @@ The following are supported public APIs:
 - **Applications & Docs (9):** `.og-layout--shell`, `--docs`, `--holy-grail`, `--settings`, `--auth`, `--inbox`, `--wizard`, `--ide`, `--chat`
 - **Structural & Composition (8):** `.og-layout--bar`, `--band`, `--cards`, `--stack`, `--center`, `--footer`, `--sidebar-right`, `--mosaic`
 - `.og-grid--auto-fit`, `.og-grid--auto-fill`, `.og-grid--dense`, `.og-grid--cols-2/3/4`, `.og-grid--fixed-2/3/4`
-- `.og-layout--flush`, `--tight`, `--relaxed`, `--items-start`, `--items-center`, `--items-end`, `--center`
+- `.og-layout--flush`, `--tight`, `--relaxed`, `--items-start`, `--items-center`, `--items-end`, `--place-center`
 - `.og-area`, the named `.og-area--*` region classes, `.og-area--start/--center/--end/--stretch`, `.og-area--justify-start/--justify-center/--justify-end`, and `.og-area--span-2/--span-full/--row-span-2/--row-span-3`
 - The documented `--og-*` custom properties
 
@@ -49,18 +49,31 @@ A recipe always combines:
 
 ## Source order and accessibility
 
-Keep DOM order aligned with visual reading and focus order (`<header>` → `<nav>` → `<main>`) and provide a visually hidden "Skip to content" link—matching the Outgrid documentation site itself.
+Keep DOM order aligned with visual reading and focus order (`<header>` → `<nav>` → `<main>`) and provide a visually hidden "Skip to content" link—matching the Outgrid documentation site itself. Outgrid does not ship a skip-link utility, so authors supply their own visually hidden styling.
 
 While CSS Grid `grid-template-areas` *can* reposition regions visually across breakpoints, avoid reordering interactive navigation, buttons, or form controls out of visual sequence so sighted keyboard focus stays predictable (WCAG 2.4.3). Mobile layouts stack regions cleanly in source order, and Outgrid never injects ARIA roles or hides meaningful content.
 
 The dense grid modifier is intended for galleries and other collections whose visual reading order does not change the meaning of the content. Do not use `.og-grid--dense` for ordered processes, forms, navigation, or tasks whose sequence matters.
+
+### Recipes that reorder visually
+
+DOM order follows each recipe's mobile stack order. Four recipes intentionally reorder regions visually at wider breakpoints to keep primary content first on narrow screens or highlight a featured tier:
+
+| Recipe | DOM (= mobile) order | What moves | Breakpoint |
+| --- | --- | --- | --- |
+| `blog` | `main`, `left`, `right` | `main` moves after `left` (content first on mobile) | `md`, `lg` |
+| `upsell` | `main`, `media`, `purchase` | `main` moves after `media` | `md`, `lg` |
+| `pricing` | `header`, `left`, `main`, `right`, `footer` | `main` (featured plan) moves before `left` | `md` only |
+| `inbox` | `navigation`, `toolbar`, `sidebar`, `main` | `sidebar` moves before `toolbar` | `lg` only |
+
+For these four recipes, keyboard focus order differs from visual reading order at those breakpoints. Authors who need strict DOM-to-visual order at every width should pick a different recipe or override `--og-template`, `--og-template-md`, or `--og-template-lg`.
 
 ## Responsive behavior
 
 The default contract is:
 
 - Below 768px: one column or a one-dimensional auto-fit grid
-- At 768px: the recipe's first named multi-track template
+- At 768px: the recipe's first named template
 - At 1200px: wider columns and, where useful, an expanded three-track or asymmetric template
 
 Use `--og-columns-md` and `--og-columns-lg` to replace recipe tracks. `--og-columns-lg` falls back to `--og-columns-md` and then `--og-columns`, so a medium-breakpoint column override stays active at wide viewports unless overridden at 1200px. When overriding `--og-columns-md` on a recipe whose 1200px template changes column count (`holy-grail`, `master-detail`, `feed`, `bento`, `pricing`, `analytics`, `inbox`, `ide`), also supply `--og-columns-lg` or `--og-template-lg` so track counts stay aligned. Use `--og-template-md`, `--og-template-lg`, `--og-rows-md`, or `--og-rows-lg` only when the project intentionally replaces the documented template or row tracks.
@@ -83,7 +96,7 @@ All public `--og-*` properties below are registered with `@property` (`inherits:
 | `--og-template-md` | Medium-breakpoint named areas | Recipe-specific |
 | `--og-template-lg` | Wide-breakpoint named areas (`holy-grail`, `bento`, `pricing`, `feed`, `settings`, `master-detail`, `analytics`, `inbox`, `ide`) | Recipe-specific |
 | `--og-gap` | Row and column gap | `1rem` |
-| `--og-auto-flow` | Automatic item placement flow (`dense` on `mosaic` or `gallery`) | `row` |
+| `--og-auto-flow` | Automatic item placement flow (`dense` on `mosaic`) | `row` |
 | `--og-min-track` | Minimum gallery, card, or auto-grid track | `12rem`, `15rem`, `16rem`, or `17rem` |
 | `--og-sticky-top` | Top offset for `.og-sticky` | `1rem` |
 | `--og-ratio` | Custom aspect ratio for `.og-ratio` | `16 / 9` |
@@ -103,6 +116,8 @@ Outgrid intentionally reuses a bounded vocabulary:
 
 Regions are grid hooks, not ARIA roles. Authors remain responsible for `<main>`, `<nav>`, `<aside>`, headings, labels, and interactive behavior.
 
+Region names are positional hooks defined per recipe, and the same name can play different roles in different recipes (for example, `toolbar` is a left column in `shell` and `calendar`, a row in `analytics`, and the right column or bottom row in `master-detail`). `left` and `right` follow the writing direction: in RTL documents the first column renders on the right.
+
 ## Nesting
 
 Every recipe is also an ordinary `.og-layout`, so recipes may nest:
@@ -110,6 +125,7 @@ Every recipe is also an ordinary `.og-layout`, so recipes may nest:
 ```html
 <main class="og-layout og-layout--shell">
   <nav class="og-area og-area--navigation">...</nav>
+  <aside class="og-area og-area--toolbar">Tools</aside>
   <section class="og-area og-area--main og-layout og-layout--master-detail">
     <div class="og-area og-area--sidebar">Items</div>
     <article class="og-area og-area--main">Selection</article>
