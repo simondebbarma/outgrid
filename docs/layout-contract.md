@@ -63,11 +63,13 @@ The default contract is:
 - At 768px: the recipe's first named multi-track template
 - At 1200px: wider columns and, where useful, an expanded three-track or asymmetric template
 
-Use `--og-columns-md` and `--og-columns-lg` to replace recipe tracks. `--og-columns-lg` falls back to `--og-columns-md` and then `--og-columns`, so a medium-breakpoint column override stays active at wide viewports unless overridden at 1200px. Use `--og-template-md`, `--og-template-lg`, or `--og-rows-md` only when the project intentionally replaces the documented template or row tracks.
+Use `--og-columns-md` and `--og-columns-lg` to replace recipe tracks. `--og-columns-lg` falls back to `--og-columns-md` and then `--og-columns`, so a medium-breakpoint column override stays active at wide viewports unless overridden at 1200px. When overriding `--og-columns-md` on a recipe whose 1200px template changes column count (`holy-grail`, `master-detail`, `feed`, `bento`, `pricing`, `analytics`, `inbox`, `ide`), also supply `--og-columns-lg` or `--og-template-lg` so track counts stay aligned. Use `--og-template-md`, `--og-template-lg`, `--og-rows-md`, or `--og-rows-lg` only when the project intentionally replaces the documented template or row tracks.
 
 To make nested cards, sidebars, or embedded widgets respond to their parent container width instead of the viewport, wrap them in `.og-container` (also aliased as `.og-layout--container`, running `@container og-layout` at `32rem` / `512px` and `48rem` / `768px`). Existing viewport `@media` rules (`768px` and `1200px`) remain the untouched default.
 
 ## Custom-property boundary
+
+All public `--og-*` properties below are registered with `@property` (`inherits: false`), preventing parent layout overrides from leaking into nested `.og-layout` containers.
 
 | Property | Purpose | Default |
 | --- | --- | --- |
@@ -76,13 +78,15 @@ To make nested cards, sidebars, or embedded widgets respond to their parent cont
 | `--og-columns-lg` | Tracks at the 1200px breakpoint | `--og-columns-md`, `--og-columns`, or recipe-specific |
 | `--og-rows` | Base rows | `auto` |
 | `--og-rows-md` | Medium-breakpoint rows | `--og-rows` or `auto` |
+| `--og-rows-lg` | Wide-breakpoint rows | `--og-rows-md`, `--og-rows`, or `auto` |
 | `--og-template` | Base named areas | `none` |
 | `--og-template-md` | Medium-breakpoint named areas | Recipe-specific |
-| `--og-template-lg` | Wide-breakpoint named areas (`holy-grail`, `bento`, `pricing`, `feed`, `settings`, `master-detail`) | Recipe-specific |
+| `--og-template-lg` | Wide-breakpoint named areas (`holy-grail`, `bento`, `pricing`, `feed`, `settings`, `master-detail`, `analytics`, `inbox`, `ide`) | Recipe-specific |
 | `--og-gap` | Row and column gap | `1rem` |
-| `--og-auto-flow` | Automatic item placement | `row` |
-| `--og-min-track` | Minimum gallery, card, or auto-grid track | `15rem`, `16rem`, or `17rem` |
-| `--og-density` | Gallery flow, such as `dense` | `row` |
+| `--og-auto-flow` | Automatic item placement flow (`dense` on `mosaic` or `gallery`) | `row` |
+| `--og-min-track` | Minimum gallery, card, or auto-grid track | `12rem`, `15rem`, `16rem`, or `17rem` |
+| `--og-sticky-top` | Top offset for `.og-sticky` | `1rem` |
+| `--og-ratio` | Custom aspect ratio for `.og-ratio` | `16 / 9` |
 
 Project code should set custom properties on a local class. Avoid recreating a recipe with repeated `grid-template-*` overrides when the public custom properties express the change.
 

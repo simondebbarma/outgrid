@@ -68,13 +68,15 @@ For full customization rules, see [How Outgrid layouts work](docs/layout-contrac
 | `--og-columns-lg` | Grid tracks from 1200px | `--og-columns-md`, `--og-columns`, or recipe-specific |
 | `--og-rows` | Grid rows | `auto` |
 | `--og-rows-md` | Grid rows from 768px | `--og-rows` or `auto` |
+| `--og-rows-lg` | Grid rows from 1200px | `--og-rows-md`, `--og-rows`, or `auto` |
 | `--og-template` | Named areas | `none` |
 | `--og-template-md` | Named areas from 768px | Recipe-specific |
 | `--og-template-lg` | Named areas from 1200px | Recipe-specific |
 | `--og-gap` | Row and column gap | `1rem` |
-| `--og-auto-flow` | Item placement flow | `row` |
-| `--og-min-track` | Auto-fit/auto-fill minimum | `15rem`, `16rem`, or `17rem` |
-| `--og-density` | Gallery flow, such as `dense` | `row` |
+| `--og-auto-flow` | Item placement flow (`dense` on `gallery`/`mosaic`) | `row` |
+| `--og-min-track` | Auto-fit/auto-fill minimum | `12rem`, `15rem`, `16rem`, or `17rem` |
+| `--og-sticky-top` | Sticky top offset (`.og-sticky`) | `1rem` |
+| `--og-ratio` | Custom aspect ratio (`.og-ratio`) | `16 / 9` |
 
 ## Local development
 
