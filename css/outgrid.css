@@ -4241,6 +4241,7 @@ a {
   --_og-tpl-md: "navigation navigation" "toolbar main" "status status";
   --_og-cols-lg: minmax(12rem, 1fr) minmax(0, 6fr);
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .og-layout--docs {
