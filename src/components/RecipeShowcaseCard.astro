@@ -23,12 +23,102 @@ const toneClass = (tone?: string) => {
   searchText={`${recipe.title} .og-layout--${recipe.id} ${recipe.categoryLabel} ${recipe.regions} ${recipe.description}`.toLowerCase()}
   preview
 >
-  <div class={`demo-frame og-layout og-layout--${recipe.id} og-layout--tight min-w-0`}>
+  <div class={`demo-frame ${recipe.frameClass ?? ''} og-layout og-layout--${recipe.id} og-layout--tight min-w-0`}>
     {recipe.previewRegions.map((region) => (
       <div class={`og-area ${region.areaClass} demo-region ${toneClass(region.tone)}`}>
         <p class="demo-label">{region.label}</p>
         {region.heading && <h3>{region.heading}</h3>}
-        <p>{region.text}</p>
+        {region.text && <p>{region.text}</p>}
+        {region.mediaKind === 'video' && (
+          <div class="demo-player-stage" aria-hidden="true">
+            <span class="demo-player-play">▶</span>
+          </div>
+        )}
+        {region.mediaKind === 'album' && (
+          <div class="demo-album-art" aria-hidden="true"><span></span></div>
+        )}
+        {region.mediaKind === 'artwork' && (
+          <div class="demo-artwork" aria-hidden="true"></div>
+        )}
+        {region.pills && (
+          <div class="demo-pills">
+            {region.pills.map((pill) => (
+              <span class={`demo-pill ${pill.active ? 'demo-pill--active' : ''}`}>{pill.label}</span>
+            ))}
+          </div>
+        )}
+        {region.bars && (
+          <div class="demo-bars" aria-hidden="true">
+            {region.bars.map((pct) => (
+              <span style={`height: ${pct}%`}></span>
+            ))}
+          </div>
+        )}
+        {region.list && (
+          <div class="demo-list">
+            {region.list.map((item) => (
+              <div class={`demo-list__row ${item.active ? 'demo-list__row--active' : ''}`}>
+                <span>{item.label}</span>
+                {item.meta && <span class="demo-list__meta">{item.meta}</span>}
+              </div>
+            ))}
+          </div>
+        )}
+        {region.kv && (
+          <div class="demo-kv">
+            {region.kv.map((row) => (
+              <div class="demo-kv__row">
+                <span>{row.label}</span>
+                <strong>{row.value}</strong>
+              </div>
+            ))}
+          </div>
+        )}
+        {region.cards && (
+          <div class="og-grid og-grid--auto-fit og-layout--tight demo-mini-cards">
+            {region.cards.map((card) => (
+              <div class={`demo-mini-card ${card.tone ? `demo-mini-card--${card.tone}` : ''}`}>
+                <strong>{card.title}</strong>
+                {card.meta && <span>{card.meta}</span>}
+              </div>
+            ))}
+          </div>
+        )}
+        {region.fields &&
+          region.fields.map((field) => (
+            <div class="demo-field">
+              <span>{field.label}</span>
+              <span class="demo-field__box">{field.value}</span>
+            </div>
+          ))}
+        {region.codeLines && (
+          <div class="demo-code-lines">
+            {region.codeLines.map((line) => (
+              <span>{line}</span>
+            ))}
+          </div>
+        )}
+        {region.table && (
+          <table class="demo-table">
+            <thead>
+              <tr>
+                {region.table.headers.map((h) => (
+                  <th>{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {region.table.rows.map((cells) => (
+                <tr>
+                  {cells.map((cell) => (
+                    <td>{cell}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+        {region.cta && <span class="demo-cta">{region.cta}</span>}
       </div>
     ))}
   </div>

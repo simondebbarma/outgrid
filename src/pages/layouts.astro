@@ -206,19 +206,33 @@ const extraLabSnippets = Object.fromEntries(
           description="A readable primary article with optional left and right rails. The content remains first in the document."
           preview
         >
-          <div class="og-layout og-layout--blog og-layout--tight min-w-0">
+          <div class="demo-frame og-layout og-layout--blog og-layout--tight min-w-0">
             <article class="og-area og-area--main demo-region demo-region--feature">
-              <p class="demo-label">.og-area--main</p>
+              <p class="demo-label">.og-area--main (first in DOM)</p>
               <h3>Editorial content</h3>
               <p>Long-form reading stays centered and spacious as sidebars enter at the medium breakpoint.</p>
+              <div class="demo-list">
+                <div class="demo-list__row demo-list__row--active"><span>01 · Semantic tracks vs wrappers</span><span class="demo-list__meta">5m</span></div>
+                <div class="demo-list__row"><span>02 · Zero-reset stylesheets</span><span class="demo-list__meta">4m</span></div>
+              </div>
             </article>
-            <aside class="og-area og-area--left demo-region">
+            <aside class="og-area og-area--left demo-region demo-region--acid">
               <p class="demo-label">.og-area--left</p>
               <h3>Related</h3>
+              <div class="demo-list">
+                <div class="demo-list__row"><span>Newsletter measure</span></div>
+                <div class="demo-list__row"><span>Case study shell</span></div>
+              </div>
             </aside>
-            <aside class="og-area og-area--right demo-region">
+            <aside class="og-area og-area--right demo-region demo-region--panel">
               <p class="demo-label">.og-area--right</p>
               <h3>Topics</h3>
+              <div class="demo-pills">
+                <span class="demo-pill demo-pill--active">CSS Grid</span>
+                <span class="demo-pill">Subgrid</span>
+                <span class="demo-pill">Tokens</span>
+                <span class="demo-pill">HTML5</span>
+              </div>
             </aside>
           </div>
           <CodeSample slot="code" code={`<main class="og-layout og-layout--blog">
@@ -417,22 +431,35 @@ const extraLabSnippets = Object.fromEntries(
           <section class="demo-frame og-layout og-layout--pricing og-layout--tight overflow-hidden">
             <header class="og-area og-area--header dashboard-bar d-flex aic jcsb">
               <strong>Simple plans</strong>
-              <span>Monthly · Annual</span>
+              <span>Monthly · Annual (save 20%)</span>
             </header>
-            <article class="og-area og-area--left demo-region">
+            <article class="og-area og-area--left demo-region demo-region--panel">
               <p class="demo-label">.og-area--left</p>
-              <h3>Starter</h3>
-              <p>$0 · Solo projects</p>
+              <h3>Starter · $0</h3>
+              <p>Personal sites &amp; open-source prototypes.</p>
+              <div class="demo-list">
+                <div class="demo-list__row"><span>50 core layouts</span></div>
+                <div class="demo-list__row"><span>Zero runtime JS</span></div>
+              </div>
             </article>
             <article class="og-area og-area--main demo-region demo-region--acid">
               <p class="demo-label">.og-area--main (Recommended)</p>
               <h3>Pro · $24</h3>
-              <p>Shared recipes, team tokens, priority support.</p>
+              <p>Featured full-width at 768px, centered between Starter &amp; Scale at 1200px+.</p>
+              <div class="demo-list">
+                <div class="demo-list__row demo-list__row--active"><span>Shared team tokens</span><span>✓</span></div>
+                <div class="demo-list__row"><span>Priority reviews</span><span>✓</span></div>
+              </div>
+              <span class="demo-cta">Choose Pro →</span>
             </article>
-            <article class="og-area og-area--right demo-region">
+            <article class="og-area og-area--right demo-region demo-region--panel">
               <p class="demo-label">.og-area--right</p>
-              <h3>Scale</h3>
-              <p>$79 · Multi-brand</p>
+              <h3>Scale · $79</h3>
+              <p>Multi-brand design systems &amp; governance.</p>
+              <div class="demo-list">
+                <div class="demo-list__row"><span>Unlimited projects</span></div>
+                <div class="demo-list__row"><span>Custom Sass builds</span></div>
+              </div>
             </article>
             <footer class="og-area og-area--footer comparison-result">
               <strong>Enterprise:</strong> custom SLA and private Sass registry.
@@ -728,21 +755,33 @@ const extraLabSnippets = Object.fromEntries(
           <section class="demo-frame og-layout og-layout--holy-grail og-layout--tight overflow-hidden">
             <header class="og-area og-area--header dashboard-bar d-flex aic jcsb">
               <strong>.og-area--header</strong>
-              <span>Top bar</span>
+              <span>Global top navigation · Account</span>
             </header>
             <section class="og-area og-area--main demo-region demo-region--feature" aria-label="Primary content">
               <p class="demo-label">.og-area--main (first after header in DOM)</p>
               <h3>Main workspace</h3>
+              <p>Renders 2nd on mobile, beside nav at 768px, and centered between both rails at 1200px+.</p>
+              <div class="og-grid og-grid--fixed-2 og-layout--tight demo-mini-cards">
+                <div class="demo-mini-card demo-mini-card--paper"><strong>Active Tasks</strong><span>12 assigned</span></div>
+                <div class="demo-mini-card demo-mini-card--blue"><strong>Deployments</strong><span>99.9% healthy</span></div>
+              </div>
             </section>
             <nav class="og-area og-area--navigation demo-region demo-region--acid" aria-label="Holy grail navigation">
               <p class="demo-label">.og-area--navigation</p>
-              <span>Left rail</span>
+              <div class="demo-list">
+                <div class="demo-list__row demo-list__row--active"><span>Overview</span></div>
+                <div class="demo-list__row"><span>Activity</span></div>
+                <div class="demo-list__row"><span>Settings</span></div>
+              </div>
             </nav>
             <aside class="og-area og-area--sidebar demo-region demo-region--coral">
               <p class="demo-label">.og-area--sidebar</p>
-              <span>Right rail</span>
+              <div class="demo-kv">
+                <div class="demo-kv__row"><span>Break</span><strong>1200px+</strong></div>
+                <div class="demo-kv__row"><span>Track</span><strong>3rd col</strong></div>
+              </div>
             </aside>
-            <footer class="og-area og-area--footer dashboard-footer">.og-area--footer</footer>
+            <footer class="og-area og-area--footer dashboard-footer">.og-area--footer · Status &amp; legal strip</footer>
           </section>
           <CodeSample slot="code" code={`<div class="og-layout og-layout--holy-grail">
   <header class="og-area og-area--header">Header</header>
@@ -814,9 +853,18 @@ const extraLabSnippets = Object.fromEntries(
           preview
         >
           <footer class="demo-frame og-layout og-layout--bar og-layout--tight">
-            <strong class="og-area og-area--left demo-region demo-region--acid">.og-area--left (Brand)</strong>
-            <span class="og-area og-area--main demo-region">.og-area--main (Flexible middle)</span>
-            <span class="og-area og-area--right demo-region demo-region--coral">.og-area--right (Meta / CTA)</span>
+            <div class="og-area og-area--left demo-region demo-region--acid">
+              <p class="demo-label">.og-area--left</p>
+              <strong>Outgrid Brand</strong>
+            </div>
+            <div class="og-area og-area--main demo-region demo-region--panel">
+              <p class="demo-label">.og-area--main (1fr middle)</p>
+              <p>Docs · Recipes · Guides · Changelog</p>
+            </div>
+            <div class="og-area og-area--right demo-region demo-region--coral">
+              <p class="demo-label">.og-area--right</p>
+              <strong>v2.4 · MIT →</strong>
+            </div>
           </footer>
           <CodeSample slot="code" code={`<footer class="og-layout og-layout--bar">
   <div class="og-area og-area--left">Brand</div>
@@ -836,13 +884,19 @@ const extraLabSnippets = Object.fromEntries(
         >
           <section class="demo-frame band-dark og-layout og-layout--band">
             <div class="og-area og-area--left">
-              <p class="demo-label">.og-area--left</p>
-              <h3>Intro &amp; copy</h3>
-              <p>Aligned vertically beside wider content at 768px+.</p>
+              <p class="demo-label">.og-area--left (0.75fr)</p>
+              <h3>Ship layouts in 2.6 KB.</h3>
+              <p>Aligned vertically beside wider code, charts, or media at 768px+.</p>
             </div>
             <div class="og-area og-area--right demo-region demo-region--acid">
-              <p class="demo-label">.og-area--right</p>
-              <strong>Code sample, chart, or visual panel</strong>
+              <p class="demo-label">.og-area--right (1.25fr)</p>
+              <strong>Drop-in semantic HTML + tokens</strong>
+              <div class="demo-code-lines">
+                <span>&lt;section class="og-layout og-layout--band"&gt;</span>
+                <span>  &lt;div class="og-area og-area--left"&gt;Copy&lt;/div&gt;</span>
+                <span>  &lt;div class="og-area og-area--right"&gt;Panel&lt;/div&gt;</span>
+                <span>&lt;/section&gt;</span>
+              </div>
             </div>
           </section>
           <CodeSample slot="code" code={`<section class="og-layout og-layout--band">
@@ -860,10 +914,22 @@ const extraLabSnippets = Object.fromEntries(
           description="Fluid auto-fit card grid (17rem minimum track, clamped to 100% on narrow mobile) for feature lists and catalog grids."
           preview
         >
-          <div class="og-layout og-layout--cards og-layout--tight">
-            <article class="og-area demo-region demo-region--acid"><strong>Card 01</strong><p>Fluid 17rem+ track</p></article>
-            <article class="og-area demo-region demo-region--coral"><strong>Card 02</strong><p>Wraps automatically</p></article>
-            <article class="og-area demo-region"><strong>Card 03</strong><p>Clamps safely at 320px</p></article>
+          <div class="demo-frame og-layout og-layout--cards og-layout--tight">
+            <article class="og-area demo-region demo-region--acid">
+              <p class="demo-label">Track 01</p>
+              <h3>Auto-fit</h3>
+              <p>Fluid 17rem+ minimum track wraps without media queries.</p>
+            </article>
+            <article class="og-area demo-region demo-region--coral">
+              <p class="demo-label">Track 02</p>
+              <h3>Equal heights</h3>
+              <p>Cards stretch cleanly per row or pair with .og-subgrid.</p>
+            </article>
+            <article class="og-area demo-region demo-region--panel">
+              <p class="demo-label">Track 03</p>
+              <h3>Safe clamp</h3>
+              <p>min(17rem, 100%) prevents horizontal overflow at 320px.</p>
+            </article>
           </div>
           <CodeSample slot="code" code={`<div class="og-layout og-layout--cards">
   <article class="og-area">Card 1</article>
@@ -881,10 +947,19 @@ const extraLabSnippets = Object.fromEntries(
           description="Single-column CSS Grid stack controlled by --og-gap, .og-layout--tight, or .og-layout--relaxed."
           preview
         >
-          <div class="og-layout og-layout--stack og-layout--tight">
-            <div class="og-area demo-region demo-region--acid">Stack item 01</div>
-            <div class="og-area demo-region">Stack item 02</div>
-            <div class="og-area demo-region demo-region--coral">Stack item 03</div>
+          <div class="demo-frame og-layout og-layout--stack og-layout--tight">
+            <div class="og-area demo-region demo-region--acid">
+              <p class="demo-label">Stack item 01</p>
+              <strong>Explicit grid-row rhythm via --og-gap</strong>
+            </div>
+            <div class="og-area demo-region demo-region--panel">
+              <p class="demo-label">Stack item 02</p>
+              <strong>Works with .og-layout--tight (0.5rem) or --relaxed (2rem)</strong>
+            </div>
+            <div class="og-area demo-region demo-region--coral">
+              <p class="demo-label">Stack item 03</p>
+              <strong>Zero margin-collapsing bugs across sibling blocks</strong>
+            </div>
           </div>
           <CodeSample slot="code" code={`<div class="og-layout og-layout--stack og-layout--tight">
   <div class="og-area">Item 1</div>
@@ -1176,13 +1251,6 @@ const extraLabSnippets = Object.fromEntries(
     --og-gap: 1.5rem;
   }
 
-  .demo-region {
-    padding: 1.25rem;
-    border: 1px solid var(--ink);
-    background: var(--paper);
-  }
-
-  .demo-region h3,
   .hero-demo h3,
   .product-demo h3 {
     margin-top: 0.35rem;
@@ -1190,45 +1258,6 @@ const extraLabSnippets = Object.fromEntries(
     font-weight: 800;
     letter-spacing: -0.04em;
     line-height: 1;
-  }
-
-  .demo-region p:last-child {
-    margin-top: 0.8rem;
-    color: var(--muted);
-  }
-
-  .demo-region--feature {
-    min-height: 12rem;
-    background: var(--panel);
-  }
-
-  .demo-region--acid {
-    background: var(--acid);
-  }
-
-  .demo-region--coral {
-    background: var(--coral);
-  }
-
-  .demo-region--blue {
-    background: var(--blue);
-  }
-
-  .demo-region--panel {
-    background: var(--panel);
-  }
-
-  .demo-region--ink {
-    color: var(--paper);
-    background: var(--ink);
-  }
-
-  .demo-region--ink .demo-label {
-    color: var(--acid);
-  }
-
-  .demo-region--ink p:last-child {
-    color: #c7cabf;
   }
 
   .catalog-filter {
@@ -1354,30 +1383,6 @@ const extraLabSnippets = Object.fromEntries(
     color: var(--muted);
     background: var(--panel);
     font-size: 0.75rem;
-  }
-
-  .demo-frame {
-    padding: 0.75rem;
-    border: 1px solid var(--ink);
-    background: var(--paper);
-  }
-
-  .demo-frame > header {
-    padding: 1rem;
-  }
-
-  .band-dark {
-    padding: 1.5rem;
-    color: var(--paper);
-    background: var(--ink);
-  }
-
-  .band-dark .demo-label {
-    color: var(--acid);
-  }
-
-  .band-dark .demo-region--acid {
-    color: var(--ink);
   }
 
   .feed-nav,
