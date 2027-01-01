@@ -225,6 +225,7 @@ function tokenizeHtml(html) {
 export function validateHtml(html, manifest = loadManifest()) {
   const recipesByName = new Map(manifest.layouts.map((l) => [l.name, l]));
   const validModifiers = new Set(manifest.modifiers);
+  const wrapperClasses = new Set(manifest.wrappers ?? ['og-container', 'og-layout--container']);
   const validRegions = new Set(manifest.regions);
   const regionAliases = manifest.regionAliases ?? {};
   const validAreaHelpers = new Set(manifest.areaHelpers);
@@ -258,7 +259,7 @@ export function validateHtml(html, manifest = loadManifest()) {
       const suffix = cls.slice(manifest.rules.recipePrefix.length);
       if (recipesByName.has(suffix)) {
         recipeClasses.push(suffix);
-      } else if (!validModifiers.has(cls)) {
+      } else if (!validModifiers.has(cls) && !wrapperClasses.has(cls)) {
         errors.push({
           line,
           code: 'unknown-recipe',
@@ -266,6 +267,16 @@ export function validateHtml(html, manifest = loadManifest()) {
           message: `Line ${line} <${tag}>: Unknown layout class ".${cls}". Check layouts.json for valid .og-layout--* recipes.`,
         });
       }
+    }
+
+    const wrappersOnEl = classes.filter((cls) => wrapperClasses.has(cls));
+    if (hasBaseLayout && wrappersOnEl.length > 0) {
+      errors.push({
+        line,
+        code: 'container-on-layout',
+        classes: wrappersOnEl,
+        message: `Line ${line} <${tag}>: ".${wrappersOnEl[0]}" has no effect on the .og-layout itself. Put it on a parent element that wraps the layout.`,
+      });
     }
 
     if (recipeClasses.length > 0 && !hasBaseLayout) {

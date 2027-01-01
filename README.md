@@ -16,15 +16,15 @@ Download [`outgrid-core.min.css`](css/outgrid-core.min.css) and host it with you
 For a pinned CDN snapshot, use:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/simondebbarma/outgrid@68a020bbbbdafb600e64c8e2a4933017c60d9769/css/outgrid-core.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/simondebbarma/outgrid@b6c39dc7217325e9a53b1e0325fe0059d6604b0c/css/outgrid-core.min.css" />
 ```
 
-This snapshot predates the `@layer outgrid`, `.og-contents`, and subgrid-axis helpers documented below. Self-host the current build to use them; a versioned npm release is not yet available.
+This snapshot is the Dec 4, 2026 build. A versioned npm release is not yet available.
 
 | Bundle | Includes | Raw (`1 KB = 1000 bytes`) | Gzipped (`gzip -9`) |
 | --- | --- | --- | --- |
 | [`css/outgrid-core.min.css`](css/outgrid-core.min.css) ([`outgrid-core.css`](css/outgrid-core.css)) | 50 layouts, 5 primitives, opt-in container queries, grid/area helpers (no reset) | `17.7 KB` (`20.8 KB` unmin) | **`2.7 KB`** (`2.8 KB` unmin) |
-| [`css/outgrid.css`](css/outgrid.css) ([`outgrid.min.css`](css/outgrid.min.css)) | Core + preserved 2020 Archive utilities & reset (time capsule) | `51.7 KB` (`40.7 KB` min) | **`8.8 KB`** (`8.2 KB` min) |
+| [`css/outgrid.css`](css/outgrid.css) ([`outgrid.min.css`](css/outgrid.min.css)) | Core + preserved 2020 Archive utilities & reset (time capsule) | `51.7 KB` (`40.8 KB` min) | **`8.9 KB`** (`8.2 KB` min) |
 
 ## Before / after checkout example
 
@@ -59,7 +59,7 @@ With Outgrid:
 
 Plus 5 zero-JS structural primitives in core: `.og-frame`, `.og-sticky`, `.og-scroll`, `.og-ratio` (`--16x9`, `--4x3`, `--1x1`), and `.og-cluster`.
 
-Choose your breakpoint model: by default recipes respond to the viewport at `768px` and `1200px`; wrap a layout in `.og-container` (`container-type: inline-size`; also aliased as `.og-layout--container`) to respond to available container width at `32rem` and `48rem` instead. These container thresholds are fixed in the compiled CSS. DOM order follows each recipe's mobile order; four recipes reorder visually at wider breakpoints—see [Recipes that reorder visually](docs/layout-contract.md#recipes-that-reorder-visually).
+Choose your breakpoint model: by default recipes respond to the viewport at `768px` and `1200px`; wrap a layout in `.og-container` (`container-type: inline-size`; also aliased as `.og-layout--container`) to respond to available container width at `32rem` and `48rem` instead (the wrapper goes on a parent element, not on the `.og-layout` itself). These container thresholds are fixed in the compiled CSS. DOM order follows each recipe's mobile order; four recipes reorder visually at wider breakpoints—see [Recipes that reorder visually](docs/layout-contract.md#recipes-that-reorder-visually).
 
 For full customization rules, see [How Outgrid layouts work](docs/layout-contract.md).
 
@@ -98,9 +98,9 @@ LLMs know raw CSS Grid and Tailwind well, but will invent `.og-area--*` region n
 4. **Validate generated HTML mechanically** against `layouts.json` before accepting output:
 
 ```sh
-npx outgrid-validate page.html
+node scripts/validate-html.mjs page.html
 # or pipe generated markup via stdin:
-cat snippet.html | npx outgrid-validate --stdin
+cat snippet.html | node scripts/validate-html.mjs --stdin
 ```
 
 In Node scripts or agent loops, you can also import `validateHtml(html)` from [`scripts/validate-html.mjs`](scripts/validate-html.mjs).

@@ -35,7 +35,7 @@ For all 50 recipes, read `layouts.json`.
 - **Variables (scoped per element, `inherits: false`):** `--og-columns`, `--og-columns-md`, `--og-columns-lg`, `--og-rows`, `--og-rows-md`, `--og-rows-lg`, `--og-template`, `--og-template-md`, `--og-template-lg`, `--og-gap`, `--og-auto-flow`, `--og-min-track`, `--og-sticky-top`, `--og-ratio`.
 - **1200px override caveat:** `--og-columns-lg` falls back to `--og-columns-md`. When overriding `--og-columns-md` on `holy-grail`, `master-detail`, `feed`, `bento`, `pricing`, `analytics`, `inbox`, or `ide`, also set `--og-columns-lg` or `--og-template-lg`.
 - **Gap & alignment modifiers:** `.og-layout--flush`, `--tight`, `--relaxed`, `--items-start`, `--items-center`, `--items-end`, `--place-center`.
-- **Container queries:** Wrap nested widgets in `.og-container` (`32rem` / `48rem`).
+- **Container queries:** Wrap nested widgets in `.og-container` (`32rem` / `48rem`). Put it on a parent element, never on the `.og-layout` itself.
 - **Area helpers:** `.og-area--start`, `--center`, `--end`, `--stretch`, `--justify-start`, `--justify-center`, `--justify-end`, `--span-2`, `--span-full`, `--row-span-2`, `--row-span-3`.
 
 ## Canonical Examples

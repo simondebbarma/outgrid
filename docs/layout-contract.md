@@ -93,7 +93,7 @@ The default contract is:
 
 Use `--og-columns-md` and `--og-columns-lg` to replace recipe tracks. `--og-columns-lg` falls back to `--og-columns-md` and then `--og-columns`, so a medium-breakpoint column override stays active at wide viewports unless overridden at 1200px. When overriding `--og-columns-md` on a recipe whose 1200px template changes column count (`holy-grail`, `master-detail`, `feed`, `bento`, `pricing`, `analytics`, `inbox`, `ide`), also supply `--og-columns-lg` or `--og-template-lg` so track counts stay aligned. Use `--og-template-md`, `--og-template-lg`, `--og-rows-md`, or `--og-rows-lg` only when the project intentionally replaces the documented template or row tracks.
 
-For a container-based breakpoint model, wrap any layout in `.og-container` (also aliased as `.og-layout--container`). Recipes then respond to available container width at `32rem` and `48rem` (512px and 768px at a 16px root font size), useful for page shells as well as cards and sidebars. Viewport `@media` rules remain the default and the fallback where container queries are unsupported. The thresholds are fixed in the compiled CSS.
+For a container-based breakpoint model, wrap any layout in `.og-container` (also aliased as `.og-layout--container`). The wrapper must be a parent element: on the `.og-layout` itself it has no effect, and `outgrid-validate` reports it as `container-on-layout`. Recipes then respond to available container width at `32rem` and `48rem` (512px and 768px at a 16px root font size), useful for page shells as well as cards and sidebars. Viewport `@media` rules remain the default and the fallback where container queries are unsupported. The thresholds are fixed in the compiled CSS.
 
 ## Custom-property boundary
 
@@ -117,7 +117,11 @@ All public `--og-*` properties below are registered with `@property` (`inherits:
 | `--og-ratio` | Custom aspect ratio for `.og-ratio` | `16 / 9` |
 | `--og-subgrid-span` | Rows or columns spanned by the axis subgrid helper (inherits normally) | `3` rows / `2` columns |
 
-Project code should set custom properties on a local class. Avoid recreating a recipe with repeated `grid-template-*` overrides when the public custom properties express the change.
+Project code should set custom properties on a local class. Because they don't inherit, a value set on `:root` or `body` does not reach `.og-layout`, `.og-sticky`, or `.og-ratio`; set it on the element itself, for example `.og-sticky { --og-sticky-top: 4rem; }` for a fixed header.
+
+`.og-scroll` makes a region scroll but doesn't make it focusable. Add `tabindex="0"` and an accessible name (such as `aria-label`) when keyboard users need to scroll it and it holds no focusable content.
+
+Avoid recreating a recipe with repeated `grid-template-*` overrides when the public custom properties express the change.
 
 ## Region vocabulary
 

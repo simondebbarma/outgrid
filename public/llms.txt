@@ -1,6 +1,6 @@
 # Outgrid (@simondebbarma/outgrid)
 
-> Constrained, zero-JS CSS Grid page layout contract (2.6 KB gzipped core, 50 recipes, 14 semantic regions).
+> Constrained, zero-JS CSS Grid page layout contract (2.7 KB gzipped core, 50 recipes, 14 semantic regions).
 
 ## Strict Generation Rules
 
@@ -32,7 +32,7 @@ Use these 12 layouts by default; see [layouts.json](layouts.json) for all 50 rec
 ## Modifiers, Helpers & Variables
 
 - **Layout modifiers:** `.og-layout--flush`, `.og-layout--tight`, `.og-layout--relaxed`, `.og-layout--items-start`, `.og-layout--items-center`, `.og-layout--items-end`, `.og-layout--place-center`
-- **Container queries:** wrap nested widgets in `.og-container` (switches at `32rem` and `48rem`)
+- **Container queries:** wrap nested widgets in `.og-container` (switches at `32rem` and `48rem`). Put it on a parent element, never on the `.og-layout` itself
 - **Area helpers:** `.og-area--start`, `--center`, `--end`, `--stretch`, `--justify-start`, `--justify-center`, `--justify-end`, `--span-2`, `--span-full`, `--row-span-2`, `--row-span-3`
 - **Primitives & grids:** `.og-frame`, `.og-sticky`, `.og-scroll`, `.og-ratio` (`--16x9`, `--4x3`, `--1x1`), `.og-cluster`, `.og-grid` (`--cols-2/3/4`, `--fixed-2/3/4`, `--auto-fit`, `--auto-fill`, `--dense`), `.og-subgrid`
 - **CSS variables (`inherits: false`):** `--og-columns`, `--og-columns-md`, `--og-columns-lg`, `--og-rows`, `--og-rows-md`, `--og-rows-lg`, `--og-template`, `--og-template-md`, `--og-template-lg`, `--og-gap`, `--og-auto-flow` (`dense` on `mosaic` only), `--og-min-track`, `--og-sticky-top`, `--og-ratio`
