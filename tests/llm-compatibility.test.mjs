@@ -97,6 +97,14 @@ test('validateHtml catches hallucinated recipes, invalid regions, nesting violat
       '<div class="og-layout--split"><div class="og-area og-area--left">A</div></div>',
     ],
     [
+      'container-on-layout',
+      '<div class="og-layout og-layout--container og-layout--product"><div class="og-area og-area--media">M</div></div>',
+    ],
+    [
+      'container-on-layout',
+      '<div class="og-container og-layout og-layout--product"><div class="og-area og-area--media">M</div></div>',
+    ],
+    [
       'missing-og-area',
       '<div class="og-layout og-layout--split"><div class="og-area--left">A</div></div>',
     ],
@@ -223,4 +231,13 @@ test('validateHtml CLI entrypoint resolves symlinks and relative paths', () => {
   } finally {
     rmSync(tempDir, { recursive: true, force: true });
   }
+});
+
+test('validateHtml accepts container wrappers on a parent of .og-layout', () => {
+  for (const wrapper of manifest.wrappers) {
+    const html = `<div class="${wrapper}"><div class="og-layout og-layout--product"><div class="og-area og-area--media">M</div></div></div>`;
+    const result = validateHtml(html, manifest);
+    assert.equal(result.valid, true, `Wrapper ".${wrapper}" failed: ${JSON.stringify(result.errors)}`);
+  }
+  assert.ok(!manifest.modifiers.includes('og-layout--container'), 'og-layout--container is a wrapper, not a layout modifier');
 });

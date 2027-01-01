@@ -2,6 +2,7 @@
 @property --og-ratio { syntax: "*"; inherits: false; }
 
 .og-frame {
+  min-height: 100vh;
   min-height: 100dvh;
 }
 

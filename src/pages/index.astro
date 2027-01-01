@@ -3,7 +3,7 @@ import CodeSample from '../components/CodeSample.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 
 const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
-const hostedCoreUrl = 'https://cdn.jsdelivr.net/gh/simondebbarma/outgrid@68a020bbbbdafb600e64c8e2a4933017c60d9769/css/outgrid-core.min.css';
+const hostedCoreUrl = 'https://cdn.jsdelivr.net/gh/simondebbarma/outgrid@b6c39dc7217325e9a53b1e0325fe0059d6604b0c/css/outgrid-core.min.css';
 const coreStylesheetUrl = `${base}css/outgrid-core.min.css`;
 const beforeCheckout = `<section class="grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(18rem,1fr)]">
   <form class="lg:row-span-2">Checkout</form>
@@ -37,9 +37,9 @@ const validateSample = `# 1. Give your LLM or coding agent the compact contract:
 #    https://simondebbarma.github.io/outgrid/llms.txt      (12-layout core, 14 regions, 4 examples)
 #    https://simondebbarma.github.io/outgrid/layouts.json  (manifest of all 50 recipes)
 
-# 2. Validate generated HTML against layouts.json:
-npx outgrid-validate page.html
-cat snippet.html | npx outgrid-validate --stdin`;
+# 2. Validate generated HTML against layouts.json (from a clone of the repo):
+node scripts/validate-html.mjs page.html
+cat snippet.html | node scripts/validate-html.mjs --stdin`;
 ---
 
 <SiteLayout title="Overview" active="home">
@@ -225,7 +225,7 @@ cat snippet.html | npx outgrid-validate --stdin`;
     </div>
     <div class="mb-3">
       <CodeSample label="jsDelivr <link> (pinned commit snapshot)" code={linkSample} />
-      <p>This snapshot predates the layer, contents, and subgrid-axis helpers. Download the current core below for those features; an npm release is not yet available.</p>
+      <p>This snapshot is the Dec 4, 2026 build. An npm release is not yet available.</p>
     </div>
     <div class="install-steps og-grid og-grid--cols-3 og-layout--flush">
       <article class="og-area">
@@ -291,7 +291,7 @@ cat snippet.html | npx outgrid-validate --stdin`;
         </div>
       </article>
     </div>
-    <CodeSample label="LLM context files &amp; CLI validation" code={validateSample} />
+    <CodeSample label="LLM context files & CLI validation" code={validateSample} />
     <div class="button-row d-flex flex-wrap aic gg-2">
       <a class="site-button site-button--primary d-inflex aic jcc" href={`${base}llms.txt`}>Read llms.txt</a>
       <a class="site-button site-button--secondary d-inflex aic jcc" href={`${base}layouts.json`}>Open layouts.json</a>

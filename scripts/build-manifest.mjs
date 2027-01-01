@@ -26,6 +26,9 @@ export const CURATED_CORE = [
   'center',
 ];
 
+// Container-query wrappers go on a parent of .og-layout, never on the layout itself.
+export const CONTAINER_WRAPPERS = ['og-container', 'og-layout--container'];
+
 function extractCategories(contractMd) {
   const categoryByRecipe = new Map();
   for (const [, rawCategory, listText] of contractMd.matchAll(/^- \*\*([^*]+?)\s*\(\d+\):\*\* (.+)$/gm)) {
@@ -81,9 +84,6 @@ function extractLayoutModifiers(topLevelRules, recipeNames) {
         modifiers.push(`og-layout--${match[1]}`);
       }
     }
-  }
-  if (!modifiers.includes('og-layout--container')) {
-    modifiers.push('og-layout--container');
   }
   return modifiers;
 }
@@ -190,6 +190,7 @@ export function buildManifest() {
       topLevelRules,
       parsedRecipes.map((r) => r.name),
     ),
+    wrappers: CONTAINER_WRAPPERS,
     areaHelpers: extractAreaHelpers(topLevelRules),
     variables: extractPublicVariables(coreCss),
     curatedCore: CURATED_CORE,

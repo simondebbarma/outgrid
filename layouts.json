@@ -35,7 +35,10 @@
     "og-layout--items-start",
     "og-layout--items-center",
     "og-layout--items-end",
-    "og-layout--place-center",
+    "og-layout--place-center"
+  ],
+  "wrappers": [
+    "og-container",
     "og-layout--container"
   ],
   "areaHelpers": [

@@ -282,7 +282,7 @@ export const newRecipes: NewRecipeSpec[] = [
       {
         areaClass: 'og-area--header',
         label: '.og-area--header',
-        heading: 'Client Study · Meridian Logistics',
+        heading: 'Sample case study · Meridian Logistics',
         text: 'Replacing 14 custom page stylesheets with Outgrid recipes.',
         tone: 'ink',
       },
